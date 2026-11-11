@@ -15,3 +15,10 @@
 
 - ユーザー(逐語)「便１の発注を承認」。範囲は便1 だけ(便2 は含まない)
 - census に依頼 `outbox/note_q_census_order_grey_stats_bin1_approved_20261111.md`(写し E・基盤)。対照の引き方を発注前にもらい、追補で固定してから発注、の順
+
+## 2026-11-12 便1 の一覧を追補1 で固定 / 待ち行列に2件
+
+- census の一覧 825層(S 651 / M 50(7単位)/ P 50 / K 50(frame_folder そのもの)/ H 24)を数え直して一致、登録の追補1 で固定。H は名前14・コメント10 に分けて印字、C1 の H の棒は ≤1 のまま。K が描けなければ「試していない」
+- census に発注の合図 `outbox/note_q_census_bin1_amendment_fixed_order_go_20261112.md`
+- 基盤の回送(ユーザー「下の2つはQ」): 下絵が一部のコマだけの頁 / 線画側の模様。黒消しの後、v5 の対で。initial_notice の待ち行列に置いた
+- 写しで来た census → E の便(トーンは mask_fill、役割表 v3 と `empty_c`、便B の表)は読んだ。Q への依頼は無し
