@@ -10,3 +10,8 @@
 - census の役割表 v2 に `成人修正` は4層。うち作者が黒消しと言ったのは3層(A-1 の2 + 2024b の1「黒けし」)。651層のうち画素の有無が分かっているのは4層だけ
 - 登録 `doc/q1_kuro_keshi_registration_20261111.md` を固定(数はまだ0)。主の値 = 作者の20行に対する A3(規則)と A2(名前)の誤りの差。対照 K・H・P、器具の確認 IC1〜3
 - 挨拶 `outbox/note_q_e_census_hello_b_and_kuro_keshi_registered_20261111.md` を E・census に配送(写し 基盤・fill-region)。E の便1 を Q の登録の下で引き取ると書いた。**発注はユーザーの承認待ち**
+
+## 2026-11-11 便1 の発注にユーザーの承認
+
+- ユーザー(逐語)「便１の発注を承認」。範囲は便1 だけ(便2 は含まない)
+- census に依頼 `outbox/note_q_census_order_grey_stats_bin1_approved_20261111.md`(写し E・基盤)。対照の引き方を発注前にもらい、追補で固定してから発注、の順
