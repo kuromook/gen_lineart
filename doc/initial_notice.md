@@ -51,7 +51,7 @@
 
 ## 次の一手
 
-**登録済み**: `doc/q1_kuro_keshi_registration_20261111.md`(黒消し。追補1 で母集団固定、便1 は census が発注 → 納品待ち。最初に IC1)
+**登録済み**: `doc/q1_kuro_keshi_registration_20261111.md`(黒消し。便1 納品済み・IC1 一致。追補2 で規則 v1(IC2 が v0 で落ちた)。C1 は v0・v1 とも満たす。**次は作者の17行(ユーザーの承認待ち)→ C2・C3**。器具 `tools/exclusion/q1_kuro_keshi_bin1.py`)
 
 **待ち行列**(黒消しの後。基盤の回送 11-12、ユーザー「下の2つはQ」): (i) 下絵が一部のコマにしかない頁 (ii) 線画側の模様(モザイク模様・星パターン)。**v5 の対で見る**。(i) を軸2 に入れるか別の問いかは登録で決める。材料は `inbox/reply_q_sketch_partial_and_line_pattern_20261112.md`
 
