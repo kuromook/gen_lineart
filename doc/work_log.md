@@ -38,3 +38,9 @@
 ## 2026-11-12 作者の17行の聞き取りにユーザーの承認
 
 - ユーザー(逐語)「承認」。census に表と画(頁の合成・問う層だけ、原寸)の発注を依頼 `outbox/note_q_census_q1_trial17_approved_20261112.md`(17行の一覧を同封、作者に A2/A3/A4/cell は見せない、順は種 20261112)。画面は Q が `tools/ui/` で作る
+
+## 2026-11-12 17行の画を受けた / 聞き取りの画面を立てた(追補3)
+
+- 画 34枚 + 点検の表(census 経由、sha256 36件一致)。`data/q1/hearing/img/`(追跡しない)。census は層名を見せない表にした(同意)
+- 画面: `interview_server.py data/q1/hearing/questions.json --port 8791 --lan`(8771 は他のセッションが使用中)。答えは `data/q1/hearing/answers.jsonl` に追記
+- pos 1・10 は問う層が非表示 → その2行にだけ断りの一言(追補3 に曝露として記録)
