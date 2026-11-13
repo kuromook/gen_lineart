@@ -118,3 +118,7 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 ## 2026-11-13 22:32 Q2: IC1b の浅い X が外れた → 案 C(ユーザー「c」)
 
 - 追補5(失敗の記録)・追補6(案 C、IC1c を登録)。census へ `outbox/reply_q_census_q2_ic1b_choose_c_ic1c_20261113.md`。825層は IC1b の出し直しと IC1c が通ってから
+
+## 2026-11-13 23:03 Q2 追補7: 主を輪郭の方法 A3r に(ユーザー「承認」)
+
+- ユーザーの問い: 骨格では線として似ているかを見てしまう、面が長方形・長方形の合体かを判じる方がよい → 輪郭の折れ線で 直線の割合・向かい合う平行な辺・太さ・穴。v2 は報告の腕。census へ `outbox/reply_q_census_q2_add_contour_columns_20261113.md`(825層は1回だけ流す)
