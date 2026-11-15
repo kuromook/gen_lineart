@@ -173,3 +173,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - census が Q3 の107層の列を回送(4本、sha256 は Q が 08:10 に読んだものと同じ)。census は点数を見ていない。K′ 12層の扱いは追補3 で「未試験」と印字済み
 - 3D背景の材料: 作者のラベル50件 `image_material_check50_answers_v2_20261115.jsonl`(sha256 先頭 `5b5dd8c969630a24`)を `data/bg3d/` に置いた(黒消しの後に使う)
 - E の負の結果: 「CSP の3D層と同じ親」は作者のカラー3D背景を見つけない(取りこぼし 7/7)。3D背景の登録で同じ道を歩かない
+- 08:30 ユーザー「1外す　2OK」→ 追補4。17行(sha256 `39e8457f6552ef79`)の表と画を census に依頼 `outbox/note_q_census_q3_trial17_approved_20261116.md`
