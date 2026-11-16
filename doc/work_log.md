@@ -217,3 +217,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 ## 2026-11-17 Q5 追補2: IC1・IC2 通過、セルの数、20行を引いた
 - 層の画 978 着(sha 一致)。IC1 Q4 の100層で AC 100/100 一致。IC2 白い4層は全部「3Dでない」
 - セル: 両方3D 111 / ANBだけ 21 / ACだけ 34 / 両方でない 812。各5行、20行(`data/q5/q5_trial20.csv` 27cb70e4bd8ecf74)。頁の画の発注はユーザーの承認待ち
+- 頁の画の発注をユーザー承認(「出してよい」)の後 census に頼んだ: `outbox/note_q_census_q5_trial20_page_images_order_20261117.md`
