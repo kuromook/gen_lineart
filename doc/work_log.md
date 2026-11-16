@@ -181,3 +181,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - **抽出側の走行は census の便より先に始まっていた**(19:07)。誰の指示かは census にも分からず、納品書に書くよう頼んだ。Q は抽出側へ何も送っていない。並びは census の一覧と17行一致(種と器具が同じ)なので census が追認
 - Q: 画面の設定 `data/q3/hearing/questions.json` を Q1 と同じ形で作った(問い・ボタン同じ。pos 1・16 に一言、16 は「フォルダーが非表示」)。画が届いたら `img/` に置き、ユーザーに見せてから作者へ
 - 他: E の (イ) 50層の画が届いた(写しだけ)
+- 19:3x 先行走行はユーザーの指示(逐語「自分が指示した」)。census に知らせた `outbox/note_q_census_q3_trial17_run_started_by_user_20261116.md`(写し 基盤)
