@@ -205,3 +205,7 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - Q4 AV(Claude の目): 100枚を伏せて見て答えた(はい 19)。答え `data/q4/av_answers.csv` sha256 先頭 63d5b34c5d610475 —— **作者の答え・名前と突き合わせる前に固定**
 - Q4 結果(追補2): 第2便の誤り AC(CLIP、切り詰め)2 / AV 0 / AB 3 / AN 21。C1・C2 は「両方が誤る行」が 0 で満たさない —— AN は取りこぼし 0・AB は誤検出 0 なので、この条件はどの腕にも満たせなかった(登録の欠陥、判定は直さない)。次の登録は下限を AN∧AB の1本に
 - Q5 登録(0e2df31)。ユーザー「出してよい」→ census に母集団の一覧と全層の層だけの画の発注を頼んだ `outbox/note_q_census_q5_population_and_layer_images_order_20261116.md`
+
+## 2026-11-17 Q6 登録: 他の聞き取りの表で黒消しを名前で先に埋め、作者の書き直しで測る
+- ユーザーの案(11-17)。登録 `doc/q6_kuro_keshi_prefill_in_other_hearings_registration_20261117.md`。規則 A2m、欄は閉じない、5行に1行は見張りで初期値なし。時期ごとに20行溜まったら読む(C1: 残した割合 ≥ 0.90 かつ見張りも ≥ 0.90)
+- census に頼んだ(写し E・R・基盤): `outbox/note_q_census_kuro_keshi_prefill_in_hearing_tables_20261117.md`
