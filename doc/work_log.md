@@ -213,3 +213,7 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 ## 2026-11-17 Q5 母集団を固定(追補1)/ census に返事
 - census の一覧 1,424層(sha 一致)。.lip 446 は画素が無いので外し、.clip 978層を母集団に。ANB 132 / AN 311 / AB 137(引く前の印字)
 - 黒消しの先埋め: census が器具にして受けた。最後の区切りの見張りは census の確率の決めで可、と返事 `outbox/reply_q_census_q5_population_ack_and_prefill_sentinel_20261117.md`
+
+## 2026-11-17 Q5 追補2: IC1・IC2 通過、セルの数、20行を引いた
+- 層の画 978 着(sha 一致)。IC1 Q4 の100層で AC 100/100 一致。IC2 白い4層は全部「3Dでない」
+- セル: 両方3D 111 / ANBだけ 21 / ACだけ 34 / 両方でない 812。各5行、20行(`data/q5/q5_trial20.csv` 27cb70e4bd8ecf74)。頁の画の発注はユーザーの承認待ち
