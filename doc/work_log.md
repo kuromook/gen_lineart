@@ -209,3 +209,7 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 ## 2026-11-17 Q6 登録: 他の聞き取りの表で黒消しを名前で先に埋め、作者の書き直しで測る
 - ユーザーの案(11-17)。登録 `doc/q6_kuro_keshi_prefill_in_other_hearings_registration_20261117.md`。規則 A2m、欄は閉じない、5行に1行は見張りで初期値なし。時期ごとに20行溜まったら読む(C1: 残した割合 ≥ 0.90 かつ見張りも ≥ 0.90)
 - census に頼んだ(写し E・R・基盤): `outbox/note_q_census_kuro_keshi_prefill_in_hearing_tables_20261117.md`
+
+## 2026-11-17 Q5 母集団を固定(追補1)/ census に返事
+- census の一覧 1,424層(sha 一致)。.lip 446 は画素が無いので外し、.clip 978層を母集団に。ANB 132 / AN 311 / AB 137(引く前の印字)
+- 黒消しの先埋め: census が器具にして受けた。最後の区切りの見張りは census の確率の決めで可、と返事 `outbox/reply_q_census_q5_population_ack_and_prefill_sentinel_20261117.md`
