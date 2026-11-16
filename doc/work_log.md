@@ -204,3 +204,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - Q4 登録(commit 済み)。census に100層の層の画と名前・祖先を頼んだ(既存の画、発注なし)
 - Q4 AV(Claude の目): 100枚を伏せて見て答えた(はい 19)。答え `data/q4/av_answers.csv` sha256 先頭 63d5b34c5d610475 —— **作者の答え・名前と突き合わせる前に固定**
 - Q4 結果(追補2): 第2便の誤り AC(CLIP、切り詰め)2 / AV 0 / AB 3 / AN 21。C1・C2 は「両方が誤る行」が 0 で満たさない —— AN は取りこぼし 0・AB は誤検出 0 なので、この条件はどの腕にも満たせなかった(登録の欠陥、判定は直さない)。次の登録は下限を AN∧AB の1本に
+- Q5 登録(0e2df31)。ユーザー「出してよい」→ census に母集団の一覧と全層の層だけの画の発注を頼んだ `outbox/note_q_census_q5_population_and_layer_images_order_20261116.md`
