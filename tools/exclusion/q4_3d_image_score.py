@@ -54,8 +54,6 @@ M = "laion/CLIP-ViT-L-14-laion2B-s32B-b82K"
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 model = CLIPModel.from_pretrained(M).to(dev).eval(); proc = CLIPProcessor.from_pretrained(M)
 with torch.no_grad():
-    t = proc(text=PROMPTS, return_tensors="pt", padding=True).to(dev)
-    tf = model.get_text_features(**t); tf = tf / tf.norm(dim=-1, keepdim=True)
     for iid, x in sorted(items.items()):
         im = Image.open(x["img"]).convert("RGBA"); a = np.asarray(im)
         m = (a[..., 3] > 0) & (a[..., :3].min(-1) < 250)
@@ -64,9 +62,8 @@ with torch.no_grad():
         if m.any():
             ys, xs = np.where(m); crop = full.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
         for tag, img in (("AC", crop), ("AC全面", full)):  # 追補1: 切り詰めた版が主、本体のまま(全面)も並べる
-            v = proc(images=img, return_tensors="pt").to(dev)
-            f = model.get_image_features(**v); f = f / f.norm(dim=-1, keepdim=True)
-            p = (100 * f @ tf.T).softmax(-1)[0].cpu().tolist()
+            v = proc(text=PROMPTS, images=img, return_tensors="pt", padding=True).to(dev)
+            p = model(**v).logits_per_image.softmax(-1)[0].cpu().tolist()
             k = max(range(5), key=lambda i: p[i])
             x[tag] = k == 0; x[tag + "p"] = p; x[tag + "lab"] = k
 x41, x49 = items["im50b_41"], items["im50b_49"]
