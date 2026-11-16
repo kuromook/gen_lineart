@@ -218,3 +218,5 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - 層の画 978 着(sha 一致)。IC1 Q4 の100層で AC 100/100 一致。IC2 白い4層は全部「3Dでない」
 - セル: 両方3D 111 / ANBだけ 21 / ACだけ 34 / 両方でない 812。各5行、20行(`data/q5/q5_trial20.csv` 27cb70e4bd8ecf74)。頁の画の発注はユーザーの承認待ち
 - 頁の画の発注をユーザー承認(「出してよい」)の後 census に頼んだ: `outbox/note_q_census_q5_trial20_page_images_order_20261117.md`
+
+- Q5 AV(Claude の目)20行を伏せて答えた(はい 9)。作者の答えの前に固定: `data/q5/av_answers.csv` sha256 d0aff3dc831d5035(鍵 `data/q5/blind_key.csv`、匿名の画は種 20261118 で混ぜた)
