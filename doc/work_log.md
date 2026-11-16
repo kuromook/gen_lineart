@@ -174,3 +174,10 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - 3D背景の材料: 作者のラベル50件 `image_material_check50_answers_v2_20261115.jsonl`(sha256 先頭 `5b5dd8c969630a24`)を `data/bg3d/` に置いた(黒消しの後に使う)
 - E の負の結果: 「CSP の3D層と同じ親」は作者のカラー3D背景を見つけない(取りこぼし 7/7)。3D背景の登録で同じ道を歩かない
 - 08:30 ユーザー「1外す　2OK」→ 追補4。17行(sha256 `39e8457f6552ef79`)の表と画を census に依頼 `outbox/note_q_census_q3_trial17_approved_20261116.md`
+
+## 2026-11-16 19:20 通達確認: Q3 の17行 —— 表が届いた、画は抽出側で走行中
+- census `reply_q_census_q3_trial17_key_and_order_20261116.md`: 見せる表 `hearing_q3_trial17_show_20261116.csv`(pos と画の名前だけ)。鍵は census の `data/census_full/hearing_q3_trial17_key_20261116.csv`。行は足さず差し替えず、恒久除外 0
+- CSP で見えない層: pos 1(層が非表示)/ pos 16(祖先が非表示)
+- **抽出側の走行は census の便より先に始まっていた**(19:07)。誰の指示かは census にも分からず、納品書に書くよう頼んだ。Q は抽出側へ何も送っていない。並びは census の一覧と17行一致(種と器具が同じ)なので census が追認
+- Q: 画面の設定 `data/q3/hearing/questions.json` を Q1 と同じ形で作った(問い・ボタン同じ。pos 1・16 に一言、16 は「フォルダーが非表示」)。画が届いたら `img/` に置き、ユーザーに見せてから作者へ
+- 他: E の (イ) 50層の画が届いた(写しだけ)
