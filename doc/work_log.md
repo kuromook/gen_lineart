@@ -188,3 +188,9 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - 非表示は pos 1・16(census と一致)。pos 2 は 14031×6543 の頁に 406×89 の小さな層 —— 画面では原寸で枠を見られるようにする
 - 合成は CanvasPreview と差がある行が8つ(トーンを平らに塗る・グラデーションを塗らない。Q1 と同じ限界)
 - 画は census の受信箱に 20:02 着。census が開かずに Q へ写すのを待つ
+
+## 2026-11-16 21:57 通達確認: Q3 の17行の画が届いた → 画面を立てた
+- census `reply_q_census_q3_trial17_images_and_second50_labels_20261116.md`: PNG 34枚、sha256 38本とも Q の受信箱で一致(Q で `sha256sum -c` し直した)。見せる表は census の表と同じ(改行コードだけ違う)、非表示は pos 1・16
+- 画を `data/q3/hearing/img/` に写した。pos 2 に一言(「問う層は頁に比べてとても小さい範囲です。赤い枠のところを拡大して見てください」)。点検 `interview_spec.py` 通る
+- サーバー: `interview_server.py data/q3/hearing/questions.json --answers data/q3/hearing/answers.jsonl --port 8791 --lan`(http://192.168.1.34:8791/)。**作者に渡すのはユーザーが画面を見た後**
+- E の裁定の回送(Q に効くもの): **切り出し・コラージュは作者が落としたい対象**(a で無理なら Q)。いまは印だけ → initial_notice に1行。ラフ・下絵は R。census の全層の非表示の印 `layer_visibility_20261116.csv`(非表示は落とす理由ではない)。E の『資料』の名前の規則と検定50枚(E の持ち分、読んだだけ)
