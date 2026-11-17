@@ -239,3 +239,6 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - ユーザー「１　OKだ」+「初期値に３D背景と入れておいて誤りなら作者が修正ぐらいの運用」。census に頼んだ `outbox/note_q_census_3d_background_prefill_in_hearing_tables_20261117.md`
 - 作者が3D背景と答えた20層の15はほぼ灰色。「カラー」ではなく取り込み画像の3D出力。ラスタのモノクロ3Dは R の側
 - census: 3D背景の先埋めを器具にした(全層で当たる 174、黒消しとの重なり 0)。その形でよいと返事
+
+## 2026-11-17 効果線(流線・集中線)を始める
+- ユーザーの指示。計画書 `doc/plan_effect_lines_20261117.md`。census に棚卸し(定規の有無・名前×定規×種別×時期・作者の過去のラベル)を頼んだ `outbox/note_q_census_effect_lines_inventory_20261117.md`
