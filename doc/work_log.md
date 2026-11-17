@@ -243,3 +243,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 ## 2026-11-17 効果線(流線・集中線)を始める
 - ユーザーの指示。計画書 `doc/plan_effect_lines_20261117.md`。census に棚卸し(定規の有無・名前×定規×種別×時期・作者の過去のラベル)を頼んだ `outbox/note_q_census_effect_lines_inventory_20261117.md`
 - 効果線は「外す対象」(ユーザー 11-17)。登録では誤検出を重く見る
+- Q9 登録と追補1。線の列の発注を census に頼んだ(ユーザー承認「出して良い」)`outbox/note_q_census_q9_line_stats_order_20261117.md`、7,643層 + 合成の図形
