@@ -220,3 +220,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - 頁の画の発注をユーザー承認(「出してよい」)の後 census に頼んだ: `outbox/note_q_census_q5_trial20_page_images_order_20261117.md`
 
 - Q5 AV(Claude の目)20行を伏せて答えた(はい 9)。作者の答えの前に固定: `data/q5/av_answers.csv` sha256 d0aff3dc831d5035(鍵 `data/q5/blind_key.csv`、匿名の画は種 20261118 で混ぜた)
+- Q5 聞き取りの画面を組んだ(追補3)。LAN の画面 :8792 でユーザーの確認待ち
