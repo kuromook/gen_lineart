@@ -248,3 +248,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 ## 2026-11-17 a v7 の後に残る層を数えた / E に種類の候補を回した
 - 残り 222,086(フォルダー・.lip・空を除くと .clip 画素あり 96,179、見える 82,454)。text 19,917 は全部 a が落としていた
 - filter 582・gradation 41 を種類の候補として、3d 133 は裁定で(ユーザー)と E に回した `outbox/note_q_e_kind_candidates_after_a_v7_20261117.md`
+- R に「便B は 11-14 にそろい R1 を走らせられる」と知らせた(ユーザー「OK　いれておいて」)`outbox/note_q_r_bundle_b_complete_r1_runnable_20261117.md`
