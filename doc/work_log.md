@@ -228,3 +228,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 
 ## 2026-11-17 Q7 登録と20行
 - ANB を印にするかの便。ボタンを「3D背景 / 3Dでない」に。棒 18/20 かつ A0 未満。20行を引いた(d4c14748bcf53c35)、頁の画を census に頼んだ `outbox/note_q_census_q7_trial20_page_images_order_20261117.md`
+- Q7 AV 20行を伏せて答えた(はい 9)。作者の答えの前に固定: `data/q7/av_answers.csv` sha256 ccaebc9033dffd14(鍵 `data/q7/blind_key.csv`、種 20261119)
