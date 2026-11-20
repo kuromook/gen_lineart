@@ -277,3 +277,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - ユーザー「ラスタ化コマ枠を先に」(追補6)。Q11 は止め、C1 は読んでいない。基盤に知らせる `note_foundation_q11_stop_rasterized_frames_first_20261120.md`
 - 2026-11-20 基盤の返事「Q の木でやる」(ユーザー)を受けた。initial_notice の次の一手を直し、census に棚卸しを問うた(note_q_census_rasterized_frames_inventory_20261120.md、写し基盤)
 - 2026-11-20 census の棚卸しを受けた(sha 2/2)。ユーザー: 枠は「専用の層に残す」/ 正解源「両方」。計画書 doc/plan_rasterized_panel_frames_20261120.md(段1 枠の層の同定・段2 コマ領域)。発注はまだ
+- 2026-11-20 R の依頼(薄いエフェクト・彩色の層が R4 の膜に混ざる。ユーザーの決定で Q へ)を待ち行列に入れた。始めていない(ラスタ化コマ枠が先)
