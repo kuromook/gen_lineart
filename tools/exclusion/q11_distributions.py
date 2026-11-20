@@ -99,3 +99,15 @@ for s in sorted(set(sset(r) for r in U.values())):
     print(f"  {s:16s} {len(ks):5d} 層: AF3 {a:4d} ({a/len(ks):.0%}) / AF3-noP {b:4d} / AF-A {c:4d}")
 print("  集中の組がパース線に回った組の数(T_n 未満、3条件を満たす層の中): "
       + str(sum(1 for k in T3 for p in pan[k] if int(p['n_long']) >= 5 and f(p['par_frac']) < 0.8 and f(p['conv_frac']) >= 0.8 and int(p['n_lines']) < TN)))
+
+print("\n## 5. IC2 既知の9層(器具の下限。8層未満で止まる。通っても支持にしない)")
+lay2i = {key(r): r for r in lay2}; got = 0
+for a in csv.DictReader(open("data/q9/effect_lines_author_answers_20261117.csv")):
+    k = key(a); r = lay2i.get(k); tag = "/".join(k[0].split(chr(92))[-3:]) + f" {k[1]}"
+    if r is None: print(f"  {tag}: 一覧に無い"); continue
+    if k not in U: print(f"  {tag}: 母集団の外({r['reason'] or r['koma_note']})"); continue
+    hit = af3(k); got += hit
+    a3, j = ls[k], jn[k]
+    print(f"  {tag}: AF3 {'拾う' if hit else '拾わない'} | 3条件 {k in T3s} (p50 {a3['len_p50']}, spd {a3['seg_len_per_drawn']}, jpl {j['junction_per_len']}) | 組: "
+          + "; ".join(f"{p['panel_key'][-6:]} n{p['n_long']} par{p['par_frac']} conv{p['conv_frac']} L{p['n_lines']}" for p in pan[k] if int(p['n_long']) >= 5))
+print(f"  AF3 が拾う: {got} / 9")
