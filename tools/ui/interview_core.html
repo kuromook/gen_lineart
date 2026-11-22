@@ -45,6 +45,13 @@ button:disabled{opacity:.45;cursor:default}
 @media (max-width:600px){main{padding:8px}header,footer{padding-left:16px;padding-right:16px}}
 .view img.px{image-rendering:pixelated}
 #zoomlbl.small{color:var(--warn)}
+/* 層を選ぶ問い(`pick_images`)。層が多い頁(30枚)があるので、この形だけ絵の並びを縦に送れる */
+main.pick{overflow:auto;align-content:flex-start}
+main.pick .pane{flex:1 1 220px;min-height:240px;max-height:46vh}
+main.pick .pane.lead{flex:2 1 440px;min-height:46vh}
+.pane.picked{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.pick-btn{min-height:32px;padding:2px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.pane.picked .pick-btn{background:var(--accent);border-color:var(--accent);color:#fff}
 </style>
 </head>
 <body>
@@ -62,14 +69,14 @@ button:disabled{opacity:.45;cursor:default}
     <button class="nav" id="prev">← 前へ</button>
     <button class="nav primary" id="next" disabled>保存して次へ (Enter)</button>
   </div>
-  <div id="status"></div>
+  <div id="status"></div><div id="picksum" style="font-size:13px;color:var(--accent)"></div>
 </footer>
 <div id="overlay"><div class="box" id="ovbox"></div></div>
 <script>
 // ---- データ: 組み立て器がここを置き換える。器具の用語を画面に出さないのは問いの作り手の仕事 ----
 const DATA = /*__INTERVIEW_DATA__*/null;
 const MODE = /*__INTERVIEW_MODE__*/"server";   // "server" | "artifact"
-const UI_VERSION = "interview_core 2026-11-07b";  // E の4点(等倍で始める・位置と直前・0.999・題)を取り込み
+const UI_VERSION = "interview_core 2026-11-22q";  // 11-22 Q: 層を選ぶ問い(pick_images、任意。無ければ前と同じ)  // E の4点(等倍で始める・位置と直前・0.999・題)を取り込み
 
 // 「どれでもない」「分からない」は外せない(指針 §2-1)
 const BUILTIN = [
@@ -92,6 +99,10 @@ const store = MODE==="server" ? {
 };
 
 // ---- 状態 ----
+// **層を選ぶ問い**(`pick_images: true`): 絵のうち `pick: true` の層を複数選べる。選んだら答えは「選んだ層」、
+// 選択肢を押すと選びは消える(どちらか一方。両方は残さない)
+const PICK = !!DATA.pick_images;
+let picked = new Set();
 let idx=0, sel=null, answers={}, savedThisSession=0, dimOthers=false, busy=false;
 // 判定は文脈で動きうる(色の同時対比と同じ形)。**どの位置で・直前に何を見せたか**を行に残す
 let shownSeq=0, shownNow=null, shownPrev=null;
@@ -154,12 +165,18 @@ function render(){
   $("note").textContent = it.note || "";
   const done=Object.keys(answers).length;
   $("progress").textContent = `${idx+1} / ${DATA.items.length} 問目 ・ 答えた ${done} / 残り ${DATA.items.length-done}`;
-  const box=$("panes"); box.innerHTML=""; panes.length=0;
+  const box=$("panes"); box.innerHTML=""; panes.length=0; box.classList.toggle("pick", PICK);
+  const prev0=answers[it.id]; picked = new Set(prev0 && prev0.picked ? prev0.picked : []);
   it.images.forEach(im=>{
-    const pane=document.createElement("div"); pane.className="pane"+(im.target?" target":"")+(dimOthers&&!im.target&&it.images.some(x=>x.target)?" dim":"");
+    const pane=document.createElement("div"); pane.className="pane"+(im.target?" target":"")+(im.lead?" lead":"")+(PICK&&im.pick&&picked.has(im.id)?" picked":"")+(dimOthers&&!im.target&&it.images.some(x=>x.target)?" dim":"");
     const cap=document.createElement("div"); cap.className="cap";
     const t=document.createElement("span"); t.innerHTML = im.target ? "<b>● 問う対象</b> " : ""; t.append(im.caption||"");
     const sl=document.createElement("span"); cap.append(t,sl);
+    if(PICK && im.pick){ const b=document.createElement("button"); b.className="pick-btn";
+      const lbl=()=>{ b.textContent = picked.has(im.id) ? "✓ 枠" : "枠として選ぶ"; };
+      lbl(); b.onclick=()=>{ if(picked.has(im.id)) picked.delete(im.id); else picked.add(im.id);
+        pane.classList.toggle("picked", picked.has(im.id)); lbl(); if(picked.size) sel=null; renderChoices(); };
+      cap.append(b); }
     const v=document.createElement("div"); v.className="view";
     const img=document.createElement("img"); img.alt=im.caption||""; img.draggable=false; v.append(img);
     pane.append(cap,v); box.append(pane);
@@ -168,7 +185,7 @@ function render(){
       apply();};
     img.src = im.src;
   });
-  const prev=answers[it.id]; sel = prev ? prev.value : null; $("comment").value = prev ? (prev.comment||"") : "";
+  const prev=answers[it.id]; sel = prev && prev.value!=="__picked__" ? prev.value : null; $("comment").value = prev ? (prev.comment||"") : "";
   renderChoices(); $("prev").disabled = idx===0;
   $("status").className=""; $("status").textContent = prev ? `前の答え: ${prev.label}(${prev.ts.slice(0,16).replace("T"," ")})。選び直すと新しい行として足されます(前の行は消えません)` : "";
 }
@@ -177,13 +194,19 @@ function renderChoices(){
   CHOICES.forEach(c=>{ const b=document.createElement("button"); b.className="ch"+(c.builtin?" builtin":"")+(sel===c.value?" on":"");
     if(c.key){const k=document.createElement("kbd"); k.textContent=c.key; b.append(k);} b.append(c.label);
     if(c.help){const s=document.createElement("small"); s.textContent=c.help; b.append(s);}
-    b.onclick=()=>{sel=c.value; renderChoices();}; box.append(b); });
-  $("next").disabled = sel===null || busy;
+    b.onclick=()=>{choose(c.value);}; box.append(b); });
+  $("next").disabled = !hasAnswer() || busy;
+  if(PICK) $("picksum").textContent = picked.size ? `選んだ層: ${picked.size} 枚` : "";
 }
+function hasAnswer(){ return sel!==null || (PICK && picked.size>0); }
+function choose(v){ sel=v; if(PICK && picked.size){ picked.clear(); document.querySelectorAll(".pane.picked").forEach(p=>p.classList.remove("picked")); document.querySelectorAll(".pick-btn").forEach(b=>b.textContent="枠として選ぶ"); } renderChoices(); }
 async function saveNext(){
-  if(sel===null||busy) return; const it=DATA.items[idx], c=CHOICES.find(x=>x.value===sel);
+  if(!hasAnswer()||busy) return; const it=DATA.items[idx];
+  const c = sel!==null ? CHOICES.find(x=>x.value===sel)
+    : {value:"__picked__", label:"選んだ層: "+it.images.filter(i=>picked.has(i.id)).map(i=>i.caption).join("、")};
   const row={interview_id:DATA.interview_id, item_id:it.id, item_version:it.version||null,
     images:it.images.map(i=>i.id||i.caption||""), value:c.value, label:c.label, comment:$("comment").value.trim(),
+    picked: PICK ? it.images.filter(i=>picked.has(i.id)).map(i=>i.id) : undefined,
     pos:idx, n_items:DATA.items.length, prev_item_id:shownPrev, shown_seq:shownSeq,
     shown_scale:(panes[0]&&panes[0].w)?Math.round(fitScale(panes[0])*view.z*1000)/1000:null,
     ts:new Date().toISOString(), ui_version:UI_VERSION, session:SESSION, mode:MODE};
@@ -207,7 +230,7 @@ document.addEventListener("keydown",e=>{
   const typing = document.activeElement===$("comment");
   if(typing){ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault(); saveNext();} if(e.key==="Escape") $("comment").blur(); return; }
   const c=CHOICES.find(x=>x.key===e.key);
-  if(c){ sel=c.value; renderChoices(); return; }
+  if(c){ choose(c.value); return; }
   if(e.key==="Enter"){ e.preventDefault(); saveNext(); }
   else if(e.key==="ArrowLeft"){ if(idx>0){idx--; view={z:1,cx:.5,cy:.5}; render();} }
   else if(e.key==="+"||e.key===";"){ const p=panes[0]; if(p){const r=p.view.getBoundingClientRect(); zoomAt(p,1.25,r.width/2,r.height/2);} }

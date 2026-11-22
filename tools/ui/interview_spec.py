@@ -60,6 +60,13 @@ def load_questions(path):
         for im in it.get("images", []):
             if not im.get("src"):
                 errs.append(f"items[{i}] の絵に src が無い")
+        if spec.get("pick_images"):
+            # 層を選ぶ問い(11-22 Q): 選べる絵には問いの中で重ならない id が要る(答えの行に id で残す)
+            pids = [im.get("id") for im in it.get("images", []) if im.get("pick")]
+            if not pids:
+                errs.append(f"items[{i}] に選べる絵(pick)が無い")
+            if None in pids or len(set(pids)) != len(pids):
+                errs.append(f"items[{i}] の選べる絵に id が無いか重なる")
     if errs:
         raise SpecError("問いの形の点検に落ちた:\n  - " + "\n  - ".join(errs))
     spec["item_ids"] = ids
