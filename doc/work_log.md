@@ -301,3 +301,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - 問い `tools/exclusion/q12_build_hearing.py` → `data/frames/q12_hearing/questions.json`(追跡しない)。層は上から順、名前は出さない(「層 k」・非表示の印だけ)
 - **機械の答え(AN・AF1)は先に埋めない**: 片方を埋めると作者の答えがその腕に寄り、C1 の比べ方が傾く。計画書の「先に埋める」は段2(コマの形)の話として残す
 - 次: ユーザーの承認 → 作者
+- 11:40 ユーザー「作者に渡してよい」。サーバーを `--lan` :8791 で起動(答え `data/frames/q12_hearing/q12_frame_layers_20261122_answers.jsonl`、追記だけ)
