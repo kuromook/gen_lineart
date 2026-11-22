@@ -67,3 +67,6 @@
 - 削り方の型が作者の削り方を代表するか
 - 名前の無い枠の層(段1 の AN 取りこぼし)の頁
 - 2023 の札(フォルダーの在る頁が 0)
+
+## 追補1(2026-11-22、材料の届く前・数は無い)—— B1 の器具の在りかを書き足す
+- B1 = `../lineart/tools/pair_extraction/extract_psd_line_koma_regions.py` の `recursive_xy_split`。既定の定数のまま、手を入れない
