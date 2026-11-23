@@ -18,7 +18,8 @@ TRACE = 40  # 同じ直線の判定に使う向きは細線を 40px たどって
 def clear_between(ink, a, b, skip):
     """両端から自分の線の墨を抜けた後(最大 skip×4 px)、間に墨が無いか"""
     L = np.linalg.norm(b - a); ts = np.arange(0, L, 1.0)
-    v = [bool(ink[int(round(p[0])), int(round(p[1]))]) for p in (a + (b - a) * t / L for t in ts)]
+    H, W = ink.shape  # 丸めで画の端(= 大きさ)に出る添字を収める(Q21 追補1。前に落ちずに回った計算の出力は変わらない)
+    v = [bool(ink[min(int(round(p[0])), H - 1), min(int(round(p[1])), W - 1)]) for p in (a + (b - a) * t / L for t in ts)]
     i = 0
     while i < len(v) and v[i] and i < 4 * skip: i += 1
     j = len(v) - 1
