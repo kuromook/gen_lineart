@@ -321,3 +321,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - Q16 聞き取り: ユーザー「作者に渡してよい」、LAN :8795(答え data/frames/q16_hearing/q16_panel_guess_20261123_answers.jsonl)
 - 2026-11-23 Q16 結果: 作者 合っている3・ほぼ3・違う3 → C1 満たす(6 ≥ 5)。ユーザー「まだ課題はありそうだが良くなってると思う」。作者の問い: q12_06 の閉じなかった理由・斜めのコマ・最大/最小でつなぐか・右コマを埋める
 - 2026-11-23 Q17 登録(R を新しい20頁、2022b・3作品)、IC1 合。census へ画の発注を依頼(ユーザー「新しいページでためしてみよう」)
+- Q17 聞き取り: ユーザー「作者に渡してよい」、LAN :8796(答え data/frames/q17_hearing/q17_panel_guess_new_pages_20261123_answers.jsonl)
