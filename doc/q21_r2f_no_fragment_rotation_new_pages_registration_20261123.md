@@ -55,3 +55,7 @@
 - 推し量り(印字 `data/frames/q21_build_print.txt`、器具 `tools/exclusion/q21_r2f.py`): 17頁のうち **推し量りが違う頁 9**(q20_04・05・07・08・10・13・15・17・20)/ 同じ頁 8 → **行 26** → 乱数で **13行 × 2回**(`data/frames/q21_hearing/questions_s1.json`・`_s2.json`)。NC1: R2f のコマが R2 より少ない頁 6。NC2: 違う頁 9 ≥ 3
 - IC3 合: 26枚の重ね画を見て、色が枠の層の上に在ること・四辺に触れる区画 0(印字でも 0)を確かめた(合っているかは読んでいない)。シート `data/frames/q21_dev/ic3_sheet.png`。層に人物の線が描かれている頁が3つ(q20_09・q20_11・q20_19 —— どちらの腕でも同じ推し量り)。「この層は枠ではない」を作者が選べる
 - C2(報告。合成の**点検の組**、5回目に開いた。印字 `data/frames/q21_syn_check_print.txt`): R2 平均 .852(d0 .996 / d1 .799 / d2 .994 / d3 .618、Q18 追補1と一致)/ **R2f 平均 .946**(d0 .997 / d1 .992 / d2 .996 / d3 .798)。d0 の多い 5・少ない 4 は両腕とも同じ(NC1 の合成の側: 増えていない)
+
+## 追補2(2026-11-23 23:00、作者に渡す)
+- **ユーザー(AskUserQuestion の答え)**「作者に渡してよい (Recommended)」/ 作る頁の10頁は「今回は聞かない (Recommended)」→ 副の聞き直しはしない
+- 第1回(13行)を LAN で開いた(`tools/ui/interview_server.py`、port 8771)。答え `data/frames/q21_hearing/q21_panel_guess_r2f_20261123_s1_answers.jsonl`。第2回は第1回の答えの後に開く
