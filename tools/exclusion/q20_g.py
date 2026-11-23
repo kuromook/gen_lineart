@@ -9,7 +9,7 @@ import q13_panels as Q, q14_panels as T, q16_rotate_join as R, q15_switch as S, 
 
 DS = 4                      # 探すときの縮尺(1/4、墨は 4×4 の最大で残す)
 ANG = np.arange(-20, 20.5, 1.0)
-RHO = 0.5                   # 区切りの証拠: 区切りの縁の線が覆う割合(調整する)
+RHO = 0.4                   # 区切りの証拠: 区切りの縁の線が覆う割合(調整する)
 INT_MAX = 0.10              # ノドの中の墨の割合の上限
 W_MAX_FULL = 48             # ノドの幅の上限(px、長辺 2048)
 MIN_SIDE = 0.05             # 割った両側の最小の幅(短辺の割合)
@@ -231,6 +231,173 @@ def arm_G3(img, sw, stats=None):
     return out
 
 
+# ---------- 第6版: 原寸の区切り探し(線の破片をまとめて向き合う2本を探す)+ R2f(4辺に証拠のある成分だけ回す) ----------
+OPT6 = {"replace": False, "fill_edge": 0.7}
+SIDE_MIN = 0.25   # R2f: 矩形の4辺それぞれを本物の墨が覆う割合の下限
+_LSD6 = None
+
+
+def rotate_rects_f(ink, sw):
+    """R.rotate_rects と同じ。ただし矩形の4辺それぞれに本物の墨が SIDE_MIN 以上あるときだけ回す"""
+    h, w = ink.shape; short = min(h, w)
+    lab, n = ndimage.label(ink, np.ones((3, 3)))
+    out = ink.copy()
+    k = np.ones((2 * (sw + 3) + 1,) * 2, np.uint8)
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        if sl is None or min(sl[0].stop - sl[0].start, sl[1].stop - sl[1].start) < 0.05 * short: continue
+        ys, xs = np.nonzero(lab[sl] == i); ys = ys + sl[0].start; xs = xs + sl[1].start
+        rect = cv2.minAreaRect(np.stack([xs, ys], 1).astype(np.float32)); box = cv2.boxPoints(rect)
+        per = np.zeros((h, w), np.uint8); cv2.polylines(per, [np.round(box).astype(np.int32)], True, 1, 1)
+        band = cv2.dilate(per, k) > 0
+        if band[ys, xs].mean() < M.RECT_IN2: continue
+        comp = np.zeros((h, w), np.uint8); comp[ys, xs] = 1; cd = cv2.dilate(comp, k) > 0
+        sides = []
+        for a in range(4):
+            sm = np.zeros((h, w), np.uint8); cv2.line(sm, tuple(np.round(box[a]).astype(int)), tuple(np.round(box[(a + 1) % 4]).astype(int)), 1, 1)
+            py, px = np.nonzero(sm); sides.append(cd[py, px].mean() if len(py) else 0)
+        if min(sides) < SIDE_MIN or np.mean(sides) < R.RECT_COVER: continue
+        cx, cy = rect[0]
+        x2 = np.round(2 * cx - xs).astype(int); y2 = np.round(2 * cy - ys).astype(int)
+        okm = (x2 >= 0) & (x2 < w) & (y2 >= 0) & (y2 < h); out[y2[okm], x2[okm]] = True
+    return out
+
+
+def arm_R2f(img, sw):
+    ink = img < 128
+    a = rotate_rects_f(ink, sw)
+    line = M.join_ends2(a, sw)
+    return M.regions(line, sw, evid=line & ~(a & ~ink))
+
+
+def segments(solid):
+    global _LSD6
+    if _LSD6 is None: _LSD6 = cv2.createLineSegmentDetector(cv2.LSD_REFINE_STD)
+    sg = _LSD6.detect((255 - solid.astype(np.uint8) * 255))[0]
+    if sg is None: return np.zeros((0, 4))
+    sg = sg.reshape(-1, 4)
+    L = np.hypot(sg[:, 2] - sg[:, 0], sg[:, 3] - sg[:, 1])
+    return sg[L >= 10]
+
+
+def lines_of(sg, horizontal):
+    """破片を角度(±2°)と位置(±3px)でまとめて線にする。[(角度, 位置 s, [(t0, t1), ...])]"""
+    out = []
+    for x0, y0, x1, y1 in sg:
+        a = np.degrees(np.arctan2(y1 - y0, x1 - x0))
+        a = (a + 90) % 180 - 90
+        if horizontal and abs(a) > 20: continue
+        if not horizontal and abs(a) < 70: continue
+        b = a if horizontal else (a - 90 if a > 0 else a + 90)   # 縦は垂直からのずれ
+        phi = np.radians(b)
+        if horizontal: n = (-np.sin(phi), np.cos(phi)); tv = (np.cos(phi), np.sin(phi))
+        else: n = (np.cos(phi), np.sin(phi)); tv = (-np.sin(phi), np.cos(phi))
+        sm = ((x0 + x1) / 2) * n[0] + ((y0 + y1) / 2) * n[1]
+        t0 = x0 * tv[0] + y0 * tv[1]; t1 = x1 * tv[0] + y1 * tv[1]
+        out.append((b, sm, min(t0, t1), max(t0, t1)))
+    out.sort(key=lambda r: r[1]); cl = []
+    for b, sm, t0, t1 in out:
+        if cl and abs(sm - cl[-1]["s"]) <= 3 and abs(b - cl[-1]["b"]) <= 2:
+            c = cl[-1]; c["iv"].append((t0, t1)); c["n"] += 1; c["s"] += (sm - c["s"]) / c["n"]
+        else: cl.append({"b": b, "s": sm, "iv": [(t0, t1)], "n": 1})
+    return cl
+
+
+def union_len(iv, lo, hi):
+    iv = sorted((max(a, lo), min(b, hi)) for a, b in iv if b > lo and a < hi)
+    tot = 0; cur = None
+    for a, b in iv:
+        if cur is None or a > cur[1]: 
+            if cur: tot += cur[1] - cur[0]
+            cur = [a, b]
+        else: cur[1] = max(cur[1], b)
+    if cur: tot += cur[1] - cur[0]
+    return tot
+
+
+def best_cut6(reg, solid, horizontal, short, lines):
+    ys, xs = np.nonzero(reg)
+    if len(ys) == 0: return None
+    best = None; L = MIN_SIDE * short
+    for i, c1 in enumerate(lines):
+        for c2 in lines[i:]:
+            if c2["s"] - c1["s"] > W_MAX_FULL: break
+            if abs(c2["b"] - c1["b"]) > 2: continue
+            b = (c1["b"] + c2["b"]) / 2; phi = np.radians(b)
+            if horizontal: n = (-np.sin(phi), np.cos(phi)); tv = (np.cos(phi), np.sin(phi))
+            else: n = (np.cos(phi), np.sin(phi)); tv = (-np.sin(phi), np.cos(phi))
+            s = xs * n[0] + ys * n[1]
+            s1, s2 = c1["s"], c2["s"]
+            if (s < s1 - L).sum() == 0 or s.min() > s1 - L or s.max() < s2 + L: continue
+            band = (s >= s1 - 2) & (s <= s2 + 2)
+            if band.sum() == 0: continue
+            t = xs[band] * tv[0] + ys[band] * tv[1]; lo, hi = t.min(), t.max()
+            if hi - lo < 0.5 * L: continue
+            cov = union_len(c1["iv"] + (c2["iv"] if c2 is not c1 else []), lo, hi) / (hi - lo)
+            if c2 is not c1 and s2 - s1 > 6:   # ノドの中は空(墨の割合)
+                inner = (s > s1 + 3) & (s < s2 - 3)
+                if inner.sum() and solid[ys[inner], xs[inner]].mean() > INT_MAX: continue
+            sc = (round(cov, 3), s2 - s1)
+            if cov >= RHO and (best is None or sc > best[0]): best = (sc, b, s1, s2, horizontal)
+    return best
+
+
+def split6(reg, cut):
+    _, b, s1, s2, horizontal = cut
+    phi = np.radians(b); h, w = reg.shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    n = (-np.sin(phi), np.cos(phi)) if horizontal else (np.cos(phi), np.sin(phi))
+    s = xx * n[0] + yy * n[1]
+    return reg & (s <= s1), reg & (s >= s2)
+
+
+def recurse6(reg, solid, short, depth, out, LH, LV):
+    if depth >= MAX_DEPTH: out.append(reg); return
+    c = best_cut6(reg, solid, True, short, LH) or best_cut6(reg, solid, False, short, LV)
+    if c is None: out.append(reg); return
+    a, b = split6(reg, c)
+    if a.sum() == 0 or b.sum() == 0: out.append(reg); return
+    recurse6(a, solid, short, depth + 1, out, LH, LV); recurse6(b, solid, short, depth + 1, out, LH, LV)
+
+
+def layout_leaves(reg, solid, short):
+    sg = segments(solid); LH = lines_of(sg, True); LV = lines_of(sg, False)
+    out = []; recurse6(reg, solid, short, 0, out, LH, LV); return out
+
+
+def arm_G6(img, sw, stats=None):
+    """R2f を土台に、作り方の区切りで割る・覆われていない区画を足す・破片の小さい長方形を区画で置き換える"""
+    ink = img < 128; h, w = ink.shape
+    reg, solid = base_rect(ink, sw)
+    if not reg.any(): return []
+    short = min(h, w); base = arm_R2f(img, sw)
+    ok = lambda l, th: l.sum() >= Q.MIN_AREA * h * w and edge_ink(l, solid, sw) >= EDGE_INK and thick(l) >= th * short
+    out = []; nsplit = 0
+    for p in base:
+        lv = [l for l in layout_leaves(p, solid, short) if ok(l, MIN_THICK)]
+        if len(lv) >= 2: out += lv; nsplit += 1
+        else: out.append(p)
+    leaves = [l for l in layout_leaves(reg, solid, short) if ok(l, MIN_THICK)]
+    nrep = 0
+    for l in (leaves if OPT6["replace"] else []):
+        inside = [k for k, m in enumerate(out) if (m & l).sum() >= INSIDE * m.sum()]
+        crossing = [k for k, m in enumerate(out) if k not in inside and (m & l).sum() > 0.1 * l.sum()]
+        if len(inside) == 1 and not crossing:
+            m = out[inside[0]]
+            if (m & l).sum() / (m | l).sum() < 0.9: out[inside[0]] = l | m; nrep += 1
+    cov = np.zeros((h, w), bool)
+    for p in out: cov |= p
+    nfill = 0
+    for l in leaves:
+        if (l & cov).sum() >= FILL_COVER * l.sum(): continue
+        add = l & ~cov; lab, n = ndimage.label(add)
+        if n == 0: continue
+        sizes = ndimage.sum(add, lab, np.arange(1, n + 1)); big = lab == (1 + int(np.argmax(sizes)))
+        if not ok(big, MIN_THICK_FILL) or edge_ink(big, solid, sw) < OPT6["fill_edge"]: continue
+        out.append(big); cov |= big; nfill += 1
+    if stats is not None: stats.update(n=len(out), n_split=nsplit, n_replace=nrep, n_fill=nfill, n_leaf=len(leaves))
+    return out
+
+
 def ic():
     def page(erase):
         h, w = 2048, 1448; img = np.full((h, w), 255, np.uint8)
@@ -247,7 +414,7 @@ def ic():
         print(f"{name}: 推し量り {len(pred)} / 値 {v:.4f} {st} → {'合' if len(pred) == 6 and v >= 0.99 else '外れ'}")
 
 
-ARM = arm_G2
+ARM = arm_G6
 
 if __name__ == "__main__":
     m = sys.argv[1]
