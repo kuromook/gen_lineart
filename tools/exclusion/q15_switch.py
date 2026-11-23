@@ -144,7 +144,6 @@ def author(g):
             {"value": "match", "label": "合っている", "help": "コマの数も形も合う"},
             {"value": "near", "label": "ほぼ合う", "help": "1〜2コマ違う(足りない・余計・つながっている)"},
             {"value": "wrong", "label": "違う", "help": "3コマ以上違う、または形が大きく違う"},
-            {"value": "__unknown__", "label": "分からない", "help": "一言あれば自由記入に"},
         ],
         "items": items,
     }
