@@ -11,7 +11,12 @@ VARS = {
     "G6_rep_fill": lambda img, sw: run(img, sw, True, 0.5),
     "G6_fill": lambda img, sw: run(img, sw, False, 0.7),
     "G6_split": lambda img, sw: run(img, sw, False, 9.0),
+    "G6_fill05": lambda img, sw: run(img, sw, False, 0.5),
 }
+# 引数で案を選ぶ(追補4: G6_fill05 だけを足して測った。前の5案の出力は q20_variants_tune.json)
+SEL = sys.argv[1:] or list(VARS)
+VARS = {k: VARS[k] for k in SEL}
+TAG = "" if not sys.argv[1:] else "_" + "_".join(SEL)
 
 
 def run(img, sw, rep, fe):
@@ -33,7 +38,7 @@ def job(r):
 
 if __name__ == "__main__":
     with Pool(8) as p: rows = [x for ch in p.imap_unordered(job, Q.rows("tune")) for x in ch]
-    json.dump(rows, open("data/frames/q20_variants_tune.json", "w"))
+    json.dump(rows, open(f"data/frames/q20_variants_tune{TAG}.json", "w"))
     for k in VARS:
         meds = [np.median([r[k] for r in rows if r["cut"] == c]) for c in T.CUTS]
         over = sum(r["n_" + k] > r["n_true"] for r in rows if r["cut"] == "d0"); under = sum(r["n_" + k] < r["n_true"] for r in rows if r["cut"] == "d0")
