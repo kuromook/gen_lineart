@@ -100,7 +100,12 @@ def arm_R(img, sw, D, theta, stats=None):
     line[0, :] = line[-1, :] = line[:, 0] = line[:, -1] = True
     lab, n = ndimage.label(~line)
     sizes = ndimage.sum(np.ones_like(lab), lab, index=np.arange(1, n + 1))
-    regs = [lab == i for i in range(1, n + 1) if sizes[i - 1] >= Q.MIN_AREA * h * w]
+    regs = []
+    for i in range(1, n + 1):
+        if sizes[i - 1] < Q.MIN_AREA * h * w: continue
+        m = lab == i
+        if m[1].any() and m[-2].any() and m[:, 1].any() and m[:, -2].any(): continue  # 四辺に触れる区画(追補2)
+        regs.append(m)
     keep = []
     for m in regs:
         f = ndimage.binary_fill_holes(cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0)
