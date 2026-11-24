@@ -54,3 +54,6 @@
 - IC2 合: sha256 6行 OK(PNG 5 + 対応表)、5枚とも 1448×2048(頁と層で同じ)
 - IC1: 候補3層の census の値を発注の路・層で引き直した —— L214 純度 .2327・成分 1 / L215 .1247・1 / L38 .0731・1。3層とも決まりに当たる(どれも黒の純度の側)。作った6層の値は `data/frames/q28_proxy_vs_author_print.txt` のまま(同じ census の表)
 - 表: `data/frames/q28_hearing/questions.json`(20行、行の id は中立 q28_r01〜、並びは乱数 種 20261124。候補は r18・r19 —— `arm_log.json` にだけ書く)、器具 `tools/exclusion/q28_hearing.py`
+
+## 追補3(2026-11-24、作者に渡す)
+- **ユーザー(AskUserQuestion の答え)**「作者に渡してよい (Recommended)」→ 20行を LAN で開いた(port 8771)
