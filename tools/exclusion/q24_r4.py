@@ -138,5 +138,59 @@ def syn():
         print(f"{k:7s} 平均 {np.mean(meds):.4f} d1-3 {np.mean(meds[1:]):.4f} | " + " / ".join(f"{c} {m:.3f}" for c, m in zip(T.CUTS, meds)) + f" | d0 多い {over} 少ない {under}")
 
 
+def r3u_answers():
+    """頁ごとの R3u の答え: Q23 で R3u が変わった頁は Q23 の答え、変わらない頁は R2 の答え"""
+    log = json.load(open("data/frames/q23_hearing/arm_log.json")); ans = {}
+    for s in ("s1", "s2"):
+        for l in open(f"data/frames/q23_hearing/q23_panel_guess_r3_20261124_{s}_answers.jsonl"):
+            a = json.loads(l); ans[a["item_id"]] = a["value"]
+    out = {}
+    for r in log:
+        v = r["r2_answer"]
+        for x in r.get("rows", []):
+            if "R3u" in x["arms"]: v = ans[x["id"]]
+        out[r["q"]] = v
+    return out
+
+
+def pages_job(t):
+    q, lp, pp, v, src = t
+    g = cv2.imread(lp, 0); img = np.where(g < 128, 0, 255).astype(np.uint8); sw = Q.stroke_width(img); st = {}
+    pu = r3u(img, sw); p4 = ARM(img, sw, st)
+    return q, lp, pp, pu, p4, st
+
+
+def pages():
+    base = r3u_answers(); J = [j for j in R3.judged()]
+    EX = {"integrated", "unusable", "__none__", "not_frame"}
+    keep = [j for j in J if base[j[0]] not in EX]
+    print("作者が判定した頁", len(J), "/ 頁の答えで外す", len(J) - len(keep), [j[0] for j in J if base[j[0]] in EX])
+    with Pool(8) as p: res = p.map(pages_job, keep)
+    OUT = "data/frames/q24_hearing/"; os.makedirs(OUT + "img", exist_ok=True); items, log = [], []
+    for q, lp, pp, pu, p4, st in res:
+        ch = not M.same(pu, p4)
+        log.append({"q": q, "r3u_answer": base[q], "n_r3u": len(pu), "n_r4": len(p4), "changed": ch, **{k: v for k, v in st.items() if k != "d_diff"}})
+        if not ch: continue
+        g = cv2.imread(lp, 0); shutil.copy(pp, OUT + f"img/{q}_page.png"); cv2.imwrite(OUT + f"img/{q}_layer.png", g)
+        cv2.imwrite(OUT + f"img/{q}_r4.png", S.overlay(g, p4))
+        items.append({"id": q, "images": [
+            {"id": "page", "src": f"img/{q}_page.png", "caption": "頁の絵"},
+            {"id": "layer", "src": f"img/{q}_layer.png", "caption": "枠の層(名前で選んだ層)"},
+            {"id": "pred", "src": f"img/{q}_r4.png", "caption": "推し量ったコマ(番号つき)", "target": True}]})
+        print(q, "R3u の答え", base[q], "コマ", len(pu), "→", len(p4), "閉じた", st["n_close"], "食い違い", st["n_mismatch"])
+    json.dump(log, open(OUT + "arm_log.json", "w"), ensure_ascii=False, indent=1)
+    print("変わった頁", len(items), "/ 閉じたコの字の計", sum(r["n_close"] for r in log), "/ 食い違いで閉じない計", sum(r["n_mismatch"] for r in log))
+    random.Random(20261124).shuffle(items)
+    ses = [items] if len(items) <= 20 else [items[0::2], items[1::2]]
+    for i, its in enumerate(ses, 1):
+        sfx = "" if len(ses) == 1 else f"_s{i}"
+        spec = json.load(open("data/frames/q22_hearing/questions.json"))
+        spec.update(interview_id=f"q24_panel_guess_r4_20261124{sfx}", page_title=f"推し量ったコマ Q24{sfx}",
+                    question="色で塗った「推し量ったコマ」は、この頁の本当のコマと合っていますか?(前に答えた頁を、直したやり方でもう一度)",
+                    decides="コの字の破片を、最後の辺を一番遠い所で閉じるやり方が効いたかが決まる", items=its)
+        json.dump(spec, open(OUT + f"questions{sfx}.json", "w"), ensure_ascii=False, indent=1)
+        print(f"表{sfx}: {len(its)} 行")
+
+
 if __name__ == "__main__":
-    {"ic": ic, "syn": syn}[sys.argv[1]]()
+    {"ic": ic, "syn": syn, "pages": pages}[sys.argv[1]]()
