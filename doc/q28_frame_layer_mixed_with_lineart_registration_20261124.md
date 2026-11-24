@@ -44,3 +44,7 @@
 ## What this run cannot settle
 - 名前の候補の無い頁の層・候補が2枚の頁の扱い
 - 一体の層からコマを取る方法(作者「別路線」)
+
+## 追補1(2026-11-24、引いた層と発注)
+- 候補でない18層: Q22 の未見88頁(Q22・Q27 で聞いた頁を除く、同じ層を畳む。88頁に候補は 0)から札ごと(2022b 5・2023 1・2023b 1・2024 3・2024b 5・2024c 3)。`data/frames/q28_negatives_20261124.json`、器具 `tools/exclusion/q28_draw.py`
+- 候補2頁の画を census へ発注(`outbox/note_q_census_q28_mixed_candidates_images_order_20261124.md`、一覧 sha256 先頭 `b5d86dbebb815985`)
