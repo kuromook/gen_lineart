@@ -34,3 +34,7 @@
 ## What this run cannot settle
 - 名前の候補の無い頁・一体の層
 - R6 の効き目(2頁)
+
+## 追補1(2026-11-24、表。作者の答えは無い。印字 `data/frames/q27_build_print.txt`、器具 `tools/exclusion/q27_unseen.py`)
+- IC1 合(11/11 頁でコマの数が Q26 の数えと一致)/ 四辺に触れる区画 0 / IC2 合(22枚で色が枠の層の上。シート `data/frames/q27_dev/ic2_sheet.png`。合っているかは読まない)
+- 行 22(R5 ≠ R2 の9頁 × 2・R6 ≠ R5 の2頁 × 2。R6 は9頁で R5 と同じ・R5 は2頁で R2 と同じ)→ 11行 × 2回、同じ頁の2行は別の回
