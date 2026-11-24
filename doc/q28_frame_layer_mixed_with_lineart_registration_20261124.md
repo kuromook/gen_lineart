@@ -48,3 +48,9 @@
 ## 追補1(2026-11-24、引いた層と発注)
 - 候補でない18層: Q22 の未見88頁(Q22・Q27 で聞いた頁を除く、同じ層を畳む。88頁に候補は 0)から札ごと(2022b 5・2023 1・2023b 1・2024 3・2024b 5・2024c 3)。`data/frames/q28_negatives_20261124.json`、器具 `tools/exclusion/q28_draw.py`
 - 候補2頁の画を census へ発注(`outbox/note_q_census_q28_mixed_candidates_images_order_20261124.md`、一覧 sha256 先頭 `b5d86dbebb815985`)
+
+## 追補2(2026-11-24、画の受け取りと点検。作者の答えはまだ無い。印字 `data/frames/q28_ic_print.txt`)
+- census の納品(`inbox/reply_census_q_q28_images_delivered_20261124.md`): 頁 2 + 層 3、描けなかった 0、恒久除外 0
+- IC2 合: sha256 6行 OK(PNG 5 + 対応表)、5枚とも 1448×2048(頁と層で同じ)
+- IC1: 候補3層の census の値を発注の路・層で引き直した —— L214 純度 .2327・成分 1 / L215 .1247・1 / L38 .0731・1。3層とも決まりに当たる(どれも黒の純度の側)。作った6層の値は `data/frames/q28_proxy_vs_author_print.txt` のまま(同じ census の表)
+- 表: `data/frames/q28_hearing/questions.json`(20行、行の id は中立 q28_r01〜、並びは乱数 種 20261124。候補は r18・r19 —— `arm_log.json` にだけ書く)、器具 `tools/exclusion/q28_hearing.py`
