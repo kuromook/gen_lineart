@@ -350,3 +350,8 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - Q30: 名前 effect × AF3 0 → 描き文字 8/10(外れ 線画 1・黒消し 1)、対照 AF3 1 は効果線 5/5、名前 描き文字 5/5。ユーザー「OK」→ `kakimoji_guess`(11,402行)を census へ(追補5)
 - ユーザー「effectの名前のレイヤに対し黒消しの判定と効果線の判定をしてどちらでもないものを描き文字と推測するほうが筋が良さそうだ？」→ 分布を見る案に「1 矩形もしくは矩形の合体であることも加えて」
 - Q2 の A3r の列(長方形の和)を名前 effect の 2,294層に同じ器具で、の発注を census に頼んだ(`outbox/note_q_census_q31_effect_layers_a3r_order_20261125.md`)。承認は census がユーザーに取る
+
+## 2026-11-26 E の通達「a は層の札で合成からの削除ではない」を受けた
+- `note_qrs_e_a_is_a_label_not_a_delete_20261126.md`。`template_excluded` を合成の操作に直結させない、外す器具は `a_is_clipping_base` で乗る層を先に別扱い、`is_base_mask` と土台の列は別
+- Q の器具・文書を grep: `template_excluded` / `a_verdict` / `a_is_clipping_base` / `is_base_mask` の使用 0。Q は a を (b) として使っていない。E への返事は不要(E は使っている器具が在るときだけ教えてと書いている)
+- Q31(名前 effect の層の黒消し)で合成から外す器具を書くときはこの通達に従う
