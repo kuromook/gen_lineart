@@ -356,3 +356,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - Q の器具・文書を grep: `template_excluded` / `a_verdict` / `a_is_clipping_base` / `is_base_mask` の使用 0。Q は a を (b) として使っていない。E への返事は不要(E は使っている器具が在るときだけ教えてと書いている)
 - Q31(名前 effect の層の黒消し)で合成から外す器具を書くときはこの通達に従う
 - 2026-11-26 S が Q のコマの結果を待っていた(S の待ち5、ユーザー 11-21「待とう」)→ `outbox/reply_s_q_panel_status_20261126.md` を S・基盤へ: R5 で一区切り・棚上げ、範囲は名前の候補の枠の層が1枚の頁だけ、一体の層は見分け無し(Q28)、区画は Q の data/ に在り要るなら census 経由。S を SendMessage で起こした
+- 2026-11-26 E の通達 `note_census_e_a_v10_shitaji_applied_two_corrections_20261126.md` §4(R・Q 向け、情報): `輪郭線` 292層(下地と同じ親 268 / 持たない 24、vector 9、2014 の .lip にも LT 変換らしい出力)。3D 出力の線画(作者 11-13「独立の種別」)の側の問い。Q の母集団(名前 effect・描き文字)には入らず、Q の器具・文書の使用 0。返事なし、動かすものなし
