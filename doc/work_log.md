@@ -355,3 +355,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - `note_qrs_e_a_is_a_label_not_a_delete_20261126.md`。`template_excluded` を合成の操作に直結させない、外す器具は `a_is_clipping_base` で乗る層を先に別扱い、`is_base_mask` と土台の列は別
 - Q の器具・文書を grep: `template_excluded` / `a_verdict` / `a_is_clipping_base` / `is_base_mask` の使用 0。Q は a を (b) として使っていない。E への返事は不要(E は使っている器具が在るときだけ教えてと書いている)
 - Q31(名前 effect の層の黒消し)で合成から外す器具を書くときはこの通達に従う
+- 2026-11-26 S が Q のコマの結果を待っていた(S の待ち5、ユーザー 11-21「待とう」)→ `outbox/reply_s_q_panel_status_20261126.md` を S・基盤へ: R5 で一区切り・棚上げ、範囲は名前の候補の枠の層が1枚の頁だけ、一体の層は見分け無し(Q28)、区画は Q の data/ に在り要るなら census 経由。S を SendMessage で起こした
