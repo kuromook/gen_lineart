@@ -71,3 +71,6 @@
 - **IC1: 20行とも頁と層の画が同じ大きさ**(器具が違えば止まる)、層の鍵が20行の表と一致
 - 頁の合成でトーンを平らに塗った頁 18・グラデーションを塗らなかった頁 17・描けなかった層がある頁 2(計 3)→ 頁の絵の説明に書いた(Q31 の器具に「グラデーションは塗っていない」を足した)
 - 表: `data/frames/q32_hearing/questions.json`(20行、id 中立 q32_r01〜、種 20261128、群は `arm_log.json` にだけ。C 10・X 5・O 5)、器具 `tools/exclusion/q32_hearing.py`。ボタンは Q31 と同じ
+
+## 追補4(2026-11-28、作者に渡す)
+- **ユーザー(AskUserQuestion の答え)「作者に渡してよい (Recommended)」** → 20行を LAN で開いた(port 8771)。答えの置き場 `data/frames/q32_hearing/q32_effect_classes_20261128_answers.jsonl`
