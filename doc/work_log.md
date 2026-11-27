@@ -386,3 +386,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - 登録 `doc/q31_effect_name_kuro_keshi_rect_union_registration_20261127.md` 追補1〜5。ユーザー承認で作者に渡した
 - R 黒消し 3・描き文字 5 / O 描き文字 5・効果線 3 / E1 効果線 3・その他 1(頬の線)。動きの線 0
 - 報告の腕 KS(長方形の和の面積 ≥ .8)は R の中で 3/3 黒消し・0/5 —— 見た後の線なので新しい登録で確かめる
+- 2026-11-27 基盤の通達 `reply_all_track_e_closes_layer_sort_opens_20261127.md`: E を閉じ、a・画面の部品 `tools/ui/`・ComicStudio は LS(`layer-sort`)へ。b は Q のまま。起こす宛先から E が外れ LS が入る。E の 11-26 通達への返事は LS へ、とあったので `outbox/reply_ls_q_a_label_not_delete_ack_20261127.md`(a の列の使用 0 を再確認)を LS・基盤・census へ
