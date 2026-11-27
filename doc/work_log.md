@@ -388,3 +388,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - 報告の腕 KS(長方形の和の面積 ≥ .8)は R の中で 3/3 黒消し・0/5 —— 見た後の線なので新しい登録で確かめる
 - 2026-11-27 基盤の通達 `reply_all_track_e_closes_layer_sort_opens_20261127.md`: E を閉じ、a・画面の部品 `tools/ui/`・ComicStudio は LS(`layer-sort`)へ。b は Q のまま。起こす宛先から E が外れ LS が入る。E の 11-26 通達への返事は LS へ、とあったので `outbox/reply_ls_q_a_label_not_delete_ack_20261127.md`(a の列の使用 0 を再確認)を LS・基盤・census へ
 - 2026-11-28 Q32 結果(登録の追補5): C 10行 黒消し 6・効果線 4 → 判定保留。曲線の条件で描き文字は消えた(NC2 0)が、直線の太い効果線を拾う(NC3 4、succor・ben の 2019)。KS 1 は 5/5 黒消し(報告、Q31 と足して 8/8)
+- 2026-11-28 ユーザー: 平行で太い流線だけの効果線の層は長方形と誤認される・珍しい・規則は作らず作者の裁定(Q32 追補6)
