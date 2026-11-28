@@ -418,6 +418,12 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path='data/census_full/cs_v3/comicstudio_v3_layers_PRIVATE_v2_20261129.csv',
+         what='ComicStudio v3 の層の表 _v2(写し。宛先は Track LS): 画布 600dpi の頁で .cra のずれの単位を直し、画布に置いた後の画素の列だけを直した。216,622行・列は前と同じ。census で突き合わせて、違うのはその列の 3,081層だけ(他の列は全行同じ)。縮小画との答え合わせ 4,808頁も同封',
+         why_not_yet='使うのは LS。census の層名の棚卸しは層の上の画素の列を使い、置いた後の列を使わないので数は変わらない(作り直さない)。前の表は消さない'),
+    dict(path='data/census_full/r2a2_images/r2a2_stage_images_check_20261128.csv',
+         what='便R2a の引き直し9層の画 27枚(sha 29本一致)と抽出の点検の表2本。Track R へ写し、行 → 画の対応の表(20行そろった)を置いた',
+         why_not_yet='聞き取りの画。答えは R が受けて返す。空・描けない・白一色 0。頁全体を1色で塗った層 1・ごく薄い層 2'),
     dict(path='outbox/push_census_order_cpg_mask_presence_hkr_20261129.md',
          what='Track LS の頼みを抽出側へ回した発注: ComicStudio の層の形式に層ごとのマスクが在るか、答え合わせの1作品(版5、CSP で変換したもの)でマスクを持つ層の数とそのうち .cra が空か描いた画素0の層の数。ユーザーの承認 2026-11-29',
          why_not_yet='発注した。答え待ち。数だけで画は作らない。答えは版5の話で版4 へ広げない'),
