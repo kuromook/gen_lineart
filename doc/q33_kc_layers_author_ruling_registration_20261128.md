@@ -47,3 +47,9 @@
 
 ## 追補4(2026-11-28、1便を作者に渡す)
 - **ユーザー(AskUserQuestion の答え)「作者に渡してよい (Recommended)」** → 1便 20行を LAN で開いた(port 8771)。答えの置き場 `data/frames/q33_hearing_b1/q33_kc_ruling_b1_20261128_answers.jsonl`
+
+## 追補5(2026-11-28、1便の結果。verify_answers 一致 20/20、選び直し 0、どれでもない 0、分からない 0、一言 1。印字 `data/q31/q33_result_b1_print_20261128.txt`、器具 `tools/exclusion/q33_result.py`)
+- 1便 20行: **黒消し 19 / その他 1**
+- **KS 1 の19行は 19/19 黒消し → 予想(≥ 90%)どおり**。KS の線を引いた後の新しい行での最初の確かめ。作品は ako7 7・ako8 6・ako9 6(2019〜2020)の中だけ
+- KS 0 の1行(succor、2019)は「その他」、作者の一言「回想用のコマ枠外のベタ　(黒けしと誤判定しないためには面積でみるしかないか？)」—— Q32 の効果線4行と同じく KS 0 の KC の誤り
+- 2便 8行(全部 KS 1)の表: `data/frames/q33_hearing_b2/questions.json`(id q33b_r01〜、種 20261130)、器具 `tools/exclusion/q33_hearing_b2.py`。**IC1: 8行とも頁と層の画が同じ大きさ**
