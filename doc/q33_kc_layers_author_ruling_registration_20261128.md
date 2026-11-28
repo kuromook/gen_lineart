@@ -44,3 +44,6 @@
 - **IC1: 1便 20行とも頁と層の画が同じ大きさ**(器具が違えば止まる)。2便 8行は表を作るときに同じ器具で確かめる
 - 頁の説明: トーンを平らに塗った頁 20、描けなかった層がある頁 0
 - 表: `data/frames/q33_hearing_b1/questions.json`(20行、id 中立 q33a_r01〜、種 20261129)、器具 `tools/exclusion/q33_hearing.py`。ボタンは Q31・Q32 と同じ
+
+## 追補4(2026-11-28、1便を作者に渡す)
+- **ユーザー(AskUserQuestion の答え)「作者に渡してよい (Recommended)」** → 1便 20行を LAN で開いた(port 8771)。答えの置き場 `data/frames/q33_hearing_b1/q33_kc_ruling_b1_20261128_answers.jsonl`
