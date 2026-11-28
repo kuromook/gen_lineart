@@ -1,6 +1,6 @@
 """a の表の『名前』で確定の行が、ComicStudio v3 の層の表に何層あるかを数える(落とさない。曝露を見るだけ)。
 
-- 母集団: 抽出側 `comicstudio_v3_layers_PRIVATE_20261128.csv`(216,622層。`.cru` と名簿の先頭の型紙の塊は入っていない)
+- 母集団: 抽出側 `comicstudio_v3_layers_PRIVATE_v2_20261129.csv`(216,622層。`.cru` と名簿の先頭の型紙の塊は入っていない)
 - 名前は完全一致(`picture_exclusion_filter.py` と同じ。全角半角・空白を畳まない)
 - `.clip` の種別(raster / folder / mask_fill …)と `.cpg` の拡張子は**別の区分**なので、種別は当てずに拡張子ごとに印字する(規律13)
 - 表の鍵(名前)だけを印字する。表に無い名前は印字しない(`text` の層名を出さないため。条例9)
@@ -19,7 +19,7 @@ from picture_exclusion_filter import load_rules  # noqa: E402
 
 TABLE = "config/picture_exclusion_draft_20261111.tsv"
 PAGES = "data/comicstudio/comicstudio_v3_pages_20261128.csv"
-LAYERS = "data/comicstudio/comicstudio_v3_layers_PRIVATE_20261128.csv"
+LAYERS = "data/comicstudio/comicstudio_v3_layers_PRIVATE_v2_20261129.csv"
 
 
 def main():

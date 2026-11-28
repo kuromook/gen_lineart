@@ -17,7 +17,7 @@ import collections
 import csv
 import io
 
-LAYERS = "data/comicstudio/comicstudio_v3_layers_PRIVATE_20261128.csv"
+LAYERS = "data/comicstudio/comicstudio_v3_layers_PRIVATE_v2_20261129.csv"
 
 
 def main():

@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from picture_exclusion_filter import load_rules  # noqa: E402
 
 TABLE = "config/picture_exclusion_draft_20261111.tsv"
-LAYERS = "data/comicstudio/comicstudio_v3_layers_PRIVATE_20261128.csv"
+LAYERS = "data/comicstudio/comicstudio_v3_layers_PRIVATE_v2_20261129.csv"
 PAGES = "data/comicstudio/comicstudio_v3_pages_20261128.csv"
 OUT = "data/comicstudio/cpg_name_hearing_round1_rows_20261128.csv"
 N_ROWS = 20
