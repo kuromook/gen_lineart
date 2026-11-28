@@ -12,6 +12,9 @@
 - **但し書き(列の説明)**: 20行の群は狙って引いた行。札の数を名前 effect の層の割合として引用しない。
   KS の当たる層は5つの作品フォルダーの中だけで、その外の黒消しは確かめていない
 
+- **併合の列 `author_class_v2`**(ユーザーの決定 2026-11-28、Q へ直接、逐語):「どうも調べたところ、動きの線にはレイヤ名に「描き文字」が入ってるものが多数あるようだ　これは レイヤにかき文字をかいたあとに白フチもしくは白文字に反転して黒フチをつけるオートアクションを設定していたが、動きの線にもこのオートアクションを適用して使ったことがかなりの頻度であったことによる　かき文字と動きの線を判別・分類することは特段大きなメリットがなく、ここは分類しない（「描き文字・動きの線」という分類にわりあてる）ことにしたい」
+  —— `描き文字` と `動きの線` → `描き文字・動きの線`、他はそのまま。**`author_label`(ボタンの語)は書き換えない**
+
 出力 `data/census_full/q31/q_effect_author_labels_20261128.csv`(非公開)。
 """
 import collections
@@ -29,6 +32,7 @@ ANS = os.path.join(D, "q_effect_layer_author_labels_q31_q33_20261128.csv")
 LATE = os.path.join(D, "q_effect_ks1_copy_late_layers_20261128.csv")
 COPIES = os.path.join(ROOT, "data", "census_full", "page_file_copies_20261123.csv")
 OUT = os.path.join(D, "q_effect_author_labels_20261128.csv")
+MERGE = {"描き文字": "描き文字・動きの線", "動きの線": "描き文字・動きの線"}
 SHA = {ANS: "6d38f6722ecd8642", LATE: "9da7980540d0aa39"}
 
 
@@ -79,11 +83,15 @@ def main() -> int:
                         label_source="写しから(作者は見ていない)", registration=lab[(e, i)]["registration"],
                         item_id=lab[(e, i)]["item_id"], copied_from_page=e))
     n_cp = len(out) - len(ans)
+    for r in out:
+        r["author_class_v2"] = MERGE.get(r["author_label"], r["author_label"])
     print(f"    写しの遅い方 {len(late)} 層 → 写した {n_cp} / 写さなかった {sum(drop.values())}")
     for k, v in drop.most_common():
         print(f"      {v:3d}  {k}")
     print("    写した層の札: " + " / ".join(f"{k} {v}" for k, v in collections.Counter(
         r["author_label"] for r in out if r["label_source"] != "作者").most_common()))
+    print("    併合の列 author_class_v2(ユーザー 11-28): " + " / ".join(f"{k} {v}" for k, v in collections.Counter(
+        r["author_class_v2"] for r in out).most_common()))
     with open(OUT, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     print(f"    → {OUT}({len(out)} 行、非公開)")
