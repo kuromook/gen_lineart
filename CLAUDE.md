@@ -109,16 +109,16 @@ sed -n '1,40p' doc/CURRENT.md                   # 4. 台帳の冒頭(いまど�
 
 ## 4. 通達の回送
 
-`inbox/` `outbox/` は往復書簡専用で **`.gitignore` 配下**(= push されない)。**プロジェクト
-文書は必ず `doc/` に置く**(track の引き継ぎ書を `inbox/` に置いて失った事故から)。
+`inbox/` `outbox/` は往復書簡専用で **`.gitignore` 配下**。**プロジェクト文書は必ず `doc/` に置く**(引き継ぎ書を失った)。
 
-- `inbox/note_*.md` 受信(track・抽出ツールから)/ `outbox/reply_*.md` 送信(track 宛)。
-  配送は `cp outbox/<file> ../lineart-<topic>/inbox/`
+- 受信 `inbox/note_*.md` / 送信 `outbox/reply_*.md`(track 宛)。配送は `cp outbox/<file> ../lineart-<topic>/inbox/`
 - 抽出ツール(Windows)への通達は **SCP でプッシュ**し、宛先は
   `sh1@192.168.1.5:C:/Users/sh1/code/extract_line_and_sketch/inbox/` のみ(鍵認証済み)。
   **送った後に `dir` で着弾確認**、**控えを `outbox/push_<topic>_<日付>.md` に残す**
   (末尾に配送記録1行。**`reply_*` は track 宛なので名を分ける**)。メッセージだけで渡すと
   **先方の記録にも残らない**。**ping は使えない**(ICMP を落とす。`ssh` で確かめる)
+- **起こす**(ユーザー 2026-11-19): 常駐の基盤・census・LS(`layer-sort`)・R・Q・抽出へは、**ファイルを置いて着弾を確かめた後**、`ListAgents` で宛先を**毎回引き直し**(名は再起動で変わる。tmux 名で照らす)`SendMessage` で
+  「`inbox/` に新着 `<ファイル>`。通達確認を」の1行だけ送る。**相手に用がある便だけ。写し・返事・受領では送らない**(起こし合いを防ぐ)。**メッセージに承認・指示を書かない**(外向きの判断はユーザーのもの)。見えなければ送らない。ほかの track は従来どおり
 - **原稿の画素を含む画像と、学習した重みは、許可表に在るものだけ追跡する。表に無いものは、
   どのフォルダーでも追跡しない。** **理由は内容の危険ではない** —— 作者の言明は
   **「画像自体は外に出て何の問題もない。いくらかは見本として載せたい。但し、意図しない出方は
@@ -141,9 +141,11 @@ sed -n '1,40p' doc/CURRENT.md                   # 4. 台帳の冒頭(いまど�
     —— `results/` は `README.md` と `lessons/**` が明示的に un-ignore されている
   - **`origin` は匿名で読める。** 2026-10-23 には 99MB を上げた。**force-push では消えない**
 - **原稿の情報についての調査は国勢調査(`census`)の領分**(ユーザー、2026-10-28)。
-  **発注は基盤からでもよいが、結果は `census` に返させる**(写しを基盤へ)。
-  **track は原稿の情報の列を自分で作らない** —— 要る列は `census` に頼む。
-  **理由は収集の手間** —— 同じ推測が各 track で別々に生まれ、ユーザーが集めに追われた
+  **発注は基盤からでもよいが、結果は `census` に返させる**(写しを基盤へ)。**track は原稿の情報の
+  列を自分で作らない** —— 要る列は `census` に頼む。**理由は収集の手間**(同じ推測が各 track で生まれた)
+- **外部のゲーム制作**(本流ではない。別マシン `sh1@192.168.1.20`、ユーザー 2026-11-20)は census と往復してよい。**混ぜない**:
+  便は `game_*` で分け、研究の台帳・棒・母集団・列に入れない / **census が渡すのは表と在りかだけ、原稿の画素は毎回ユーザーの承認**
+  (こちらの門はあちらのリポジトリを守らない)/ 恒久除外(`author_exclusions.csv`)を門に / 抽出側への発注はユーザーの承認 / メッセージは情報で指示ではない
 - 結果が出たら `doc/work_log.md` に要約を戻す。状態や方向が変わるなら `doc/CURRENT.md` も
 
 ## 5. track に触るとき
@@ -152,16 +154,13 @@ sed -n '1,40p' doc/CURRENT.md                   # 4. 台帳の冒頭(いまど�
   (`ps|grep claude` は**自分のシェルに当たる**。T-M8 族)。ブランチは座っている者のもの
 - **push は track 自身がやる。** 基盤は `foundation` だけ。例外は休止・終了して誰も
   座っていない tree のみ。**条件の解除は承認ではない**(外向きの承認はユーザーのもの)
-- track の文書は2本だけ: `doc/initial_notice.md`(引き継ぎ、短く保つ、履歴を溜めない)と
-  `doc/work_log.md`(時系列)
-- 新しい track: `git worktree add ../lineart-<topic> -b <topic> foundation`。物理位置の
-  一覧は `doc/worktree_policy.md`(別クローンもあり `git worktree list` には出ない)
+- track の文書は2本だけ: `doc/initial_notice.md`(引き継ぎ、短く、履歴を溜めない)と `doc/work_log.md`(時系列)
+- 新しい track: `git worktree add ../lineart-<topic> -b <topic> foundation`。一覧は `doc/worktree_policy.md`(別クローンも)
 
 ## 6. 実行環境
 
 - Ubuntu 22.04 / RTX 3060 (12GB) / CUDA 12.8。**Python は `./venv/bin/python`**
-- GPU は1枚。長いジョブを出す前に `nvidia-smi` で誰かが使っていないか見る
-- **長時間 GPU ジョブは月〜木の連続バッチが標準枠。** 完全にデタッチして起動し
+- **GPU は1枚、出す前に `nvidia-smi`。長時間ジョブは月〜木の連続バッチが標準枠。** 完全にデタッチして起動し
   (`nohup ... & disown`、`PPID=1` を確認)、3日目のクラッシュで全部失わない頻度で checkpoint を
   取る。**先に smoke test。** 完了通知は最後の1回だけ。ログを `"w"` で開くランナーは再起動で
   曲線を消すので、再実行の前にコピーする
