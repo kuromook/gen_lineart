@@ -35,3 +35,6 @@
 
 ## 追補1(2026-11-28、画の発注の頼み。作者の答えは無い)
 - 28層(1便・2便とも)の画を一度に census へ頼んだ(`outbox/note_q_census_q33_kc_ruling_images_order_20261128.md`、一覧 sha256 先頭 `53e4f95bfdda3fc0`、56行・頁 28)。承認は census がユーザーに取る
+
+## 追補2(2026-11-28 02:13、画の発注。作者の答えは無い)
+- census が抽出側へ発注(控え `push_census_order_q33_kc_ruling_images_20261128.md`)。**ユーザー承認(11-28、census の問いに「発注する」)**。一覧 sha `53e4f95bfdda3fc0`・56行・頁 28、恒久除外の名簿との当たり 0。表は Q のまま
