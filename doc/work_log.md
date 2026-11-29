@@ -195,3 +195,4 @@
 - census が便R2c を引いた(種 2、census 13cebb4)。sha 5 OK・20層 raster。画の発注はユーザーの承認待ち
 - ユーザー「承認」: 便R2c の20層の画の発注(census 経由)。census に連絡
 - 抽出側の R2c の画の納品の写し(60枚、空・描けない・白一色 0、注意: 1色の頁 1・ごく薄い 6・明るい灰 2・頁で見えない 5)。census 経由の画を待つ。器具 tools/r2c_hearing_questions.py を用意
+- census から R2c の画60枚(sha 62 OK)。問いを組み(注記 13行)、LAN の器を起動(results/r2c_server.log)、60枚 GET 200、画面を確かめた。作者に渡す前のユーザーの承認待ち
