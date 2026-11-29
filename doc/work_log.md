@@ -187,3 +187,4 @@
 - 便R2b を census が引いた(census `59f8f3a`)。1層が filter → 追補6(raster でない層を外す)、census に引き直しを依頼。R4 30層の v3 と同じ列の行も届いた
 - ユーザー「承認」: 便R2b の20層の画の発注(census 経由)。census に連絡
 - Q から回送(ユーザー 11-29「下絵が一部のコマにしかない頁　これはRの作業対象にしたい」)。initial_notice の次の一手 1b に積んだ。まだ始めない
+- 抽出側の R2b の画の納品の写し(60枚、空・描けない・白一色 0、注意 9層)。画は census 経由で届くのを待つ。問いを組む器具 tools/r2b_hearing_questions.py を用意
