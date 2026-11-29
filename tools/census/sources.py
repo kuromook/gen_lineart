@@ -418,6 +418,12 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/cs_ctn/cs_ctn_shape_columns_PRIVATE_20261129.csv",
+         what="ComicStudio のトーン層(v3 の層の表の .ctn の行)100,392層に形の列(抽出側の納品、ユーザー承認の発注)。sha 一致・鍵は層の表と重なり 0・漏れ 0。読めた 33,589 / 空(タイルが無い)66,800 / 読めない 3。読めた層は 1bit 31,165・8bit 2,424、形が 0 画素 168、画布の外にしか形が無い 521。どの層も空の頁 248 / 4,625。census が表の中で数え直して全部一致。Track LS の data へ写した",
+         why_not_yet="使うのは LS(空を札にするかは LS が登録する)。census の公開の表には入れない"),
+    dict(path="inbox/deliver_cs_ctn_shape_columns_20261129.md",
+         what="抽出側の納品の本文(上の行の表)",
+         why_not_yet="上の行と同じ"),
     dict(path="data/census_full/guess/kakimoji_guess_n_check_20261129.csv",
          what="描き文字の推測の列の N の側(名前の規則)を、census が持つ作者の答えの上で数えた(Track L の頼み。規律13)。描き文字の42層・Q29 の20行・Q31〜Q33 の作者の札 68行を畳んで 127層(畳んだ 3)。N が 1 の 18層のうち作者が描き文字 17 / 作者が描き文字の 47層のうち N が 1 17・取りこぼし 30(名前 effect 27・下絵で始まる 1・ちょうど線画 1・その他 1)。名前 effect を除くと 20層のうち 17・取りこぼし 3。推測の列と合わせて Track L の data へ写した",
          why_not_yet="狙って引いた群なので率を母集団の率として引用しない。Q31〜Q33 の札は動きの線を併せた分類。Q30 の作者の20行は census に表として無く入っていない(Q が写せば数え直す)"),
