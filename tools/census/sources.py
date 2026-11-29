@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path='data/census_full/canvas_unit/lip_canvas_unit_cm_pages_20261129.csv',
+         what='抽出側の訂正: CSP の画布の単位 1 は cm(前の読みは inch)。構造 DB の .lip 1,150頁の画布の画素の値が 2.54倍。ComicStudio の第1段の表には効かない。直した値の表(1,150行、sha 一致)',
+         why_not_yet='構造 DB は組み直していない。census で効くのはテンプレートの候補の表 2本(467行・8行の画布の値)。直した値で数え直すと署名の数が変わる名前は 4、聞き取りに出した上位20の組と並びは同じ。役割の表 v3 には該当頁 0行'),
     dict(path='data/census_full/cs_mask/cpg_mask_presence_hkr_pages_20261129.csv',
          what='ComicStudio の層のマスクの答え(抽出側、Track LS の頼み): 答え合わせの1作品(版5、56頁)を CSP で変換したもので、マスクを持つ層 954 は全部トーン層。.cra でマスクを持つ層 0、.cra が空か画素0でマスクを持つ層 0。Track LS へ写した',
          why_not_yet='使うのは LS。1作品・版5 だけの数で版4 へ広げない。変換でマスクが落ちた可能性は確かめられない。トーン層の形の解読は発注していない'),
