@@ -81,3 +81,9 @@
 - census へ `outbox/note_census_ls_cpg_a_v2_exclude_in_orders_20261129.md`(`.cpg` の発注で a v2 の札を門に)
 - census の頼みで判定の表 v2 を census の `data/census_full/cs_v3/` に写した(sha OK・追跡外)。突き合わせの返事待ち
 - census の突き合わせ(`reply_ls_cpg_a_v2_table_check_20261129.md`): 層の表 `_v2` から同じ規則で組み直した札と LS の `a_cpg_v2` が **216,622行とも一致**(理由別 20,623 / 68 / 2,486)。**同じ材料からの組み直しの一致で、作者の分け方に合うことの点検ではない**(census の但し書きのまま)。以後 census は `.cpg` の発注でこの表を門にする
+
+## 2026-11-29 `.ctn` の形の列を発注(census 経由で抽出側へ)
+- **ユーザーの承認: 2026-11-29「ｙ」**(問い「`.ctn` 100,392層について、形があるか無いかの列を census 経由で抽出側に頼みますか」への答え)
+- 便 `outbox/note_census_ls_cpg_ctn_shape_column_20261129.md` → census inbox・基盤 inbox(写し)。census を起こした
+- 頼んだ列(`.ctn` の行だけ、鍵 `cpg_path`・`index`): `ctn_status` / `ctn_n_px`(層の上)/ `ctn_n_px_canvas`(画布の内側)/ `ctn_bits`。読めない層も行を残し理由を書く
+- a の数は動かしていない(`.cpg` a v2 23,177 / 216,622 = 0.10699 のまま)。HKR の 737 / 954 = 0.773 は1作品・版5の数で、全体へ広げない。列が来たら、数を見る前に脚の規則を登録する(規律10)
