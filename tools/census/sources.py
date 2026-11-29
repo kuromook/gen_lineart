@@ -418,6 +418,14 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/r2b_stage_images/r2b_stage_images_check_20261129.csv",
+         what="Track R の便R2b の画(20層 × 3枚、ユーザー承認の発注)。sha 62 OK・点検の表の鍵は発注の一覧と一致。描けなかった 0・空 0・白一色 0・枠の位置 20行とも合う・恒久除外 0。注意の層(抽出側の数): 白い塗りが大半 1・ごく薄い 4・明るい灰が主か灰だけ 2・頁でほとんど見えない 4。census は画を開かずに R の data へ写した",
+         why_not_yet="使うのは R(作者に渡す承認は R が取る)。census の表には入れない"),
+    dict(path="data/census_full/q34d/q34_draw20_images_check_20261129.csv",
+         what="Track Q の Q34 の作者の20行の画(頁 20 + 層 20、ユーザー承認の発注)。sha 41 OK・対応表の鍵は発注の一覧と一致。描けなかった 0・非表示 0・恒久除外 0。層の画に層の不透明度を当てたが20層とも不透明なので変わらない。白一色の層 1(白地の画では見えない)。census は画を開かずに Q の data へ写した",
+         why_not_yet="使うのは Q(作者に渡す承認は Q が取る)。census の表には入れない"),
+    dict(path="inbox/deliver_r2b_stage_images_20261129.md", what="抽出側の納品の本文(便R2b の画)", why_not_yet="上の行と同じ"),
+    dict(path="inbox/deliver_q34_draw20_images_20261129.md", what="抽出側の納品の本文(Q34 の画)", why_not_yet="上の行と同じ"),
     dict(path="data/census_full/cs_v3/cpg_a_verdict_v3_20261129.csv",
          what="Track LS の ComicStudio の層の除外の札の表 v3(ユーザーの決定 11-29「入れて」: 形の無いトーン層を空の脚に)。216,622行、sha 一致。v3 の札 90,145(v2 の 23,177 + 形の無いトーン層 66,968)。v1・v2 の列は v2 の表と全行同じ。census が形の表から組み直して違う行 0",
          why_not_yet="ComicStudio から層を引く発注の門に使う(ユーザーの決定)。作者の分類ではない。公開の表には入れない"),
