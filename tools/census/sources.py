@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path='inbox/note_census_structure_db_rebuilt_canvas_cm_20261129.md',
+         what='抽出側が構造 DB を組み直した(ユーザーの決定): 前の DB との違いは .lip 1,150頁の画布の画素の値だけ(直した値)。Track LS の返事: LS の器具と a の脚は .lip の画布を読まない(効かない)',
+         why_not_yet='census の器具は 10-26 の断面に sha で固定したまま。新しい断面に替えるかは決めていない(替えれば効くのはテンプレートの候補の表 2本だけ、上位20は同じ)'),
     dict(path='data/census_full/canvas_unit/lip_canvas_unit_cm_pages_20261129.csv',
          what='抽出側の訂正: CSP の画布の単位 1 は cm(前の読みは inch)。構造 DB の .lip 1,150頁の画布の画素の値が 2.54倍。ComicStudio の第1段の表には効かない。直した値の表(1,150行、sha 一致)',
          why_not_yet='構造 DB は組み直していない。census で効くのはテンプレートの候補の表 2本(467行・8行の画布の値)。直した値で数え直すと署名の数が変わる名前は 4、聞き取りに出した上位20の組と並びは同じ。役割の表 v3 には該当頁 0行'),
