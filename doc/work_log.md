@@ -60,3 +60,4 @@
 - 誤っていたのは**構造 DB の `.lip` 1,150頁の `v_canvas_px_*`(2.54倍)**。ComicStudio の表(第1段 v2・v3)は**影響なし**(4,852頁とも一致)。DB は組み直していない(census の判断)
 - **LS への効き**: a の7本の脚(名前×種別・種別・列・空・取り込み画像・資料・ベースマスク)は画布の大きさを使わない → **v12 は動かない**。`.cpg` v1 も画布を使わない。画布を使う器具は4本(`empty_tone_masked_out`・`white_hearing_list_20261122`・`template_signature_check`・`_scan`)で、どれも a の脚ではなく点検・聞き取りの材料。しかも画素を読む `.clip` の行だけが効き、`.lip` に画素は無い。**頼むことは無い**
 - 起こしてきた名は `extract`(いつもの `抽出` と違う名・別の bridge)。ファイルは inbox に実在し、本文は抽出の便の形
+- census の影響調べ(`reply_ls_canvas_unit_cm_census_impact_20261129.md`): 効くのは census のテンプレートの候補の表2本だけ、聞き取りの上位20は不変。LS の器具3本の表は `.lip` 0行(v2 `.clip` 53,289 / 旧 53,243)で効かないと返事(`outbox/reply_census_ls_canvas_unit_cm_ls_tools_unaffected_20261129.md`)
