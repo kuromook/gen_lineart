@@ -80,3 +80,4 @@
 - **抽出の発注でも除外する**(ユーザー)。`.cpg` の発注を書くときは a v2 の札を門にする
 - census へ `outbox/note_census_ls_cpg_a_v2_exclude_in_orders_20261129.md`(`.cpg` の発注で a v2 の札を門に)
 - census の頼みで判定の表 v2 を census の `data/census_full/cs_v3/` に写した(sha OK・追跡外)。突き合わせの返事待ち
+- census の突き合わせ(`reply_ls_cpg_a_v2_table_check_20261129.md`): 層の表 `_v2` から同じ規則で組み直した札と LS の `a_cpg_v2` が **216,622行とも一致**(理由別 20,623 / 68 / 2,486)。**同じ材料からの組み直しの一致で、作者の分け方に合うことの点検ではない**(census の但し書きのまま)。以後 census は `.cpg` の発注でこの表を門にする
