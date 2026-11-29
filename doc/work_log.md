@@ -79,3 +79,4 @@
 - 登録 `cpg_a_v2_template_smudge_20261129`(取り直す条件つき)/ 表に条項の行 / 判定 `data/comicstudio/cpg_a_verdict_v2_20261129.csv`(列 `a_cpg_v1`・`a_cpg_v2`)
 - **抽出の発注でも除外する**(ユーザー)。`.cpg` の発注を書くときは a v2 の札を門にする
 - census へ `outbox/note_census_ls_cpg_a_v2_exclude_in_orders_20261129.md`(`.cpg` の発注で a v2 の札を門に)
+- census の頼みで判定の表 v2 を census の `data/census_full/cs_v3/` に写した(sha OK・追跡外)。突き合わせの返事待ち
