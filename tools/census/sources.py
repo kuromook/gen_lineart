@@ -418,6 +418,10 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/q34d/q34_06_grey_check_20261129.csv",
+         what="Track Q の Q34 の白一色の層の画を灰の地(128)で1枚描き直した版(ユーザー承認の発注)。sha 2 OK・鍵は前の便と同じ・原寸の描いた画素の数も前の便と同じ。census は画を開かずに Q の data へ写した",
+         why_not_yet="使うのは Q(作者に渡す承認は Q が取る)。census の表には入れない"),
+    dict(path="inbox/deliver_q34_06_grey_20261129.md", what="抽出側の納品の本文(上の行)", why_not_yet="上の行と同じ"),
     dict(path="data/census_full/guess/kakimoji_guess_n_check_v2_20261129.csv",
          what="描き文字の推測の列の N の側の突き合わせ v2: Q30 の作者の20行(Track Q が写した、sha 一致)を足した。前後: 母数 127 → 147 層 / N が 1 で作者が描き文字 17/18 → 22/23 / 作者が描き文字の層の取りこぼし 30/47 → 38/60(名前 effect 27 → 35)/ 名前 effect を除くと 17・取りこぼし 3(20)→ 22・取りこぼし 3(25)。v1 は消さない。Track L の data へ写した",
          why_not_yet="狙って引いた群なので率を母集団の率として引用しない。使うのは L"),
