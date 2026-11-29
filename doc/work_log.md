@@ -118,3 +118,4 @@
 - 表 `data/comicstudio/cpg_a_v3_spotcheck_sample_PRIVATE_20261130.csv`(sha256 `9fd7a5a3…`)→ census `cs_v3/`
 - 便 `note_census_ls_cpg_a_v3_spotcheck_images_20261130.md`: 1層に絵4枚(その層だけ / 頁の合成 / 札の層を抜いた合成 / CS の縮小画)。census を起こした
 - 画面は `tools/ui/` の手元サーバー(LAN まで)。artifact にしない(頁の合成に奥付が写りうる)。絵が来たら問いの JSON を作る
+- 問いの器具 `tools/cpg_a_v3_spotcheck_questions.py`(問い「印の層は、絵から外してよい層ですか?」外してよい / 外してはだめ。判定は画面に出さない)。白紙の合成画で煙試験: 問い 49、`interview_spec` の点検を通った
