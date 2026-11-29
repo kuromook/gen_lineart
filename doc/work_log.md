@@ -61,3 +61,4 @@
 - **LS への効き**: a の7本の脚(名前×種別・種別・列・空・取り込み画像・資料・ベースマスク)は画布の大きさを使わない → **v12 は動かない**。`.cpg` v1 も画布を使わない。画布を使う器具は4本(`empty_tone_masked_out`・`white_hearing_list_20261122`・`template_signature_check`・`_scan`)で、どれも a の脚ではなく点検・聞き取りの材料。しかも画素を読む `.clip` の行だけが効き、`.lip` に画素は無い。**頼むことは無い**
 - 起こしてきた名は `extract`(いつもの `抽出` と違う名・別の bridge)。ファイルは inbox に実在し、本文は抽出の便の形
 - census の影響調べ(`reply_ls_canvas_unit_cm_census_impact_20261129.md`): 効くのは census のテンプレートの候補の表2本だけ、聞き取りの上位20は不変。LS の器具3本の表は `.lip` 0行(v2 `.clip` 53,289 / 旧 53,243)で効かないと返事(`outbox/reply_census_ls_canvas_unit_cm_ls_tools_unaffected_20261129.md`)
+- 抽出の追補 `note_census_structure_db_rebuilt_canvas_cm_20261129.md`(写し LS と書いてあるが **LS の inbox には届いていない**。基盤の inbox で読んだ): 構造 DB を組み直し、違いは `.lip` 1,150頁の `v_canvas_px_*` だけ(新 DB sha256 `9879b9e5…`)。**LS の器具は構造 DB を読まないので効かない**
