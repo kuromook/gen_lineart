@@ -418,6 +418,12 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/cs_v3/cpg_a_verdict_v3_20261129.csv",
+         what="Track LS の ComicStudio の層の除外の札の表 v3(ユーザーの決定 11-29「入れて」: 形の無いトーン層を空の脚に)。216,622行、sha 一致。v3 の札 90,145(v2 の 23,177 + 形の無いトーン層 66,968)。v1・v2 の列は v2 の表と全行同じ。census が形の表から組み直して違う行 0",
+         why_not_yet="ComicStudio から層を引く発注の門に使う(ユーザーの決定)。作者の分類ではない。公開の表には入れない"),
+    dict(path="inbox/note_census_ls_cpg_a_v3_gate_20261129.md",
+         what="Track LS の知らせ: ComicStudio の除外の札を v3 に替え、発注の門を v3 の列にしてほしい",
+         why_not_yet="突き合わせて門を替えた(上の行)"),
     dict(path="data/census_full/cs_ctn/cs_ctn_shape_columns_PRIVATE_20261129.csv",
          what="ComicStudio のトーン層(v3 の層の表の .ctn の行)100,392層に形の列(抽出側の納品、ユーザー承認の発注)。sha 一致・鍵は層の表と重なり 0・漏れ 0。読めた 33,589 / 空(タイルが無い)66,800 / 読めない 3。読めた層は 1bit 31,165・8bit 2,424、形が 0 画素 168、画布の外にしか形が無い 521。どの層も空の頁 248 / 4,625。census が表の中で数え直して全部一致。Track LS の data へ写した",
          why_not_yet="使うのは LS(空を札にするかは LS が登録する)。census の公開の表には入れない"),
