@@ -39,6 +39,15 @@ SEED = 1
 
 
 def main() -> int:
+    r = draw()
+    if r is None:
+        return 1
+    write(r["picks"])
+    return 0
+
+
+def draw():
+    """便R2b を引く。引き直し(`r2b_replace_filter.py`)が乱数の続きを使うので、状態ごと返す"""
     print(f"[R2 の評価の便R2b(Track R の依頼)] 種 random.Random({SEED})")
     c = db.connect()
     fol = {(p, i): bool(f) for p, i, f in c.execute("select page_path, layer_id, folder from layers").fetchall()}
@@ -49,7 +58,7 @@ def main() -> int:
     nfol = sum(fol.get((x["page_path"], x["layer_id"]), True) for x in pop)
     print(f"    点検: 母集団のうち構造 DB(11-29 の断面)で folder 真か DB に無い層 {nfol}(0 のはず)")
     if nfol:
-        return 1
+        return None
     known = collections.defaultdict(set)
     for lab, f in DRAWN.items():
         for r in csv.DictReader(open(f, encoding="utf-8")):
@@ -99,22 +108,25 @@ def main() -> int:
     assert not any((x["page_path"], x["layer_id"]) in allknown for x in picks)
     assert not any(fol[(x["page_path"], x["layer_id"])] for x in picks)
     print(f"    点検: 標本と既に引いた層の重なり 0 / 標本のフォルダー 0")
+    return dict(picks=picks, rng=rng, keep=keep, by_nr=by_nr, known=known, fol=fol, con=c)
+
+
+def write(picks, out_tab=OUT_TAB, out_key=OUT_KEY):
 
     tab_cols = ["row", "page_path", "layer_id", "layer_name", "work_dir", "year_label",
                 "self_shown", "ancestors_shown", "answer", "comment"]
-    with open(OUT_TAB, "w", encoding="utf-8", newline="") as fh:
+    with open(out_tab, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=tab_cols); w.writeheader()
         for i, x in enumerate(picks, 1):
             w.writerow({**{k: x[k] for k in tab_cols if k in x}, "row": i, "answer": "", "comment": ""})
-    with open(OUT_KEY, "w", encoding="utf-8", newline="") as fh:
+    with open(out_key, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["row", "page_path", "layer_id", "name_rule"]); w.writeheader()
         for i, x in enumerate(picks, 1):
             w.writerow(dict(row=i, page_path=x["page_path"], layer_id=x["layer_id"], name_rule=x["name_rule"]))
     hid = sum(not (x["self_shown"] == "1" and x["ancestors_shown"] == "1") for x in picks)
     print(f"    標本: 作品フォルダー {len({x['work_dir'] for x in picks})} / 非表示(自分か祖先){hid} / 20")
     print("    年代札: " + " / ".join(f"{y} {v}" for y, v in sorted(collections.Counter(x['year_label'] for x in picks).items())))
-    print(f"    出力: {OUT_TAB}\n          {OUT_KEY}")
-    return 0
+    print(f"    出力: {out_tab}\n          {out_key}")
 
 
 if __name__ == "__main__":

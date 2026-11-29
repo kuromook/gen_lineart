@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path='data/census_full/r2b_stage_hearing_table_v2_20261129.csv',
+         what='便R2b の引き直し(Track R の登録 追補6): raster でない層を外す門を足し(46,942 → 44,497)、filter の1行を同じ層の raster から種 1 の続きで引き直した。v3 と同じ列の行も _v2 で',
+         why_not_yet='聞き取りの表。画は未発注(ユーザーの承認を R が取る)。前の表は消さない'),
     dict(path='data/census_full/r2b_stage_hearing_table_20261129.csv',
          what='R2 の便R2b の20層(Track R の頼み、登録の追補4・5): 追補3 の母集団 46,962 から既に引いた層を外して 46,942、清書 8 / 下絵 6 / なし 6、種 1。役割の表 v3 と同じ列の行も同じ器具で作った(v3 に在る9層は全列一致)',
          why_not_yet='聞き取りの表。画は未発注(ユーザーの承認を R が取る)。20層のうち1層は種別が filter(門は folder だけ)'),
