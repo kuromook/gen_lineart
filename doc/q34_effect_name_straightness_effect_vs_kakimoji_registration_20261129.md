@@ -71,3 +71,6 @@
 - **IC1: 20行とも頁と層の画が同じ大きさ**(灰の版も)
 - 頁の説明: トーンを平らに塗った頁 18・描けなかった層がある頁 6(計 13)
 - 表: `data/frames/q34_hearing/questions.json`(20行、id 中立 q34_r01〜、種 20261130、群は `arm_log.json` にだけ)、器具 `tools/exclusion/q34_hearing.py`。ボタンは登録どおり 黒消し / 描き文字・動きの線 / 効果線 / その他。q34_06 は灰の地の版を見せ「この層は白一色」と書いた
+
+## 追補4(2026-11-29、作者に渡す)
+- **ユーザー(AskUserQuestion の答え)「作者に渡してよい (Recommended)」** → 20行を LAN で開いた(port 8771)。答えの置き場 `data/frames/q34_hearing/q34_effect_vs_kakimoji_20261129_answers.jsonl`
