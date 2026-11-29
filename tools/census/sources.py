@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path='data/census_full/cs_mask/cs_ctn_vs_csp_hkr_PRIVATE_20261129.csv',
+         what='ComicStudio のトーン層の形の調べ(抽出側): .cra と同じタイルの形式で読める。答え合わせの1作品(版5)の954層で CSP のマスクと違う層 0(画素まで一致 217・両方空 737)。版4 は CS の縮小画と置き場が合う(測れた99頁のうち94頁)。Track LS へ写した',
+         why_not_yet='調べの報告で、層の表に形の列はまだ無い(足すのは発注。ユーザーの承認が要る)'),
     dict(path='data/census_full/cs_v3/cs_8bit_layers_thumb_check_PRIVATE_20261129.csv',
          what='ComicStudio の 8bit の層の調べ(抽出側): 同じ名前の 8bit の層 2,486(1頁に1層)は同じ型の薄いしみで、CS 自身の縮小画にも CSP の変換にも出ない。しみ以外の 8bit 170層は CS が描いている(縮小画で測れる36層のうち)。Track LS へ回した',
          why_not_yet='使うのは LS(a の脚に入れるか)。census の層名の棚卸しで同じ名前は 2,642層で、しみの印で見分けたのは抽出の 2,486層'),
