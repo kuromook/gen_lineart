@@ -17,9 +17,9 @@ import os
 PATH = "/home/sh1/deepl/census_db/manuscripts.duckdb"
 # **控えの値**(`doc/db_snapshot.md`)。**ここを書き換えて通すのではなく、
 # 断面が変わったら控えを書き直してから、この2つを直す**
-BYTES = 157_298_688
-SHA256 = "65434b73af6c91ca8e6a50b1436419e40f3fae6e67424ddf28b9c4ee4c77bbb9"
-AS_OF = "2026-10-26 17:57"          # 供給元のファイル日時(JST)
+BYTES = 88_354_816
+SHA256 = "9879b9e55ee0f47a6bf616b1f1a42b120187d732a9991ac3134d623421423ba7"
+AS_OF = "2026-11-29 10:09"          # 供給元のファイル日時(JST)。前の断面 2026-10-26 17:57 は `manuscripts.snapshot_20261026.duckdb`
 SUPPLIER = "抽出側(um350)"
 
 
