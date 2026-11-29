@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path='data/census_full/cs_v3/cs_8bit_layers_thumb_check_PRIVATE_20261129.csv',
+         what='ComicStudio の 8bit の層の調べ(抽出側): 同じ名前の 8bit の層 2,486(1頁に1層)は同じ型の薄いしみで、CS 自身の縮小画にも CSP の変換にも出ない。しみ以外の 8bit 170層は CS が描いている(縮小画で測れる36層のうち)。Track LS へ回した',
+         why_not_yet='使うのは LS(a の脚に入れるか)。census の層名の棚卸しで同じ名前は 2,642層で、しみの印で見分けたのは抽出の 2,486層'),
     dict(path='data/census_full/r2b_stage_hearing_table_v2_20261129.csv',
          what='便R2b の引き直し(Track R の登録 追補6): raster でない層を外す門を足し(46,942 → 44,497)、filter の1行を同じ層の raster から種 1 の続きで引き直した。v3 と同じ列の行も _v2 で',
          why_not_yet='聞き取りの表。画は未発注(ユーザーの承認を R が取る)。前の表は消さない'),
