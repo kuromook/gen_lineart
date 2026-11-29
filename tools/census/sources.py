@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path='data/census_full/cs_v3/cpg_a_verdict_v2_20261129.csv',
+         what='ComicStudio の層の a v2 の判定の表(Track LS から。216,622行、sha 一致)。census が層の表から同じ規則で組み直した札と行ごとに一致(違う 0)。札 23,177 = タイル無し 20,623 + 描いた画素0 68 + 型紙のしみ 2,486',
+         why_not_yet='.cpg から層を引く発注の門に使う(いま発注は無い)。組み直しの一致は同じ材料からで、作者の分け方の点検ではない'),
     dict(path='inbox/note_census_ls_cpg_a_v2_exclude_in_orders_20261129.md',
          what='Track LS の通達: ComicStudio の層の a v2(空 + 型紙のしみ、23,177 / 216,622 = 0.10699)。ユーザーの決定で、抽出の発注でも除外する',
          why_not_yet='census は .cpg から層を引く発注で a v2 の札の層を門で外す(理由別に印字)。判定の表は LS に写しを頼んだ(未着)。いま .cpg から引く発注は無い'),
