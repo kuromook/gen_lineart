@@ -18,9 +18,14 @@ PKL = "results/r2/a4_frozen_20261117.pkl"
 PKL_SHA = "340f6b473f70bb09"
 CEN = "../lineart-census/data/census_full/"
 AV12, AV7 = CEN + "a_verdict_v12_20261126.csv", CEN + "a_verdict_v7_20261116.csv"
-BATCHES = [  # (名前, 役割の行, 答え, interview_id)
+BATCHES = [  # (名前, 役割の行, 答え, interview_id, 問いの id の頭, 判定に使うか)
     ("便R2a", "data/census/r2a_stage_v2_20261128/r2a_stage_role_v3_rows_20261129.csv",
-     "data/census/r2a_stage_v2_20261128/r2a_answers.jsonl", "r2a_stage_20261129"),
+     "data/census/r2a_stage_v2_20261128/r2a_answers.jsonl", "r2a_stage_20261129", "r2a", True),
+    ("便R2b", "data/census/r2b_stage_20261129/r2b_stage_role_v3_rows_v2_20261129.csv",
+     "data/census/r2b_stage_20261129/r2b_answers.jsonl", "r2b_stage_20261129", "r2b", True),
+    # 追補2: 便R4 は答えを見た後に入れた(A2 の点は事前に計算できた)。名前を付けた記録だけ
+    ("便R4", "data/census/r4_film_nashi_role_v3_rows_20261129.csv",
+     "data/census/r4_film_nashi_images_20261120/r4_answers.jsonl", "r4_film_nashi_stage_20261120", "r4", False),
 ]
 MAP = {"atari": "あたり+下絵", "shitae": "あたり+下絵", "line": "清書", "__none__": "段ではない"}
 NOCLUE = re.compile(r"^((レイヤー|Layer|layer)\s*\d+|\d.*)$")
@@ -35,13 +40,13 @@ def answers(path, iid):
     return last
 
 
-def stage_of(d, drop):
+def stage_of(d, drop, bname):
     v, c = d["value"], d.get("comment") or ""
     if v == "__none__" or (v in MAP and R.is3d_line(c)):
         return "段ではない"
     if v in MAP:
         return MAP[v]
-    drop["分からない・空・語彙の外(%s)" % v] += 1
+    drop["%s 分からない・空・語彙の外(%s)" % (bname, v)] += 1
     return None
 
 
@@ -62,35 +67,39 @@ def main():
     print("学習の split_unit %d" % len(train_units))
 
     ev, drop = [], collections.Counter()
-    for bname, rows_p, ans_p, iid in BATCHES:
+    for bname, rows_p, ans_p, iid, pfx, judged in BATCHES:
         print("\n[%s] 行 %s sha256 %s / 答え %s sha256 %s" % (bname, rows_p, R.sha(rows_p), ans_p, R.sha(ans_p)))
         ans = answers(ans_p, iid)
         for t in csv.DictReader(io.open(rows_p, encoding="utf-8")):
             k = (t["page_path"], t["layer_id"])
             if t["page_path"] in excl:
-                drop["門: 恒久除外の頁"] += 1; continue
+                drop[bname + " 門: 恒久除外の頁"] += 1; continue
             if av12.get(k) == "template_excluded":
-                drop["門: a v12 template_excluded"] += 1; continue
+                drop[bname + " 門: a v12 template_excluded"] += 1; continue
             if t["empty_c"] == "1":
-                drop["門: empty_c=1"] += 1; continue
+                drop[bname + " 門: empty_c=1"] += 1; continue
             if t["work_dir"] in train_units or t["split_unit"] in train_units:
-                drop["門: 学習の作品フォルダー / 同じ split_unit"] += 1; continue
+                drop[bname + " 門: 学習の作品フォルダー / 同じ split_unit"] += 1; continue
             if k in train_keys:
-                drop["門: 学習の行そのもの"] += 1; continue
+                drop[bname + " 門: 学習の行そのもの"] += 1; continue
             if av7.get(k) == "template_excluded":
-                drop["並べて: a v7 なら外れる(主の門 v12 では残す)"] += 1
-            d = ans.get("r2a_%02d" % int(t["row"]))
+                drop[bname + " 並べて: a v7 なら外れる(主の門 v12 では残す)"] += 1
+            if t["v_layer_kind"] != "raster":
+                drop[bname + " 門: raster でない(追補6)"] += 1; continue
+            d = ans.get("%s_%02d" % (pfx, int(t["row"])))
             if d is None:
-                drop["答えが無い"] += 1; continue
-            st = stage_of(d, drop)
+                drop[bname + " 答えが無い"] += 1; continue
+            st = stage_of(d, drop, bname)
             if st is None:
                 continue
-            ev.append({"key": k, "t": t, "stage": st, "unit": t["work_dir"], "batch": bname,
+            ev.append({"key": k, "t": t, "stage": st, "unit": t["work_dir"], "batch": bname, "judged": judged,
                        "src": t.get("pixel_source", ""), "noclue": bool(NOCLUE.match((t["name"] or "").strip()))})
     print("\n外した・数えた(理由別):")
     for k2, v in sorted(drop.items()):
         print("   %3d  %s" % (v, k2))
-    print("評価の行: %d / 段 %s" % (len(ev), dict(collections.Counter(r["stage"] for r in ev))))
+    for b in [x[0] for x in BATCHES]:
+        print("評価の行 %s: %d / 段 %s" % (b, sum(r["batch"] == b for r in ev),
+                                       dict(collections.Counter(r["stage"] for r in ev if r["batch"] == b))))
 
     y = [r["stage"] for r in ev]
     pred = collections.OrderedDict()
@@ -105,6 +114,7 @@ def main():
                                  + [1.0 if r["t"]["year_label"] == yy else 0.0 for yy in yrs] for r in ev]), nan=-1.0)
     pred["NC2 大きさ・層の数・年代札"] = list(B["nc2"].predict(fp))
     hits = {a: [p == s for p, s in zip(v, y)] for a, v in pred.items()}
+    A4, A2, A1 = "A4 本命(凍らせたモデル)", "A2 名前+学習の多数派", "A1 名前の当て方"
 
     def line(sel, label):
         n = len(sel)
@@ -114,41 +124,66 @@ def main():
             cells.append("%s %d/%d%s" % (a.split()[0], h, n, " (%.4f)" % (h / n) if n else ""))
         print("   %-34s %s" % (label, " | ".join(cells)))
 
-    allr = list(range(len(ev)))
-    print("\n的中(行ごとに当たった数 / 行数)")
-    line(allr, "全行(%s)" % "+".join(sorted({r["batch"] for r in ev})))
-    print("  脇の行(追補5。判定はしない、並べるだけ):")
-    line([i for i in allr if ev[i]["src"] == "stage"], "v3 に在る行(pixel_source=stage)")
-    line([i for i in allr if ev[i]["src"] != "stage"], "引き直した行(v3 の外・R に新と漏れた)")
-    print("  名前の当て方で(層。重みは母集団と違う):")
-    for nr in ("清書", "下絵", "なし"):
-        line([i for i in allr if ev[i]["t"]["name_rule"] == nr], "name_rule=%s" % nr)
-    line([i for i in allr if ev[i]["t"]["name_rule"] != "なし"], "名前の当て方が何か言う行")
-    line([i for i in allr if ev[i]["noclue"]], "名前に手がかりの無い層(読む前に決めた層)")
-    print("  段ごと(作者の段):")
-    for st in R.ORDER:
-        line([i for i in allr if y[i] == st], "作者=%s" % st)
-    print("  あたり+下絵 の取りこぼし(作者があたり+下絵 の行で、腕が他を言った割合):")
-    ab = [i for i in allr if y[i] == "あたり+下絵"]
-    for a in pred:
-        miss = sum(not hits[a][i] for i in ab)
-        print("     %-30s %d/%d%s" % (a, miss, len(ab), " (%.4f)" % (miss / len(ab)) if ab else "(母数0 → 判定保留)"))
-    print("  作品フォルダーごと:")
-    for u in sorted({r["unit"] for r in ev}):
-        line([i for i in allr if ev[i]["unit"] == u], "作品 #%d" % sorted({r["unit"] for r in ev}).index(u))
-    print("  年代札ごと:")
-    for yl in sorted({r["t"]["year_label"] for r in ev}):
-        line([i for i in allr if ev[i]["t"]["year_label"] == yl], yl)
+    def stage_table(sel, a):
+        ys = [y[i] for i in sel]; ps = [pred[a][i] for i in sel]
+        return R.per_stage(ps, [{"stage": v} for v in ys])
 
-    w, l, p = R.sign_p(hits["A4 本命(凍らせたモデル)"], hits["A2 名前+学習の多数派"])
-    print("\nA4 対 A2: A4 だけ当たり %d / A2 だけ %d / 片側符号検定 p %.4f(記録。判定は読む条件の後)" % (w, l, p))
-    a1say = [i for i in allr if ev[i]["t"]["name_rule"] != "なし"]
-    print("名前の当て方が何か言う行: A4 %d / A1 %d(%d 行)" % (sum(hits["A4 本命(凍らせたモデル)"][i] for i in a1say),
-                                                    sum(hits["A1 名前の当て方"][i] for i in a1say), len(a1say)))
-    cnt = collections.Counter(y)
-    ok = len(ev) >= 40 and all(cnt.get(st, 0) >= 8 for st in R.ORDER)
+    def report(sel, title):
+        print("\n==== %s(%d 行)====" % (title, len(sel)))
+        line(sel, "全行")
+        print("  脇の行(追補5。並べるだけ):")
+        line([i for i in sel if ev[i]["src"] == "stage"], "v3 に在る行(pixel_source=stage)")
+        line([i for i in sel if ev[i]["src"] != "stage"], "v3 の外の行(画素は全頁の表)")
+        print("  便ごと:")
+        for b in sorted({ev[i]["batch"] for i in sel}):
+            line([i for i in sel if ev[i]["batch"] == b], b)
+        print("  名前の当て方で(層。重みは母集団と違う):")
+        for nr in ("清書", "下絵", "なし"):
+            line([i for i in sel if ev[i]["t"]["name_rule"] == nr], "name_rule=%s" % nr)
+        line([i for i in sel if ev[i]["t"]["name_rule"] != "なし"], "名前の当て方が何か言う行")
+        line([i for i in sel if ev[i]["noclue"]], "名前に手がかりの無い層(読む前に決めた層)")
+        print("  段ごと(作者の段):")
+        for st in R.ORDER:
+            line([i for i in sel if y[i] == st], "作者=%s" % st)
+        for a in (A4, A2, A1):
+            print("  段ごとの的中(その段と言った行の当たり)/ 取りこぼし —— %s" % a)
+            for x in stage_table(sel, a):
+                print("     " + x)
+        units = sorted({ev[i]["unit"] for i in sel})
+        print("  作品フォルダーごと(%d):" % len(units))
+        for u in units:
+            line([i for i in sel if ev[i]["unit"] == u], "作品 #%d" % units.index(u))
+        print("  年代札ごと:")
+        for yl in sorted({ev[i]["t"]["year_label"] for i in sel}):
+            line([i for i in sel if ev[i]["t"]["year_label"] == yl], yl)
+        w, l, p = R.sign_p([hits[A4][i] for i in sel], [hits[A2][i] for i in sel])
+        say = [i for i in sel if ev[i]["t"]["name_rule"] != "なし"]
+        print("  A4 対 A2: A4 だけ当たり %d / A2 だけ %d / 片側符号検定 p %.4f" % (w, l, p))
+        print("  名前の当て方が何か言う行(%d): A4 %d / A1 %d" % (len(say), sum(hits[A4][i] for i in say), sum(hits[A1][i] for i in say)))
+        return w, l, p, say
+
+    allr = list(range(len(ev)))
+    J = [i for i in allr if ev[i]["judged"]]
+    names = "+".join(b for b, *_ , j in BATCHES if j)
+    w, l, p, say = report(J, "判定の行: " + names + "(便R4 を除く。追補2)")
+    cnt = collections.Counter(y[i] for i in J)
+    ok = len(J) >= 40 and all(cnt.get(st, 0) >= 8 for st in R.ORDER)
     print("\n読む条件(便R4 を除き 40行以上・各段 8行以上): 行 %d / 段 %s → %s" % (
-        len(ev), {st: cnt.get(st, 0) for st in R.ORDER}, "届いた。C1・C2 を読む" if ok else "**届かない → 判定保留**(C1・C2 は判定しない)"))
+        len(J), {st: cnt.get(st, 0) for st in R.ORDER}, "届いた。C1・C2 を読む" if ok else "**届かない → 判定保留**(C1・C2 は判定しない)"))
+    if ok:
+        h4, h2 = sum(hits[A4][i] for i in J), sum(hits[A2][i] for i in J)
+        a1ok = sum(hits[A4][i] for i in say) >= sum(hits[A1][i] for i in say)
+        c1 = h4 > h2 and p < 0.05 and a1ok
+        print("C1: A4 %d > A2 %d ? %s / 符号検定 p %.4f < 0.05 ? %s / 何か言う行で A4 ≥ A1 ? %s → **C1 %s**" % (
+            h4, h2, h4 > h2, p, p < 0.05, a1ok, "通る" if c1 else "落ちる"))
+        ab = [i for i in J if y[i] == "あたり+下絵"]
+        miss = sum(pred[A4][i] != "あたり+下絵" for i in ab) / len(ab)
+        said = [i for i in J if pred[A4][i] == "あたり+下絵"]
+        prec = sum(y[i] == "あたり+下絵" for i in said) / len(said) if said else float("nan")
+        c2 = miss <= 0.30 and prec >= 0.70
+        print("C2: A4 の あたり+下絵 取りこぼし %.4f ≤ 0.30 ? %s / 的中(あたり+下絵 と言った行の当たり、R1b の器具と同じ定義)%.4f ≥ 0.70 ? %s → **C2 %s**" % (
+            miss, miss <= 0.30, prec, prec >= 0.70, "通る" if c2 else "落ちる"))
+    report(allr, "記録: " + names + " + 便R4(R4 は答えを見た後に入れた。A2 の点は事前に計算できた。判定に使わない)")
     return 0
 
 
