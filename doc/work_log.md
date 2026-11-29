@@ -62,3 +62,8 @@
 - 起こしてきた名は `extract`(いつもの `抽出` と違う名・別の bridge)。ファイルは inbox に実在し、本文は抽出の便の形
 - census の影響調べ(`reply_ls_canvas_unit_cm_census_impact_20261129.md`): 効くのは census のテンプレートの候補の表2本だけ、聞き取りの上位20は不変。LS の器具3本の表は `.lip` 0行(v2 `.clip` 53,289 / 旧 53,243)で効かないと返事(`outbox/reply_census_ls_canvas_unit_cm_ls_tools_unaffected_20261129.md`)
 - 抽出の追補 `note_census_structure_db_rebuilt_canvas_cm_20261129.md`(写し LS と書いてあるが **LS の inbox には届いていない**。基盤の inbox で読んだ): 構造 DB を組み直し、違いは `.lip` 1,150頁の `v_canvas_px_*` だけ(新 DB sha256 `9879b9e5…`)。**LS の器具は構造 DB を読まないので効かない**
+
+## 2026-11-29 抽出のセッションの改名(ユーザー)
+- ユーザー:「抽出セッションをwslで永続化のために立て直した　今後はextract という名前」→ 起こすときは `extract`(ListAgents で `extract [3aa8dd]`・Remote Control を確認)。旧い `抽出` には送らない。SCP の置き場は変わっていない(11-29 の便で確認)
+- 条例12 の宛先の書き換えは基盤の仕事(法の著者は基盤)。**LS は条例を書き換えない** —— 一度書き換えかけて戻した
+- `CLAUDE.md` を基盤 `13bb95d` に追いつかせた(起こす宛先 S → L(`fill-region`))
