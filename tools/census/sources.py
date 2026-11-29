@@ -418,6 +418,11 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/r2c_stage_images/r2c_stage_images_check_20261129.csv",
+         what="Track R の便R2c の画(20層 × 3枚、ユーザー承認の発注)。sha 62 OK・点検の表の鍵は発注の一覧と一致。描けなかった 0・空 0・白一色 0・枠の位置 20行とも合う・恒久除外 0。注意の層(抽出側の数): 頁全体を1色で塗った層 1・ごく薄い 6・明るい灰が主か灰だけ 2・頁でほとんど見えない 5。census は画を開かずに R の data へ写した",
+         why_not_yet="使うのは R(作者に渡す承認は R が取る)。census の表には入れない"),
+    dict(path="inbox/deliver_r2c_stage_images_20261129.md", what="抽出側の納品の本文(便R2c の画)", why_not_yet="上の行と同じ"),
+    dict(path="inbox/note_census_r2c_images_approved_20261129.md", what="Track R の連絡: 便R2c の画の発注にユーザーの承認(census でもユーザーに問うて発注した)", why_not_yet="画は届いて R へ写した(上の行)"),
     dict(path="data/census_full/r2c_stage_hearing_key_20261129.csv",
          what="Track R の R2 の便R2c 20層(種 2、便R2b と同じ手順)。母集団 46,962 → raster の門 44,517 → 既に引いた層を外す 44,477(便R2a 後 20・便R2b 後 20、他 0)。清書 8 / 下絵 6 / なし 6、作品フォルダー 18、非表示 6。重なり 0・raster でない 0・フォルダー 0。v3 と同じ列の行も作った(v3 に在る 8 層は全列一致)。Track R の data へ写した",
          why_not_yet="聞き取りの表。画は未発注(ユーザーの承認を R が取る)"),
