@@ -29,11 +29,11 @@ def find(name):
 
 
 def checks():
-    out = {}
+    byp = {}
     for kind in ("check", "frame_check"):
         for r in csv.DictReader(io.open(find("r2b_stage_images_%s_20261129.csv" % kind), encoding="utf-8")):
-            out.setdefault((r["page_path"], r["layer_id"]), {}).update({kind + ":" + k: v for k, v in r.items()})
-    return out
+            byp.setdefault(r["pos"], {}).update({kind + ":" + k: v for k, v in r.items()})
+    return {(c["check:page_path"], c["check:layer_id"]): c for c in byp.values()}
 
 
 def main():
