@@ -418,6 +418,15 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/guess/kakimoji_guess_n_check_v2_20261129.csv",
+         what="描き文字の推測の列の N の側の突き合わせ v2: Q30 の作者の20行(Track Q が写した、sha 一致)を足した。前後: 母数 127 → 147 層 / N が 1 で作者が描き文字 17/18 → 22/23 / 作者が描き文字の層の取りこぼし 30/47 → 38/60(名前 effect 27 → 35)/ 名前 effect を除くと 17・取りこぼし 3(20)→ 22・取りこぼし 3(25)。v1 は消さない。Track L の data へ写した",
+         why_not_yet="狙って引いた群なので率を母集団の率として引用しない。使うのは L"),
+    dict(path="data/census_full/q30/q30_author_answers_20261125.csv",
+         what="Q30 の作者の20行の表(Track Q が写した、sha 先頭 31a24f78)。札 描き文字 13 / 効果線 5 / その他 1 / 線画 1(併合の前の聞き取り)",
+         why_not_yet="上の突き合わせに使った。群に寄せた20行で割合ではない"),
+    dict(path="inbox/note_q_census_q30_answers_and_q34_06_white_layer_20261129.md",
+         what="Track Q: Q30 の作者の表を写す / Q34 の白一色の層の画を灰の地で1枚描き直す頼み(ユーザー承認の上で抽出側へ発注した)",
+         why_not_yet="描き直しの画は未着"),
     dict(path="data/census_full/r2b_stage_images/r2b_stage_images_check_20261129.csv",
          what="Track R の便R2b の画(20層 × 3枚、ユーザー承認の発注)。sha 62 OK・点検の表の鍵は発注の一覧と一致。描けなかった 0・空 0・白一色 0・枠の位置 20行とも合う・恒久除外 0。注意の層(抽出側の数): 白い塗りが大半 1・ごく薄い 4・明るい灰が主か灰だけ 2・頁でほとんど見えない 4。census は画を開かずに R の data へ写した",
          why_not_yet="使うのは R(作者に渡す承認は R が取る)。census の表には入れない"),

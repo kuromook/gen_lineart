@@ -8,7 +8,8 @@
 - 作者の答え(census が持つもの): 描き文字の42層(`kakimoji_author_answers_20261125.csv`。Q29 の一言を含む)/
   Q29 の20行(`answer_label`)/ Q31〜Q33 の札(`q_effect_author_labels_20261128.csv` の `label_source`=作者 の行だけ。
   写しから引いた15層は作者が見ていないので入れない)。同じ層は1つに畳む(畳んだ数を印字する)
-- **Q30 の作者の20行は census に表として無い**(Q の手元。推測の列の但し書き「N で 描き文字 5/5」は Q の数)。ここには入らない
+- **Q30 の作者の20行**(`q30/q30_author_answers_20261125.csv`、11-29 に Q が写した、sha256 先頭 31a24f78e7984157)は `--with-q30` で足す
+  (出力は `_v2`。前の出力は消さず、前後の数を両方印字する。規律10)。札の語 `描き文字` = 描き文字(併合の前の聞き取りで動きの線のボタンは無かった)
 - 作者の側の読み: `描き文字と答えた`(42層)か `author_class_v2`=`描き文字・動きの線`(Q31〜Q33)= 描き文字。
   **Q31〜Q33 の札は動きの線を併せた分類**(ユーザー 11-28)。`フキダシか描き文字(1つのボタン)` = どちらか分からない(別に数える)。他 = 描き文字でない
 - **答えの層は狙って引いた群**(名前 effect・描き文字に寄せた)。的中の率を母集団の率として引用しない
@@ -27,6 +28,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 F = os.path.join(ROOT, "data", "census_full")
 GUESS = os.path.join(F, "guess", "kakimoji_guess_20261125.csv")
 OUT = os.path.join(F, "guess", "kakimoji_guess_n_check_20261129.csv")
+OUT2 = os.path.join(F, "guess", "kakimoji_guess_n_check_v2_20261129.csv")
+Q30 = "q30/q30_author_answers_20261125.csv"
+Q30_SHA = "31a24f78e7984157"
 
 
 def rd(p):
@@ -43,7 +47,8 @@ def group(name):
     return "その他の名前"
 
 
-def main() -> int:
+def main(with_q30: bool = False) -> int:
+    out_path = OUT2 if with_q30 else OUT
     print("[描き文字の推測の列 N の側の的中と取りこぼし(Track L の頼み)]")
     c = db.connect()
     st = {(p, str(i)): (n or "", k) for p, i, n, k in c.execute(
@@ -59,6 +64,12 @@ def main() -> int:
         nq[r["label_source"]] += 1
         if r["label_source"] == "作者":
             ans[(r["page_path"], r["layer_id"])].append(("Q31〜Q33", r["author_class_v2"]))
+    if with_q30:
+        import hashlib
+        assert hashlib.sha256(open(os.path.join(F, Q30), "rb").read()).hexdigest().startswith(Q30_SHA), "Q30 の表の sha が違う"
+        for r in rd(Q30):
+            ans[(r["page_path"], r["layer_id"])].append(("Q30", "描き文字・動きの線" if r["author_label"] == "描き文字" else r["author_label"]))
+        print("    Q30 の作者の20行を足す")
     print("    Q31〜Q33 の札: " + " / ".join(f"{a} {b}" for a, b in nq.items()) + "(作者の行だけ使う)")
     n_rows = sum(len(v) for v in ans.values())
     print(f"    在りかの行 {n_rows} → 層 {len(ans)}(畳んだ {n_rows - len(ans)})")
@@ -91,11 +102,11 @@ def main() -> int:
                                            for o in miss).most_common():
         print(f"      {v:3d}  {a} / {b} / N {cc}")
     print("    取りこぼしの在りか: " + " / ".join(f"{a} {b}" for a, b in collections.Counter(o["sources"] for o in miss).most_common()))
-    with open(OUT, "w", encoding="utf-8", newline="") as fh:
+    with open(out_path, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
-    print(f"    → {OUT}({len(out)} 行、非公開)")
+    print(f"    → {out_path}({len(out)} 行、非公開)")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main("--with-q30" in sys.argv))
