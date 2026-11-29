@@ -14,7 +14,9 @@
 **点検**: v3 に在る層は、v3 の行と列ごとに一致するかを印字する(器具が同じであることの点検)。
 **構造 DB の断面は 11-29 に替えた**(v3 は 10-26 の断面で作った)。`.clip` の層の構造の列は2つの断面で同じ(census が全表を比べた)。
 
-出力 `data/census_full/r2a_stage_role_v3_rows_20261129.csv`(非公開。`name_rule` を含むので鍵と同じ扱い)。
+**他の便の鍵にも当てる**(`--key` / `--out`、11-29 R の頼み: R2b・R4)。既定は便R2a。
+
+出力(既定) `data/census_full/r2a_stage_role_v3_rows_20261129.csv`(非公開。`name_rule` を含むので鍵と同じ扱い)。
 
     ./venv/bin/python tools/census/r2a_role_v3_rows.py
 """
@@ -39,10 +41,10 @@ FULL = os.path.join(D, "full_clip_pixels_layers_merged.csv")
 OUT = os.path.join(D, "r2a_stage_role_v3_rows_20261129.csv")
 
 
-def main() -> int:
-    print("[便R2a の20層の、役割の表 v3 と同じ列の行(Track R の依頼)]")
+def main(key_path: str = KEY, out_path: str = OUT) -> int:
+    print(f"[役割の表 v3 と同じ列の行(Track R の依頼)] 鍵 {os.path.basename(key_path)}")
     con = db.connect()
-    key = list(csv.DictReader(open(KEY, encoding="utf-8")))
+    key = list(csv.DictReader(open(key_path, encoding="utf-8")))
     keys = [(r["page_path"], int(r["layer_id"])) for r in key]
     v3 = {(r["page_path"], int(r["layer_id"])): r for r in csv.DictReader(open(os.path.join(ROOT, V3), encoding="utf-8"))}
     head = list(next(iter(v3.values())).keys())
@@ -55,7 +57,7 @@ def main() -> int:
     if draw is None:
         return 1
     in3 = [k for k in keys if k in v3]
-    print(f"    20層: v3 に在る {len(in3)} / 無い {len(keys) - len(in3)} / 全頁の画素の表に在る {len(full)}")
+    print(f"    {len(keys)}層: v3 に在る {len(in3)} / 無い {len(keys) - len(in3)} / 全頁の画素の表に在る {len(full)}")
     missing = [k for k in keys if k not in v3 and k not in full]
     if missing:
         print(f"    **画素の行がどちらにも無い層 {len(missing)}**")
@@ -93,7 +95,7 @@ def main() -> int:
         row = dict(zip(head, vals))
         row["pixel_source"] = src
         out.append(row)
-    print(f"    描画色の表に在る層 {c['描画色が在る']} / 20(無い層は4列とも空。測っていない)")
+    print(f"    描画色の表に在る層 {c['描画色が在る']} / {len(keys)}(無い層は4列とも空。測っていない)")
 
     # 点検: v3 に在る層は v3 の行と同じか
     diff = collections.Counter()
@@ -123,20 +125,25 @@ def main() -> int:
         n_pf_same += not bad
     print(f"    点検: v3 に在る層で、便の画素と全頁の画素の {len(PIXCOLS)} 列が一致 {n_pf_same} / {n_pf}"
           + ("" if not pd else " / 違う列: " + ", ".join(f"{a} {b}" for a, b in pd.items())))
-    print("    20層: name_rule " + " / ".join(f"{a} {b}" for a, b in collections.Counter(r["name_rule"] for r in out).most_common())
+    print(f"    {len(out)}層: name_rule " + " / ".join(f"{a} {b}" for a, b in collections.Counter(r["name_rule"] for r in out).most_common())
           + f" / v_layer_kind " + " / ".join(f"{a} {b}" for a, b in collections.Counter(r["v_layer_kind"] for r in out).most_common())
           + f" / empty_c=1 {sum(r['empty_c'] == '1' for r in out)}")
     # 行の番号を足す(R の聞き取りの表の row)
     for r, row in zip(key, out):
         row["row"] = r["row"]
     cols = ["row"] + head + ["pixel_source"]
-    with open(OUT, "w", encoding="utf-8", newline="") as fh:
+    with open(out_path, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         w.writerows(out)
-    print(f"    → {OUT}({len(out)} 行、{len(cols)} 列、非公開)")
+    print(f"    → {out_path}({len(out)} 行、{len(cols)} 列、非公開)")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--key", default=KEY, help="鍵の表(row, page_path, layer_id を持つ)。既定は便R2a v2")
+    ap.add_argument("--out", default=OUT)
+    a = ap.parse_args()
+    sys.exit(main(a.key, a.out))
