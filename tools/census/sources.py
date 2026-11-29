@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path='inbox/note_census_ls_cpg_a_v2_exclude_in_orders_20261129.md',
+         what='Track LS の通達: ComicStudio の層の a v2(空 + 型紙のしみ、23,177 / 216,622 = 0.10699)。ユーザーの決定で、抽出の発注でも除外する',
+         why_not_yet='census は .cpg から層を引く発注で a v2 の札の層を門で外す(理由別に印字)。判定の表は LS に写しを頼んだ(未着)。いま .cpg から引く発注は無い'),
     dict(path='data/census_full/cs_mask/cs_ctn_vs_csp_hkr_PRIVATE_20261129.csv',
          what='ComicStudio のトーン層の形の調べ(抽出側): .cra と同じタイルの形式で読める。答え合わせの1作品(版5)の954層で CSP のマスクと違う層 0(画素まで一致 217・両方空 737)。版4 は CS の縮小画と置き場が合う(測れた99頁のうち94頁)。Track LS へ写した',
          why_not_yet='調べの報告で、層の表に形の列はまだ無い(足すのは発注。ユーザーの承認が要る)'),
