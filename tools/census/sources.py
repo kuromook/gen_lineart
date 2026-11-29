@@ -418,6 +418,10 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/r2c_stage_hearing_key_20261129.csv",
+         what="Track R の R2 の便R2c 20層(種 2、便R2b と同じ手順)。母集団 46,962 → raster の門 44,517 → 既に引いた層を外す 44,477(便R2a 後 20・便R2b 後 20、他 0)。清書 8 / 下絵 6 / なし 6、作品フォルダー 18、非表示 6。重なり 0・raster でない 0・フォルダー 0。v3 と同じ列の行も作った(v3 に在る 8 層は全列一致)。Track R の data へ写した",
+         why_not_yet="聞き取りの表。画は未発注(ユーザーの承認を R が取る)"),
+    dict(path="inbox/note_census_order_r2c_stage_sample_20261129.md", what="Track R の依頼: 便R2c 20層を引く", why_not_yet="引いて返した(上の行)"),
     dict(path="data/census_full/q34d/q34_06_grey_check_20261129.csv",
          what="Track Q の Q34 の白一色の層の画を灰の地(128)で1枚描き直した版(ユーザー承認の発注)。sha 2 OK・鍵は前の便と同じ・原寸の描いた画素の数も前の便と同じ。census は画を開かずに Q の data へ写した",
          why_not_yet="使うのは Q(作者に渡す承認は Q が取る)。census の表には入れない"),
