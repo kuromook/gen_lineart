@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path='data/census_full/cs_spot/cpg_a_v3_spotcheck_images_table_20261130.csv',
+         what='.cpg a v3 の抜き取り目視の絵 196枚(49層 × 4: 層だけ・頁の合成・札の層を抜いた合成・縮小画)。抽出側から、sha 197行 OK・鍵 49 一致。Track LS の data/ へ写した',
+         why_not_yet='目視は LS の画面で作者かユーザーが行う。census は絵を開かず、判定の点検の結果は LS から返る'),
     dict(path='data/census_full/cs_v3/cpg_a_v3_spotcheck_sample_PRIVATE_20261130.csv',
          what='Track LS の .cpg a v3 の抜き取り目視の49層(判定の理由5組と札なし2組、各7層)。census が抽出側へ1層4枚の絵を発注した(ユーザー承認、11-30)',
          why_not_yet='絵はまだ届いていない。census は判定を読まず、届いた絵を LS へ写すだけ'),
