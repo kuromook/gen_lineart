@@ -16,8 +16,8 @@ import os
 import sys
 
 SAMPLE = "data/comicstudio/cpg_a_v3_spotcheck_sample_PRIVATE_20261130.csv"
-PICS = [("_layer.png", "印の層だけ", True), ("_comp.png", "頁(全部の層)", False),
-        ("_comp_without.png", "頁(機械が外す層を抜いた)", False), ("_thumb.jpg", "ComicStudio 自身の縮小画", False)]
+PICS = [("_layer.png", "印の層だけ", True), ("_comp.png", "頁(全部の層。文字は描いていない)", False),
+        ("_comp_without.png", "頁(機械が外す層を抜いた。文字は描いていない)", False), ("_thumb.jpg", "ComicStudio 自身の縮小画", False)]
 
 
 def main(img_dir):
