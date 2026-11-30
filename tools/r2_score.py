@@ -23,6 +23,8 @@ BATCHES = [  # (名前, 役割の行, 答え, interview_id, 問いの id の頭,
      "data/census/r2a_stage_v2_20261128/r2a_answers.jsonl", "r2a_stage_20261129", "r2a", True),
     ("便R2b", "data/census/r2b_stage_20261129/r2b_stage_role_v3_rows_v2_20261129.csv",
      "data/census/r2b_stage_20261129/r2b_answers.jsonl", "r2b_stage_20261129", "r2b", True),
+    ("便R2c", "data/census/r2c_stage_20261129/r2c_stage_role_v3_rows_20261129.csv",
+     "data/census/r2c_stage_20261129/r2c_answers.jsonl", "r2c_stage_20261129", "r2c", True),
     # 追補2: 便R4 は答えを見た後に入れた(A2 の点は事前に計算できた)。名前を付けた記録だけ
     ("便R4", "data/census/r4_film_nashi_role_v3_rows_20261129.csv",
      "data/census/r4_film_nashi_images_20261120/r4_answers.jsonl", "r4_film_nashi_stage_20261120", "r4", False),
