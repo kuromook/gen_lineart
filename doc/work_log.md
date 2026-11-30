@@ -125,3 +125,9 @@
 - 合成の限界(抽出の但し書き): **ComicStudio の合成モード・不透明度は読めていない**(上の層のアルファで覆うだけ)/ **文字 `.ctx` 269層・`.cgu` 2層は描いていない**。`.ctn` は網点ではなく濃度の平らな灰
 - 49層の状態: 描いた 21 / タイル無し 14 / 中身0画素 14(LS の表とも合う)。抜く層 613 のうち描ける中身があったのは 43
 - 画面の絵の説明に「文字は描いていない」を足した(`tools/cpg_a_v3_spotcheck_questions.py`)
+
+## 2026-11-30 抜き取り目視の画面を立てた
+- census の返事 `reply_ls_cpg_a_v3_spotcheck_images_20261130.md`: 絵 196枚が `data/census/cpg_a_v3_spotcheck_images_20261130/` に。LS の木で sha256 197行 OK
+- census の注意: `_comp` と `_comp_without` が同じ sha の頁 29 / 49(抜く層に描ける中身が無い頁)。違いが無いことを誤りと読まない
+- 問いの JSON(問い 49、無かった絵 0)を絵のフォルダーに作り、`tools/ui/interview_server.py --lan --port 8771` で起動(nohup・切り離し)。答えは同じフォルダーの `cpg_a_v3_spotcheck_20261130_answers.jsonl`(追跡しない)
+- 判定は画面にも item の注にも出していない(ユーザー「隠して問う」)。答えの後で鍵の表と突き合わせる
