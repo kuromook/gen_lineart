@@ -203,3 +203,4 @@
 - 2026-11-30 ユーザー「OK」(別の版は出てきたら UI を調整)。登録 R3 の案 config/prereg_r3_page_sketch_line_sets_20261130.md(段1 試し10頁・段2 評価、腕 B0/B1/B2)。census への発注はまだ
 - 2026-11-30 ユーザー「発注」: census に R3 段1 の10頁と候補の層の表を発注(note_census_order_r3_stage1_pages_20261130.md)
 - 2026-11-30 census から R3 段1 の10頁・層 803(候補 244、sha OK)。追補1: 母集団 1,726 に訂正、候補に vector を入れる(r3_06 の v6 線画2層が vector)。census に作り直しを依頼
+- 2026-11-30 census 表 v2(候補 244→246、r3_06 の vector 線画 2層。sha OK、10頁は同じ)。画の発注はユーザーの承認待ち
