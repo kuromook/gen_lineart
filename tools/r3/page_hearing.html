@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聞き取り</title>
+<style>
+:root { --bg:#f6f6f4; --fg:#1d1d1b; --muted:#6b6b66; --card:#fff; --line:#d9d9d4;
+  --sketch:#2f6fd6; --lineC:#1d1d1b; --none:#8a8a84; --unk:#c07a12; --warn:#b3261e; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:8px 16px; }
+h1 { font-size:16px; margin:0 0 2px; }
+.sub { color:var(--muted); font-size:12px; }
+nav { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; align-items:center; }
+nav button { border:1px solid var(--line); background:var(--card); border-radius:6px; padding:3px 9px; cursor:pointer; font-size:13px; }
+nav button.cur { border-color:var(--fg); font-weight:700; }
+nav button.done { background:#e7f1e4; }
+main { display:grid; grid-template-columns:minmax(260px, 34%) 1fr; gap:14px; padding:12px 16px 40px; }
+@media (max-width:820px){ main { grid-template-columns:1fr; } }
+.left { position:sticky; top:96px; align-self:start; }
+.left img { width:100%; border:1px solid var(--line); background:#fff; cursor:zoom-in; display:block; }
+.left .cap { color:var(--muted); font-size:12px; margin:4px 0 8px; }
+textarea { width:100%; min-height:70px; font:inherit; padding:6px; border:1px solid var(--line); border-radius:6px; }
+.tools { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0; }
+.tools button { padding:4px 10px; border:1px solid var(--line); border-radius:6px; background:var(--card); cursor:pointer; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px; }
+.card { background:var(--card); border:2px solid var(--line); border-radius:8px; padding:6px; }
+.card.v-sketch { border-color:var(--sketch); } .card.v-line { border-color:var(--lineC); }
+.card.v-__none__ { border-color:var(--none); opacity:.75; } .card.v-__unknown__ { border-color:var(--unk); }
+.card .imgs { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.card .imgs img { width:100%; aspect-ratio:1/1.3; object-fit:contain; background:#fff; border:1px solid var(--line); cursor:zoom-in; }
+.card .no { font-weight:700; font-size:12px; }
+.badge { display:inline-block; font-size:11px; color:var(--warn); border:1px solid var(--warn); border-radius:4px; padding:0 4px; margin-left:4px; }
+.choices { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:6px; }
+.choices button { padding:5px 0; border:1px solid var(--line); border-radius:6px; background:#fafafa; cursor:pointer; font-size:13px; }
+.choices button.on[data-v=sketch] { background:var(--sketch); color:#fff; border-color:var(--sketch); }
+.choices button.on[data-v=line] { background:var(--lineC); color:#fff; border-color:var(--lineC); }
+.choices button.on[data-v=__none__] { background:var(--none); color:#fff; border-color:var(--none); }
+.choices button.on[data-v=__unknown__] { background:var(--unk); color:#fff; border-color:var(--unk); }
+#ov { position:fixed; inset:0; background:rgba(20,20,20,.92); z-index:20; display:none; flex-direction:column; }
+#ov .bar { display:flex; gap:8px; padding:8px 12px; align-items:center; color:#eee; flex-wrap:wrap; }
+#ov .bar button { padding:4px 10px; border-radius:6px; border:1px solid #888; background:#333; color:#eee; cursor:pointer; }
+#ov .bar button.on { background:#eee; color:#111; }
+#ov .scroll { flex:1; overflow:auto; }
+#ov img { display:block; margin:0 auto; background:#fff; }
+#ov img.fit { max-width:100%; max-height:calc(100vh - 60px); }
+.saved { color:var(--muted); font-size:12px; }
+.err { color:var(--warn); font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="q"></h1>
+  <div class="sub" id="unit"></div>
+  <div class="sub" id="note"></div>
+  <nav id="nav"></nav>
+</header>
+<main>
+  <div class="left">
+    <img id="pageImg" alt="頁">
+    <div class="cap">頁(CSP の表示のまま。押すと原寸)</div>
+    <div><b>この頁の一言</b>(別の版がある・分からない理由など。任意)</div>
+    <textarea id="pc"></textarea>
+    <div class="tools"><button id="pcSave">一言を保存</button><span class="saved" id="pcSaved"></span></div>
+    <div class="tools"><button id="rest">まだ選んでいない層を全部「どちらでもない」に</button></div>
+    <div class="tools"><button id="prev">← 前の頁</button><button id="next">次の頁 →</button></div>
+    <div class="saved" id="status"></div>
+  </div>
+  <div>
+    <div class="sub">層は CSP の層の窓と同じく上から並べています。左 = この層だけ(白に重ねた)、右 = 頁の中の位置(赤枠)。画を押すと大きく出ます。</div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+<div id="ov">
+  <div class="bar"><span id="ovTitle"></span>
+    <button data-k="layer">この層だけ</button><button data-k="frame">頁の中の位置</button><button data-k="page">頁</button>
+    <button id="ovZoom">原寸 / 全体</button><button id="ovClose">閉じる(Esc)</button></div>
+  <div class="scroll"><img id="ovImg" class="fit" alt=""></div>
+</div>
+<script>
+const SPEC = /*__SPEC__*/null;
+const ans = {};          // item_id -> {value, comment}
+let cur = 0;
+const $ = s => document.querySelector(s);
+const img = p => "img/" + p;
+
+async function load() {
+  try {
+    const rows = await (await fetch("api/answers")).json();
+    for (const r of rows) if (r.interview_id === SPEC.interview_id) ans[r.item_id] = r;
+  } catch (e) { $("#status").innerHTML = '<span class="err">答えを読めませんでした</span>'; }
+  $("#q").textContent = SPEC.question;
+  $("#unit").textContent = "答える単位: " + SPEC.unit + " / 決まること: " + SPEC.decides;
+  $("#note").textContent = SPEC.note;
+  show(0);
+}
+
+async function post(item_id, value, comment) {
+  const row = { interview_id: SPEC.interview_id, item_id, value, comment: comment || "", answered_at: new Date().toISOString() };
+  try {
+    const r = await fetch("api/answer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(row) });
+    if (!r.ok) throw new Error(r.status);
+    ans[item_id] = row; return true;
+  } catch (e) { $("#status").innerHTML = '<span class="err">保存できませんでした(' + e + ')。もう一度押してください</span>'; return false; }
+}
+
+function pageDone(pg) { return pg.layers.every(l => ans[l.id]); }
+
+function drawNav() {
+  const nav = $("#nav"); nav.innerHTML = "";
+  SPEC.pages.forEach((pg, i) => {
+    const b = document.createElement("button");
+    b.textContent = "頁 " + (i + 1) + "(" + pg.layers.filter(l => ans[l.id]).length + "/" + pg.layers.length + ")";
+    if (i === cur) b.className = "cur";
+    if (pageDone(pg)) b.classList.add("done");
+    b.onclick = () => show(i); nav.appendChild(b);
+  });
+}
+
+function status() {
+  const pg = SPEC.pages[cur];
+  const left = pg.layers.filter(l => !ans[l.id]).length;
+  const tot = SPEC.pages.reduce((s, p) => s + p.layers.filter(l => !ans[l.id]).length, 0);
+  $("#status").textContent = "この頁で未回答 " + left + " 層 / 全体で未回答 " + tot + " 層(押すたびに保存しています)";
+  drawNav();
+}
+
+function show(i) {
+  cur = i; const pg = SPEC.pages[i];
+  $("#pageImg").src = img(pg.page_fit);
+  $("#pageImg").onclick = () => openOv(pg, null, "page");
+  const pc = ans[pg.id + ":page"]; $("#pc").value = pc ? pc.comment : ""; $("#pcSaved").textContent = pc ? "保存済み" : "";
+  const g = $("#grid"); g.innerHTML = "";
+  for (const l of pg.layers) {
+    const c = document.createElement("div"); c.className = "card"; c.id = "c_" + l.id;
+    const a = ans[l.id]; if (a) c.classList.add("v-" + a.value);
+    c.innerHTML = '<div class="no">層 ' + l.n + l.badges.map(b => '<span class="badge">' + b + '</span>').join("") + '</div>' +
+      '<div class="imgs"><img loading="lazy" src="' + img(l.thumb) + '" alt="この層だけ"><img loading="lazy" src="' + img(l.frame_thumb) + '" alt="頁の中の位置"></div>' +
+      '<div class="choices">' + SPEC.choices.map(ch => '<button data-v="' + ch.value + '"' + (a && a.value === ch.value ? ' class="on"' : '') + '>' + ch.label + '</button>').join("") + '</div>';
+    const ims = c.querySelectorAll(".imgs img");
+    ims[0].onclick = () => openOv(pg, l, "layer"); ims[1].onclick = () => openOv(pg, l, "frame");
+    c.querySelectorAll(".choices button").forEach(b => b.onclick = async () => {
+      if (await post(l.id, b.dataset.v)) {
+        c.className = "card v-" + b.dataset.v;
+        c.querySelectorAll(".choices button").forEach(x => x.classList.toggle("on", x === b));
+        status();
+      }
+    });
+    g.appendChild(c);
+  }
+  window.scrollTo(0, 0); status();
+}
+
+$("#pcSave").onclick = async () => {
+  const pg = SPEC.pages[cur];
+  if (await post(pg.id + ":page", "", $("#pc").value)) $("#pcSaved").textContent = "保存しました";
+};
+$("#rest").onclick = async () => {
+  const pg = SPEC.pages[cur]; const rest = pg.layers.filter(l => !ans[l.id]);
+  if (!rest.length || !confirm("まだ選んでいない " + rest.length + " 層を「どちらでもない」にします。よいですか"))
+    return;
+  for (const l of rest) await post(l.id, "__none__");
+  show(cur);
+};
+$("#prev").onclick = () => show(Math.max(0, cur - 1));
+$("#next").onclick = () => show(Math.min(SPEC.pages.length - 1, cur + 1));
+
+let ovState = null;
+function openOv(pg, l, k) {
+  ovState = { pg, l, k, native: false };
+  document.querySelectorAll("#ov .bar button[data-k]").forEach(b => b.style.display = (!l && b.dataset.k !== "page") ? "none" : "");
+  drawOv(); $("#ov").style.display = "flex";
+}
+function drawOv() {
+  const { pg, l, k, native } = ovState;
+  const src = k === "page" ? pg.page : (k === "layer" ? l.layer : l.frame);
+  $("#ovImg").src = img(src); $("#ovImg").className = native ? "" : "fit";
+  $("#ovTitle").textContent = (l ? "層 " + l.n + " / " : "") + { page: "頁", layer: "この層だけ", frame: "頁の中の位置" }[k];
+  document.querySelectorAll("#ov .bar button[data-k]").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+}
+document.querySelectorAll("#ov .bar button[data-k]").forEach(b => b.onclick = () => { ovState.k = b.dataset.k; drawOv(); });
+$("#ovZoom").onclick = () => { ovState.native = !ovState.native; drawOv(); };
+$("#ovClose").onclick = () => $("#ov").style.display = "none";
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#ov").style.display = "none"; });
+load();
+</script>
+</body>
+</html>

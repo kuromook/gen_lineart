@@ -205,3 +205,4 @@
 - 2026-11-30 census から R3 段1 の10頁・層 803(候補 244、sha OK)。追補1: 母集団 1,726 に訂正、候補に vector を入れる(r3_06 の v6 線画2層が vector)。census に作り直しを依頼
 - 2026-11-30 census 表 v2(候補 244→246、r3_06 の vector 線画 2層。sha OK、10頁は同じ)。画の発注はユーザーの承認待ち
 - 2026-11-30 ユーザー「発注」: R3 段1 の画 256枚+赤枠 246 を census 経由で抽出側へ(note_census_r3_stage1_images_order_20261130.md)
+- 2026-11-30 census から R3 段1 の画 502枚(sha 503 OK)。画面 tools/r3/(頁ごとに層を上から並べ、層ごとに4択・頁の一言)、縮小画は data/census/r3_stage1_thumbs_20261130/。LAN の器を起動(results/r3_server.log)、1004 GET 200、保存は別の答えファイルで試した。作者に渡す前のユーザーの承認待ち

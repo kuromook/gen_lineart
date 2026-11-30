@@ -1,0 +1,121 @@
+# -*- coding: utf-8 -*-
+"""R3 段1: 頁ごとに「下絵はどの層か・線画はどの層か」を聞く画面の問いの JSON と縮小画を作る。
+
+登録: config/prereg_r3_page_sketch_line_sets_20261130.md(追補1: 候補は raster か vector)
+入力: data/census/r3_stage1_20261130/r3_stage1_layers_v2_20261130.csv(候補の層。鍵は読まない)
+      data/census/r3_stage1_images_20261130/(画 502枚と点検の表。census 経由)
+出力: data/census/r3_stage1_20261130/questions_r3.json
+      data/census/r3_stage1_thumbs_20261130/(縮小画。原稿の画素を含むので data/ の下。追跡しない)
+画面には層名・名前の当て方・対の id を出さない。層は CSP の層の窓と同じく上から並べる。
+使い方: ../lineart/venv/bin/python tools/r3/build_page_hearing.py(PIL と numpy が要る)
+"""
+import csv, glob, io, json, os, sys
+
+import numpy as np
+from PIL import Image
+
+Image.MAX_IMAGE_PIXELS = None
+D = "data/census"
+V = D + "/r3_stage1_20261130"
+LAYERS = V + "/r3_stage1_layers_v2_20261130.csv"
+IMG = D + "/r3_stage1_images_20261130"
+TH = D + "/r3_stage1_thumbs_20261130"
+OUT = V + "/questions_r3.json"
+THUMB = 360      # 層の縮小画の長辺
+PAGE_FIT = 1600  # 頁の表示用の長辺(原寸は拡大で出す)
+FAINT = {("r3_03", "56"), ("r3_03", "60"), ("r3_05", "147"), ("r3_05", "151")}  # 抽出側の納品の注意
+LIGHT_GREY = {("r3_09", "318")}
+
+
+def find(name):
+    hits = glob.glob("%s/**/%s" % (IMG, name), recursive=True)
+    assert len(hits) == 1, (name, hits)
+    return hits[0]
+
+
+def min_pool(path, out, side):
+    """細い線が縮小で消えないよう、区画の中で最も暗い画素を取る(層の画だけ)"""
+    a = np.asarray(Image.open(path).convert("RGB"))
+    h, w = a.shape[:2]
+    k = max(1, int(np.ceil(max(h, w) / side)))
+    H, W = (h + k - 1) // k * k, (w + k - 1) // k * k
+    p = np.full((H, W, 3), 255, np.uint8)
+    p[:h, :w] = a
+    lum = p.astype(np.uint16).sum(2).reshape(H // k, k, W // k, k).transpose(0, 2, 1, 3).reshape(H // k, W // k, k * k)
+    idx = lum.argmin(2)
+    blk = p.reshape(H // k, k, W // k, k, 3).transpose(0, 2, 1, 3, 4).reshape(H // k, W // k, k * k, 3)
+    small = np.take_along_axis(blk, idx[..., None, None], 2)[:, :, 0]
+    Image.fromarray(small).save(out)
+
+
+def shrink(path, out, side):
+    im = Image.open(path).convert("RGB")
+    im.thumbnail((side, side), Image.LANCZOS)
+    im.save(out)
+
+
+def rel(p):
+    return os.path.relpath(p, D)  # サーバーの --image-root data/census
+
+
+def main():
+    os.makedirs(TH, exist_ok=True)
+    rows = list(csv.DictReader(io.open(LAYERS, encoding="utf-8")))
+    ck = {}
+    for r in csv.DictReader(io.open(find("r3_stage1_images_check_20261130.csv"), encoding="utf-8")):
+        ck[(r["kind"], r["page_id"], r["layer_id"] if r["kind"] == "layer" else "")] = r
+    pages = sorted({r["page_id"] for r in rows})
+    out_pages, n_layers, skipped = [], 0, {}
+    for pid in pages:
+        c = ck[("page", pid, "")]
+        src = find("imr3_%s_page.png" % pid)
+        fit = "%s/imr3_%s_page_fit.png" % (TH, pid)
+        if not os.path.exists(fit):
+            shrink(src, fit, PAGE_FIT)
+        cand = [r for r in rows if r["page_id"] == pid and r["candidate"] == "1"]
+        for r in rows:
+            if r["page_id"] == pid and r["candidate"] != "1":
+                skipped[r["not_candidate_reason"]] = skipped.get(r["not_candidate_reason"], 0) + 1
+        cand.sort(key=lambda r: -int(r["z_global"]))  # 上の層から(CSP の層の窓と同じ)
+        layers = []
+        for i, r in enumerate(cand, 1):
+            lid = r["layer_id"]
+            lc = ck[("layer", pid, lid)]
+            assert lc["layer_state"] == "描けた", (pid, lid, lc["layer_state"])
+            lp = find("imr3_%s_L%s_layer.png" % (pid, lid))
+            fp = find("imr3_%s_L%s_frame.png" % (pid, lid))
+            lt = "%s/imr3_%s_L%s_layer_th.png" % (TH, pid, lid)
+            ft = "%s/imr3_%s_L%s_frame_th.png" % (TH, pid, lid)
+            if not os.path.exists(lt):
+                min_pool(lp, lt, THUMB)
+            if not os.path.exists(ft):
+                shrink(fp, ft, THUMB)
+            badges = []
+            if lc["hidden_self_or_ancestor"] == "1":
+                badges.append("非表示(頁の画には出ていない)")
+            if (pid, lid) in FAINT:
+                badges.append("ごく薄い")
+            if (pid, lid) in LIGHT_GREY:
+                badges.append("明るい灰")
+            layers.append({"id": "%s:L%s" % (pid, lid), "n": i, "badges": badges,
+                           "thumb": rel(lt), "frame_thumb": rel(ft), "layer": rel(lp), "frame": rel(fp)})
+        n_layers += len(layers)
+        out_pages.append({"id": pid, "page_fit": rel(fit), "page": rel(src), "layers": layers})
+    spec = {
+        "interview_id": "r3_stage1_20261130",
+        "page_title": "R3 頁の下絵と線画 10頁",
+        "question": "この頁の下絵はどの層ですか。線画はどの層ですか(どちらも複数可)",
+        "unit": "層(頁ごとに、並んだ層の1枚ずつ)",
+        "decides": "頁ごとに下絵と線画の層の組を決め、下絵と線画の対を作る",
+        "note": "下絵や線画が2層以上あるときは、合わせて1枚として扱います。別の版(あたりと下絵、描き直しの前後など)があれば、頁の一言欄に書いてください",
+        "choices": [{"value": "sketch", "label": "下絵"}, {"value": "line", "label": "線画"},
+                    {"value": "__none__", "label": "どちらでもない"}, {"value": "__unknown__", "label": "分からない"}],
+        "pages": out_pages,
+    }
+    json.dump(spec, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("ok", OUT, len(out_pages), "pages", n_layers, "layers")
+    print("候補でない層(理由別、画面に出さない):", skipped)
+
+
+if __name__ == "__main__":
+    main()
