@@ -15,6 +15,8 @@ census は引くだけ。**画の発注はしない**(表を見てから R が�
 - 頁の表(R へ)と鍵の表(どちらの層か。R は画面に使わない)を分ける
 - 候補の層の表: 10頁の全層。候補 = フォルダーでない・raster・`n_px_a_gt0` > 0・a v12 で落ちない。
   候補でない層は理由を書いて残す(最初に当たったもの)。新しい画素の列は作らない
+- **`--v2`**(R の返事 `reply_census_r_r3_stage1_vector_20261130.md`、登録 追補1): 候補の種別を「raster か vector」に広げる。
+  10頁は同じ(同じ種・同じ手順で引き直し、前の頁の表と一致を確かめる)。出力は `_v2`、前の表は消さない。前後の候補の数を頁ごとに印字(規律10)
 
 出力は `data/census_full/r3/`(非公開・追跡しない)。
 """
@@ -47,7 +49,8 @@ WANT = (("a", 5), ("b", 5))
 SEED = 1
 
 
-def main() -> int:
+def main(v2: bool = False) -> int:
+    kinds = ("raster", "vector") if v2 else ("raster",)
     print(f"[R3 段1(Track R の依頼)] 種 random.Random({SEED})")
     man = {}
     for f in glob.glob(MANIFESTS, recursive=True):
@@ -153,8 +156,8 @@ def main() -> int:
             a = av.get((p, i), "")
             if x["folder"]:
                 why = "フォルダー"
-            elif x["kind"] != "raster":
-                why = f"raster でない({x['kind']})"
+            elif x["kind"] not in kinds:
+                why = f"{' か '.join(kinds)} でない({x['kind']})"
             elif r is None:
                 why = "画素の表に行が無い"
             elif npx(p, i) == 0:
@@ -173,8 +176,21 @@ def main() -> int:
                                in_v6_line_ids=int(i in lid), in_v6_sketch_ids=int(i in sid),
                                candidate=int(why == ""), not_candidate_reason=why))
         print(f"    {pid}: 層 {len(L[p])} → 候補 **{ncand}**(" + " / ".join(f"{k} {v}" for k, v in why_n.most_common() if k != "候補") + ")")
-    for name, rows in (("r3_stage1_pages_20261130.csv", rows_p), ("r3_stage1_pages_key_20261130.csv", rows_k),
-                       ("r3_stage1_layers_20261130.csv", rows_l)):
+    if v2:
+        for name, rows in (("r3_stage1_pages_20261130.csv", rows_p), ("r3_stage1_pages_key_20261130.csv", rows_k)):
+            old = list(csv.DictReader(open(os.path.join(OUTD, name), encoding="utf-8")))
+            same = old == [{k: str(v) for k, v in r.items()} for r in rows]
+            print(f"    点検: {name} が前の表と一致: {same}")
+            assert same
+        old = collections.Counter(r["page_id"] for r in csv.DictReader(open(os.path.join(OUTD, "r3_stage1_layers_20261130.csv"), encoding="utf-8")) if r["candidate"] == "1")
+        new = collections.Counter(r["page_id"] for r in rows_l if r["candidate"] == 1)
+        print("    候補の数 前(raster だけ)→ 後(raster か vector): " + " / ".join(f"{k} {old[k]}→{new[k]}" for k in sorted(new | old))
+              + f" / 計 {sum(old.values())}→{sum(new.values())}")
+        outs = (("r3_stage1_layers_v2_20261130.csv", rows_l),)
+    else:
+        outs = (("r3_stage1_pages_20261130.csv", rows_p), ("r3_stage1_pages_key_20261130.csv", rows_k),
+                ("r3_stage1_layers_20261130.csv", rows_l))
+    for name, rows in outs:
         with open(os.path.join(OUTD, name), "w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
         print(f"    → data/census_full/r3/{name}({len(rows)} 行、非公開)")
@@ -184,4 +200,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main("--v2" in sys.argv))
