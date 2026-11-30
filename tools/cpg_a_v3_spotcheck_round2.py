@@ -51,11 +51,13 @@ def halves(a, spread):
     return [("右頁", a[:, w // 2:]), ("左頁", a[:, :w // 2])]
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
+def build_items(ids, out):
+    """層ごとに軽い絵を作り、問いの item の列を返す(見開きは左右で2つ)。第3回(通し)からも使う。"""
+    os.makedirs(out, exist_ok=True)
+    OUT = out
     ver = {r["item_id"]: r["version"] for r in csv.DictReader(io.open(SAMPLE, encoding="utf-8", newline=""))}
     items = []
-    for i in ITEMS:
+    for i in ids:
         L = np.asarray(Image.open(f"{SRC}/{i}_layer.png").convert("L"))
         Cc = np.asarray(Image.open(f"{SRC}/{i}_comp.png").convert("L"))
         Cw = np.asarray(Image.open(f"{SRC}/{i}_comp_without.png").convert("L"))
@@ -88,6 +90,11 @@ def main():
                     imgs.insert(2, {"src": f"{sid}_comp_crop.png", "caption": "同じ所の頁(原寸の切り出し)"})
             items.append({"id": sid, "version": ver[i], "images": imgs})
             print(f"{sid:<8} 縮小 1/{f}  層の非白 {int((l < 255).sum()):>8,}  切り出し {'あり' if len(imgs) > 4 else 'なし'}")
+    return items
+
+
+def main():
+    items = build_items(ITEMS, OUT)
     # 並べ替え(同じ層の左右と、同じしみの3問が続かないように固定の順)
     order = ["cs31_R", "cs27", "cs44_R", "cs30", "cs48_R", "cs26", "cs49_R", "cs31_L", "cs28", "cs44_L", "cs48_L", "cs49_L"]
     byid = {it["id"]: it for it in items}
