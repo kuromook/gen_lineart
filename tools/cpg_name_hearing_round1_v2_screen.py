@@ -2,7 +2,7 @@
 """`.cpg` の名前の聞き取り 第1回(絵つき)の画面を作る。絵は抽出側 → census → LS(12-01)。
 
 数を見る前に決めたこと:
-  - 20行 = 20問(30問以下。1回で出す)。行の順は表の順位のまま
+  - 20行 = 20問(30問以下。1回で出す)。**12-01 改: 行16 三本消しは黒消し(Q)の見込みで問わない → 19問。行の表は変えず、空いた行は埋めない**。行の順は表の順位のまま
   - 1問に見本の層 2つ。見本ごとに: 層だけ(縮小は濃い方)/ 頁の合成(平均で縮める)/ ComicStudio 自身の縮小画 /
     層に描いた所があれば原寸の切り出し(層と頁)。長い辺は 3,000 画素まで。見開きは分けない(層の在りかは切り出しで見る)
   - テキストの行(行1)は抽出側が描かないので、見本の頁の縮小画を1枚だけ添え、「吹き出しなどの文字の層」と書く。名前は出さない
@@ -30,6 +30,8 @@ TABLE = f"{SRC}/cpg_name_hearing_sample_images_table_20261201.csv"
 ROWS = "data/comicstudio/cpg_name_hearing_round1_v2_rows_20261130.csv"
 OUT = "data/comicstudio/cpg_name_hearing_round1_v2_screen_20261201"
 PAD = 200
+# 問わない行: Track Q の持ち分(黒消し・描き文字)と分かった名前。描き文字を名前に含む行は行の表の段階で落としてある
+Q_SCOPE = {"三本消し": "黒消しの可能性が高い。ユーザー 2026-12-01「先の20行で3本消しは黒消しの可能性が高い」"}
 
 
 def sample_images(t, out):
@@ -74,8 +76,12 @@ def main():
     tab = {r["sample_id"]: r for r in csv.DictReader(io.open(TABLE, encoding="utf-8", newline=""))}
     assert all(r["error"] == "" and r["layer_state"] == "描いた" for r in tab.values())
     items = []
+    dropped = []
     for r in csv.DictReader(io.open(ROWS, encoding="utf-8-sig", newline="")):
         i = int(r["rank"])
+        if r["show_name"] in Q_SCOPE:
+            dropped.append(f"行{i}({Q_SCOPE[r['show_name']]})")
+            continue
         ids = r["sample_ids"].split()
         print(f"行{i} {r['kind']} 見本 {len(ids)}")
         if r["ext"] == ".ctx":
@@ -108,6 +114,7 @@ def main():
     }
     json.dump(spec, io.open(f"{OUT}/questions.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     sz = sum(os.path.getsize(f"{OUT}/img/{f}") for f in os.listdir(f"{OUT}/img"))
+    print("問わない行: " + ("; ".join(dropped) or "0"))
     print(f"問い {len(items)}(初期値あり {sum('prefill' in it for it in items)})/ 絵 {len(os.listdir(OUT + '/img'))} 枚 {sz / 1e6:.1f}MB → {OUT}/questions.json")
 
 
