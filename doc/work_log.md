@@ -413,3 +413,7 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - ユーザー「２」(名前が effect・成人修正でない黒消し)→ 案に「ｙ」。白さの列に成分の数は無く(全層で空)、形の列は名前の外に無い
 - 登録 `doc/q35_kuro_keshi_outside_effect_names_registration_20261129.md`。一覧 49,008層(+ IC2 9、sha `524bc964efdb528c`)、器具 `tools/exclusion/q35_list.py`
 - census へ発注の頼み(承認は census がユーザーに)
+
+## 2026-12-01 Q35 追補1
+- census が Q35 の列を抽出側へ発注(ユーザー承認 11-29)。列の納品待ち
+- LS の知らせ: .cpg の層名 `三本消し` 91層は黒消しの見込み(ユーザー 12-01、作者の裁定ではない)。Q35 は .clip だけなので入らない。記録だけ、返事は不要の便
