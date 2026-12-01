@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path='data/census_full/cs_v3/cpg_a_verdict_v4_20261201.csv',
+         what='Track LS の .cpg a 判定 v4(ユーザー決定 12-01): v3 90,145 に名前の聞き取りで「よい」とされた4つの名前の .cra 7,518 を足して 97,663 / 216,622。census が組み直して 0 違い、v1〜v3 は v3 の表と同じ',
+         why_not_yet='census の表には入れない(LS が正本)。.cpg の発注の門をこれから a_cpg_v4=1 に替える'),
     dict(path='data/census_full/cs_name/cpg_name_hearing_sample_images_table_20261201.csv',
          what='.cpg 名前の聞き取りの見本の絵 114枚(38層 × 3)と表。抽出側から、sha 115行 OK・鍵 38 一致。Track LS の data/ へ写した。濃度 0 のトーンは合成で灰 128(16頁・37層)',
          why_not_yet='LS が画面で作者に聞く。census は絵を開かない'),
