@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path='data/census_full/r3/r3_sketch_set_pages_20261201.csv',
+         what='Track R の問い合わせ(R3): 対 v6 の 1,726頁で、下絵の束ねのフォルダーを持つ頁と、その配下の層を数えた。持つ頁 1,599、配下の候補 4,053(非表示 4 千弱)。器具は tools/census の R3 の数え上げ',
+         why_not_yet='数えただけで規則にしていない(規律13)。的中と取りこぼしは R が段2 の作者の答えで示す'),
     dict(path='data/census_full/cs_v3/cpg_a_verdict_v4_20261201.csv',
          what='Track LS の .cpg a 判定 v4(ユーザー決定 12-01): v3 90,145 に名前の聞き取りで「よい」とされた4つの名前の .cra 7,518 を足して 97,663 / 216,622。census が組み直して 0 違い、v1〜v3 は v3 の表と同じ',
          why_not_yet='census の表には入れない(LS が正本)。.cpg の発注の門をこれから a_cpg_v4=1 に替える'),
