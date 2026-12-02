@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/r3_stage2_b1_images/r3_stage2_b1_images_check_20261202.csv",
+         what="R3 段2 1回目の画 370枚(頁10・候補の層180 × 2)と点検の表190行。抽出側の納品、sha 371 OK・鍵は発注と一致",
+         why_not_yet="Track R の聞き取り用の画。census は画を開かず R の木へ写しただけで、列にはしない"),
     dict(path='data/census_full/r3/r3_stage2_layers_20261201.csv',
          what='Track R の R3 段2: 対 v6 の 1,726頁から門(過去の聞き取り 60、段1 の10頁を含む)で 1,666、層 s 15 / n 5 を種2で引いた20頁(2便)と、その全層 1,666 の候補の表(候補 510)',
          why_not_yet='R が画面を作る。画の発注は R がユーザーの承認を取ってから'),
