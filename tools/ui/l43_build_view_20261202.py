@@ -36,12 +36,17 @@ SEED = '20261108'
 N_PER_WORK = 10
 
 
-def prob_pair(x_u8, prob_u8):
-    """入力(墨 = 黒)と確率(1 = 黒)を横に並べる。"""
-    a = 255 - x_u8
-    b = 255 - prob_u8
-    gap = np.full((a.shape[0], 8), 160, np.uint8)
-    return np.concatenate([a, gap, b], 1)
+def seen(x_u8):
+    """モデルが見た絵(墨 = 黒)。"""
+    return cv2.cvtColor(255 - x_u8, cv2.COLOR_GRAY2BGR)
+
+
+def conf(x_u8, prob_u8):
+    """見た絵を淡くし、その上に「塗る」の確からしさを赤の濃さで重ねる(0 = 透明、1 = 濃い赤)。"""
+    base = (255 - x_u8.astype(np.float32) * 0.35)[..., None].repeat(3, 2)   # 線は淡い灰
+    a = (prob_u8.astype(np.float32) / 255)[..., None]
+    red = np.array([40, 40, 230], np.float32)                                # BGR
+    return np.clip(base * (1 - a) + red * a, 0, 255).astype(np.uint8)
 
 
 def main():
@@ -85,24 +90,24 @@ def main():
             a0, a1, b0, b1 = tpan['c4']
             page42 = cv2.imread(f'{r42}/prob/{pg["pid"]}.png', cv2.IMREAD_GRAYSCALE)
             in42 = pg['L4'][a0:a1, b0:b1]
-            see42 = prob_pair(in42, page42[a0:a1, b0:b1])
+            see42, conf42 = seen(in42), conf(in42, page42[a0:a1, b0:b1])
             crop43 = cv2.imread(f'{r43}/prob/{pg["pid"]}__k{tpan["k"]}.png', cv2.IMREAD_GRAYSCALE)
             in768 = np.clip(T.fit(tpan['X'], 'x'), 0, 255).astype(np.uint8)
             pr768 = np.clip(T.fit(crop43.astype(np.float32), 'x'), 0, 255).astype(np.uint8)
             nh, nw = T.fit_size(*tpan['X'].shape)
-            see43 = prob_pair(in768[:nh, :nw], pr768[:nh, :nw])
+            see43, conf43 = seen(in768[:nh, :nw]), conf(in768[:nh, :nw], pr768[:nh, :nw])
             iid = f'{work}_{pg["pid"][-8:]}_k{k}'
             names = {}
             for tag, im in (('author', A), ('l42', B['L42']), ('l43', B['L43'])):
                 names[tag] = f'img/{iid}_{tag}.png'
                 cv2.imwrite(f'{OUT}/{names[tag]}', cv2.cvtColor(im, cv2.COLOR_RGB2BGR))
-            for tag, im in (('see42', see42), ('see43', see43)):
+            for tag, im in (('see42', see42), ('conf42', conf42), ('see43', see43), ('conf43', conf43)):
                 names[tag] = f'img/{iid}_{tag}.png'
                 cv2.imwrite(f'{OUT}/{names[tag]}', im)
             ns = len(std)
             sc = tpan['X'].shape
             items.append(dict(
-                id=iid, version='v1',
+                id=iid, version='v2',
                 note=(f'{work} {pg["pid"][-8:]} コマ{k} / 標準の面 {ns}・外した面 {len(oth)} / '
                       f'当てた面 L42 {len(hits["L42"])}・L43 {len(hits["L43"])} / '
                       f'1/4 尺のコマ {sc[1]}×{sc[0]} → L43 は {nw}×{nh} に{"拡大" if max(sc) < T.SIDE else "縮小"}'),
@@ -110,8 +115,10 @@ def main():
                     dict(src=names['author'], caption='作者の塗り(青 = 採点する面 / 灰 = 外した面)', target=True),
                     dict(src=names['l42'], caption=f'L42 頁単位の予測(赤)。緑の輪郭 = 当てた面 {len(hits["L42"])}/{ns}'),
                     dict(src=names['l43'], caption=f'L43 コマ単位の予測(赤)。緑の輪郭 = 当てた面 {len(hits["L43"])}/{ns}'),
-                    dict(src=names['see42'], caption='L42 が見た絵(1/4 尺、左)と確率の濃淡(右、黒 = 塗る)'),
-                    dict(src=names['see43'], caption=f'L43 が見た絵({nw}×{nh}、左。コマの外は消してある)と確率の濃淡(右)'),
+                    dict(src=names['see42'], caption='L42 が見た絵(1/4 尺。頁から切り出した、コマの外も見えている)'),
+                    dict(src=names['conf42'], caption='L42 が「塗る」と見た強さ(赤が濃いほど強い。半分を超えた所が上の赤い予測)'),
+                    dict(src=names['see43'], caption=f'L43 が見た絵({nw}×{nh} に合わせた。コマの外は消してある)'),
+                    dict(src=names['conf43'], caption='L43 が「塗る」と見た強さ(赤が濃いほど強い。半分を超えた所が上の赤い予測)'),
                 ]))
             print(f'  {iid}  標準 {ns}  L42 {len(hits["L42"])}  L43 {len(hits["L43"])}', flush=True)
     spec = dict(
