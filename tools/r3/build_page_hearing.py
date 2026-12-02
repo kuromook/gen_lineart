@@ -7,7 +7,7 @@
 出力: data/census/r3_stage1_20261130/questions_r3.json
       data/census/r3_stage1_thumbs_20261130/(縮小画。原稿の画素を含むので data/ の下。追跡しない)
 画面には層名・名前の当て方・対の id を出さない。層は CSP の層の窓と同じく上から並べる。
-使い方: ../lineart/venv/bin/python tools/r3/build_page_hearing.py(PIL と numpy が要る)
+使い方: ../lineart/venv/bin/python tools/r3/build_page_hearing.py [s1|s2b1](PIL と numpy が要る。便は STAGES)
 """
 import csv, glob, io, json, os, sys
 
@@ -16,19 +16,26 @@ from PIL import Image
 
 Image.MAX_IMAGE_PIXELS = None
 D = "data/census"
-V = D + "/r3_stage1_20261130"
-LAYERS = V + "/r3_stage1_layers_v2_20261130.csv"
-IMG = D + "/r3_stage1_images_20261130"
-TH = D + "/r3_stage1_thumbs_20261130"
-OUT = V + "/questions_r3.json"
+# 便ごとの置き場。FAINT・LIGHT_GREY は抽出側の納品の注意から写す(画が届いてから足す)
+STAGES = {
+    "s1": dict(V=D + "/r3_stage1_20261130", LAYERS="r3_stage1_layers_v2_20261130.csv",
+               IMG=D + "/r3_stage1_images_20261130", TH=D + "/r3_stage1_thumbs_20261130",
+               CHECK="r3_stage1_images_check_20261130.csv", OUT="questions_r3.json",
+               PAGES=None, BATCH=None, IID="r3_stage1_20261130", TITLE="R3 頁の下絵と線画 10頁",
+               FAINT={("r3_03", "56"), ("r3_03", "60"), ("r3_05", "147"), ("r3_05", "151")},
+               LIGHT_GREY={("r3_09", "318")}),
+    "s2b1": dict(V=D + "/r3_stage2_20261201", LAYERS="r3_stage2_layers_20261201.csv",
+                 IMG=D + "/r3_stage2_images_b1_20261202", TH=D + "/r3_stage2_thumbs_b1_20261202",
+                 CHECK=None, OUT="questions_r3_s2b1.json",
+                 PAGES="r3_stage2_pages_20261201.csv", BATCH="1", IID="r3_stage2_b1_20261202",
+                 TITLE="R3 頁の下絵と線画 段2 1回目 10頁", FAINT=set(), LIGHT_GREY=set()),
+}
 THUMB = 360      # 層の縮小画の長辺
 PAGE_FIT = 1600  # 頁の表示用の長辺(原寸は拡大で出す)
-FAINT = {("r3_03", "56"), ("r3_03", "60"), ("r3_05", "147"), ("r3_05", "151")}  # 抽出側の納品の注意
-LIGHT_GREY = {("r3_09", "318")}
 
 
 def find(name):
-    hits = glob.glob("%s/**/%s" % (IMG, name), recursive=True)
+    hits = glob.glob("%s/**/%s" % (C["IMG"], name), recursive=True)
     assert len(hits) == 1, (name, hits)
     return hits[0]
 
@@ -59,10 +66,17 @@ def rel(p):
 
 
 def main():
+    TH, FAINT, LIGHT_GREY = C["TH"], C["FAINT"], C["LIGHT_GREY"]
+    OUT = C["V"] + "/" + C["OUT"]
     os.makedirs(TH, exist_ok=True)
-    rows = list(csv.DictReader(io.open(LAYERS, encoding="utf-8")))
+    rows = list(csv.DictReader(io.open(C["V"] + "/" + C["LAYERS"], encoding="utf-8")))
+    if C["PAGES"]:
+        keep = {r["page_id"] for r in csv.DictReader(io.open(C["V"] + "/" + C["PAGES"], encoding="utf-8"))
+                if r["batch"] == C["BATCH"]}
+        rows = [r for r in rows if r["page_id"] in keep]
+    assert C["CHECK"], "点検の表の名前を STAGES に書く(納品が届いてから)"
     ck = {}
-    for r in csv.DictReader(io.open(find("r3_stage1_images_check_20261130.csv"), encoding="utf-8")):
+    for r in csv.DictReader(io.open(find(C["CHECK"]), encoding="utf-8")):
         ck[(r["kind"], r["page_id"], r["layer_id"] if r["kind"] == "layer" else "")] = r
     pages = sorted({r["page_id"] for r in rows})
     out_pages, n_layers, skipped = [], 0, {}
@@ -102,8 +116,8 @@ def main():
         n_layers += len(layers)
         out_pages.append({"id": pid, "page_fit": rel(fit), "page": rel(src), "layers": layers})
     spec = {
-        "interview_id": "r3_stage1_20261130",
-        "page_title": "R3 頁の下絵と線画 10頁",
+        "interview_id": C["IID"],
+        "page_title": C["TITLE"],
         "question": "この頁の下絵はどの層ですか。線画はどの層ですか(どちらも複数可)",
         "unit": "層(頁ごとに、並んだ層の1枚ずつ)",
         "decides": "頁ごとに下絵と線画の層の組を決め、下絵と線画の対を作る",
@@ -118,4 +132,5 @@ def main():
 
 
 if __name__ == "__main__":
+    C = STAGES[sys.argv[1] if len(sys.argv) > 1 else "s1"]
     main()
