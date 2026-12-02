@@ -100,7 +100,10 @@ def main():
         for i, r in enumerate(cand, 1):
             lid = r["layer_id"]
             lc = ck[("layer", pid, lid)]
-            assert lc["layer_state"] == "描けた", (pid, lid, lc["layer_state"])
+            st = lc["layer_state"]
+            ok = st == "描けた" or (st.startswith("白一色") and (pid, lid) in C["WHITE"]) \
+                or (st.startswith("ごく薄い") and (pid, lid) in FAINT)
+            assert ok, (pid, lid, st)  # 札の無い状態の層は通さない
             lp = find("imr3_%s_L%s_layer.png" % (pid, lid))
             fp = find("imr3_%s_L%s_frame.png" % (pid, lid))
             lt = "%s/imr3_%s_L%s_layer_th.png" % (TH, pid, lid)
