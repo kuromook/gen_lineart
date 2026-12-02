@@ -23,12 +23,17 @@ STAGES = {
                CHECK="r3_stage1_images_check_20261130.csv", OUT="questions_r3.json",
                PAGES=None, BATCH=None, IID="r3_stage1_20261130", TITLE="R3 頁の下絵と線画 10頁",
                FAINT={("r3_03", "56"), ("r3_03", "60"), ("r3_05", "147"), ("r3_05", "151")},
-               LIGHT_GREY={("r3_09", "318")}),
+               LIGHT_GREY={("r3_09", "318")}, WHITE=set()),
     "s2b1": dict(V=D + "/r3_stage2_20261201", LAYERS="r3_stage2_layers_20261201.csv",
                  IMG=D + "/r3_stage2_images_b1_20261202", TH=D + "/r3_stage2_thumbs_b1_20261202",
-                 CHECK=None, OUT="questions_r3_s2b1.json",
+                 CHECK="r3_stage2_b1_images_check_20261202.csv", OUT="questions_r3_s2b1.json",
                  PAGES="r3_stage2_pages_20261201.csv", BATCH="1", IID="r3_stage2_b1_20261202",
-                 TITLE="R3 頁の下絵と線画 段2 1回目 10頁", FAINT=set(), LIGHT_GREY=set()),
+                 TITLE="R3 頁の下絵と線画 段2 1回目 10頁",
+                 # 抽出側の納品 deliver_r3_stage2_b1_images_20261202.md の注意
+                 FAINT={("r3s2_07", "122")},
+                 LIGHT_GREY={("r3s2_04", "43"), ("r3s2_04", "44"), ("r3s2_04", "45"), ("r3s2_04", "46"),
+                             ("r3s2_07", "103"), ("r3s2_07", "119"), ("r3s2_07", "131")},
+                 WHITE={("r3s2_01", "99"), ("r3s2_06", "459"), ("r3s2_06", "480"), ("r3s2_07", "106")}),
 }
 THUMB = 360      # 層の縮小画の長辺
 PAGE_FIT = 1600  # 頁の表示用の長辺(原寸は拡大で出す)
@@ -111,6 +116,8 @@ def main():
                 badges.append("ごく薄い")
             if (pid, lid) in LIGHT_GREY:
                 badges.append("明るい灰")
+            if (pid, lid) in C["WHITE"]:
+                badges.append("白一色(層だけの画では見えない。範囲は赤枠で)")
             layers.append({"id": "%s:L%s" % (pid, lid), "n": i, "badges": badges,
                            "thumb": rel(lt), "frame_thumb": rel(ft), "layer": rel(lp), "frame": rel(fp)})
         n_layers += len(layers)
