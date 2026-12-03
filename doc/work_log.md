@@ -17,3 +17,12 @@
 - 22:59 census の返事 `inbox/reply_pc_order1_koma_masks_20261203.md`: **便1 は抽出側に発注済み**(ユーザー 12-03「発注する」)。PNG 6,420枚・2,253頁(外した: 手元 245 / 塊0 で非表示 508)。`mask_unreadable` 477・`no_row` 118 の `vector_polygon` の画は在れば写し。問い1・3・4 も抽出側へ、**3(連結 4/8)は先に答えだけ返す**よう頼んである
   - コマの表の形に同意。足す列 `source`(どの便・どのファイル)・`connectivity`(4/8)。置き場は census の別 duckdb
 - 段1 は連結の近さの答え待ちのまま
+
+## 2026-12-04 段1 器具の点検 —— 手元の画は古い版(components に当たる)
+
+- 抽出側の先の答え `inbox/reply_pc1_koma_masks_answers_20261203.md`: 8 近傍・>= 128・bbox [x0,y0,x1,y1)・上端→左端 / `dataset_koma_all` は `components`、作り直しは `components_offset` / vector_polygon 476/477 在り(無い1層は作者確認の空テンプレート)、`no_row` 118 は ol の 29頁で画なし / 約 367MB、写し走行中
+- `tools/panel_cut/pc1_mask_to_panels.py`(手元 ako6・ako7 245枚): **`components` と 245/245 で 0 違い、`components_offset` とは 238/245**(食い違い 7 は全部作り直した層)
+  - **結果を見た後に直したこと(名前を付けて)**: 初版は棒を `components_offset` だけにしていて 7層で止まった。登録の棒は「両方に照らし、画が当たる列と 0 違い」なので登録どおりに戻し、作り直した 34層(offset 11 / zlib 23)は手元の画が古いとして `stale_local_reextracted` で落とした。両方の数を上に印字
+  - 行: 333塊 / 207フォルダー / 58頁(見える 300・非表示 33)。塊の面積の最小 128,118画素、中央 4,329,668 —— 小片は 0(下限は置かない)
+- 34層の新しい版を census に頼んだ(`outbox/note_pc_census_order1_stale34_20261204.md`、写し基盤)。便1 で手元の 245 を外したので、どこからも来ないため
+- 残り(登録の段1): 非表示のフォルダーを含む頁を原寸の切り出しでユーザーに見せる
