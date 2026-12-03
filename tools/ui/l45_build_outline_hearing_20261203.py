@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""聞き取り: ベタの外形を線で描いているか(ユーザー 12-03「サンプルとして今見せられているものはおそらく１のパターンだ
+"""聞き取り v2(12-03 ユーザー「今目視UIででているレイヤは囲まれた領域のベタではなく、陰影を表現しているベタで目的にしているものではない」で問いを替えた): 線で囲われた面の塗りか陰影か。v1: ベタの外形を線で描いているか(ユーザー 12-03「サンプルとして今見せられているものはおそらく１のパターンだ
 このタイプのものは検証できないので除外する」)。代わりの列 support(面の縁で線の墨から 3px 以内の割合)が
 作者の分類を再現するかを確かめる(規律13)。**support の値は画面に出さない**(条例11)。
 
@@ -65,19 +65,19 @@ def main():
         iid = f'{n + 1:02d}_{r["work"]}_{r["pid"][-8:]}_k{r["k"]}_f{r["face"]}'
         for tag, im in (('line', only), ('fill', both)):
             cv2.imwrite(f'{OUT}/img/{iid}_{tag}.png', im[a0:a1, b0:b1])
-        items.append(dict(id=iid, version='v1', note=f'{r["work"]} {r["pid"][-8:]} コマ{r["k"]} 面{r["face"]}',
+        items.append(dict(id=iid, version='v2', note=f'{r["work"]} {r["pid"][-8:]} コマ{r["k"]} 面{r["face"]}',
                           images=[dict(src=f'img/{iid}_line.png', caption='線の層だけ(黒)'),
                                   dict(src=f'img/{iid}_fill.png', caption='線の層 + このベタの面(青)', target=True)]))
         key.append(dict(id=iid, support=r['support'], in_line=r['in_line'], leak=r['leak']))
         print(iid, flush=True)
     spec = dict(
         interview_id='l45_outline_20261203',
-        question='このベタ(青)の外形は、線の層の線で囲われていますか?',
-        unit='青のベタの面1つ',
-        decides='「外形をベタで直接描いた面」(検証できないので外す)を機械で見分ける列が、あなたの分類を再現するか',
-        choices=[dict(value='line', label='線で囲われている', help='線で囲い、塗りつぶし(と穴埋め)で塗った'),
-                 dict(value='fill', label='ベタで直接描いた', help='外形の線が無い(さっきの2枚の型)'),
-                 dict(value='mixed', label='混ざっている', help='一部は線、一部はベタで描いた')],
+        question='この塗り(青)は、線で囲われた面を塗ったものですか、陰影を表したものですか?',
+        unit='青の塗りの面1つ',
+        decides='「線で囲われた面の塗り」(検討の対象)と「陰影」(トーンの陰影と同じ群、対象外)を機械で見分ける列が、あなたの分類を再現するか',
+        choices=[dict(value='enclosed', label='線で囲われた面の塗り', help='対象。白い抜き(ツヤ)が在ってもよい'),
+                 dict(value='shade', label='陰影', help='対象外。トーンの陰影と同じ群'),
+                 dict(value='mixed', label='混ざっている', help='一部は囲われた面、一部は陰影')],
         items=items)
     json.dump(spec, open(f'{OUT}/questions.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(key, open(f'{ROOT}/results/l45_outline_key_20261203.json', 'w'), indent=1)   # 鍵は画面の外
