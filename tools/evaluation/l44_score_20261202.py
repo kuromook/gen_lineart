@@ -95,13 +95,13 @@ def seed_iou(kind, work, pages, tps):
     return out
 
 
-def block(name, kind, work, pages, tps, cat, base, prev=None):
+def block(name, kind, work, pages, tps, cat, base, prev=None, prev_name='L43'):
     vs, res = [], {}
     for run in runs(kind, work):
         r, _ = SC.score(pages, tps, cat, {'std'}, base, run, 'l42ic' if kind == 'L42' else 'l43')
         res[run[-8:]] = r
         vs.append(r['verdict'])
-        pv = f'   (L43 同じ母集団 G {prev[run[-8:]]["G"]:+.4f})' if prev and run[-8:] in prev else ''
+        pv = f'   ({prev_name} 同じ母集団 G {prev[run[-8:]]["G"]:+.4f})' if prev and run[-8:] in prev else ''
         print(f'  {name} {run[-8:]}  R {r["R"]:.4f}  G {r["G"]:+.4f} ({r["lo"]:+.4f}〜{r["hi"]:+.4f})'
               f'  NC1 {r["nc1"]:.4f}  -> {r["verdict"]}{pv}')
     head = (vs[0] if len(set(vs)) == 1 else '判定保留(種が割れた)') if len(vs) == 3 else f'種がそろっていない({len(vs)}/3)'
@@ -144,7 +144,7 @@ def main():
         res['L43'] = block('L43', 'L43', work, kp, kt, cat, base)
         print('-- L44(主)')
         res['A'] = block('腕A', 'A', work, kp, kt, cat, base, res['L43']['runs'])
-        res['B'] = block('腕B', 'B', work, kp, kt, cat, base, res['A']['runs'])
+        res['B'] = block('腕B', 'B', work, kp, kt, cat, base, res['A']['runs'], '腕A')
         print('-- 併記: L44 の重みで全部のコマ(447 の母集団)')
         res['A_all'] = block('腕A 全部', 'A', work, pages, tps, cat, base_all)
         res['B_all'] = block('腕B 全部', 'B', work, pages, tps, cat, base_all)
