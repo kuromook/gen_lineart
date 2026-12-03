@@ -218,3 +218,4 @@
 - 2026-12-02 R3 段2 1回目(r3s2_01〜10、候補180層、raster 176・vector 4)の画 370枚を census 経由で発注。ユーザー「承認」。通達 `note_census_r3_stage2_batch1_images_order_20261202.md`(写し 基盤)。届け先 `data/census/r3_stage2_images_b1_20261202/`。鍵・name_rule・層名・sketch set の列は一覧に出さない
 - 2026-12-02 22:10 R3 段2 1回目の画 370枚が census から届いた(sha 371 OK)。画面 `questions_r3_s2b1.json`(10頁・180層、interview_id `r3_stage2_b1_20261202`)を作り、サーバーを LAN 8765 で起動。札: 非表示 24・白一色 4・ごく薄い 1・明るい灰 7(抽出側の納品から)。作者に渡す前のユーザーの承認待ち
 - 2026-12-03 基盤から `note_foundation_r_shade_vs_plain_20261203.md` を受けた: 陰影と線で囲われたプレーンな面を分ける調査は R(ユーザー 12-03)。単位はコマの中の面、切り出しは `panel-cut`。始める時期と順はユーザーと決める(R3 段2 の途中)。まだ何もしていない
+- 2026-12-03 陰影の調査の順をユーザーと決めた(「ok」): R3 段2 を先に終え、panel-cut の面の切り出しを待って登録。返事 `reply_foundation_r_shade_vs_plain_order_20261203.md`(写し census・PC・L)
