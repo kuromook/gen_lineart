@@ -7,7 +7,7 @@
 出力: data/census/r3_stage1_20261130/questions_r3.json
       data/census/r3_stage1_thumbs_20261130/(縮小画。原稿の画素を含むので data/ の下。追跡しない)
 画面には層名・名前の当て方・対の id を出さない。層は CSP の層の窓と同じく上から並べる。
-使い方: ../lineart/venv/bin/python tools/r3/build_page_hearing.py [s1|s2b1](PIL と numpy が要る。便は STAGES)
+使い方: ../lineart/venv/bin/python tools/r3/build_page_hearing.py [s1|s2b1|s2b2](PIL と numpy が要る。便は STAGES)
 """
 import csv, glob, io, json, os, sys
 
@@ -34,6 +34,12 @@ STAGES = {
                  LIGHT_GREY={("r3s2_04", "43"), ("r3s2_04", "44"), ("r3s2_04", "45"), ("r3s2_04", "46"),
                              ("r3s2_07", "103"), ("r3s2_07", "119"), ("r3s2_07", "131")},
                  WHITE={("r3s2_01", "99"), ("r3s2_06", "459"), ("r3s2_06", "480"), ("r3s2_07", "106")}),
+    "s2b2": dict(V=D + "/r3_stage2_20261201", LAYERS="r3_stage2_layers_20261201.csv",
+                 IMG=D + "/r3_stage2_images_b2_20261203", TH=D + "/r3_stage2_thumbs_b2_20261203",
+                 CHECK=None, OUT="questions_r3_s2b2.json",
+                 PAGES="r3_stage2_pages_20261201.csv", BATCH="2", IID="r3_stage2_b2_20261203",
+                 TITLE="R3 頁の下絵と線画 段2 2回目 10頁",
+                 FAINT=set(), LIGHT_GREY=set(), WHITE=set()),  # 納品の注意が届いてから写す
 }
 THUMB = 360      # 層の縮小画の長辺
 PAGE_FIT = 1600  # 頁の表示用の長辺(原寸は拡大で出す)
