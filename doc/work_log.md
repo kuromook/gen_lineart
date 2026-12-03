@@ -14,3 +14,6 @@
   - **2023b 以降の決定論の道は `vector_polygon` だけ**
 - 便1 `outbox/note_pc_census_order1_koma_masks_20261203.md` と追補 `…_addendum_…`(問い2 を「mask_unreadable 477層の vector_polygon」に直した)を census へ、写し基盤。census を起こした
 - 段1 は census の返事(連結の近さ 4/8)待ち。登録どおり、定義を確かめる前は走らせない
+- 22:59 census の返事 `inbox/reply_pc_order1_koma_masks_20261203.md`: **便1 は抽出側に発注済み**(ユーザー 12-03「発注する」)。PNG 6,420枚・2,253頁(外した: 手元 245 / 塊0 で非表示 508)。`mask_unreadable` 477・`no_row` 118 の `vector_polygon` の画は在れば写し。問い1・3・4 も抽出側へ、**3(連結 4/8)は先に答えだけ返す**よう頼んである
+  - コマの表の形に同意。足す列 `source`(どの便・どのファイル)・`connectivity`(4/8)。置き場は census の別 duckdb
+- 段1 は連結の近さの答え待ちのまま
