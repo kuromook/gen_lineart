@@ -50,7 +50,8 @@ def main():
     for fn in ("koma_rebuild_20261029.csv", "koma_rebuild_offset4_20261029.csv"):
         with open(ROOT.parent / "lineart-census/inbox" / fn, newline="") as f:
             for r in csv.DictReader(f):
-                if r["area"] and r["n_components"]:  # 器具の表で誤りの行は面積が空 → 照合先なし(check_mismatch に入る)
+                # 器具の表は1層に2行(method = polygon / bbox)。画は polygon の行(census 12-04)。v1 の初回は bbox の行で上書きしていた
+                if r["method"] == "polygon" and r["area"] and r["n_components"]:  # 面積が空の行は照合先なし
                     rb[(r["page_path"], int(r["layer_id"]))] = (int(r["area"]), int(r["n_components"]))
     delivered = set()
     for check, bundle, tag in DELIVERIES:
