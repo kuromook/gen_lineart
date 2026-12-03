@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/r3_stage2_b2_images/r3_stage2_b2_images_check_20261203.csv",
+         what="R3 段2 2回目の画 670枚(頁10・候補の層330 × 2)と点検の表340行。抽出側の納品、sha 672 OK・鍵の集合は発注と一致(行の並びは違う)",
+         why_not_yet="Track R の聞き取り用の画。census は画を開かず R の木へ写しただけで、列にはしない"),
     dict(path="data/census_full/panel_cut/pc1b_stale34/pc_order1b_stale34_check_20261204.csv",
          what="切り出しの track の便1 の足し: 作り直した 34層のコマのマスクの新しい版(既存の写し)と点検の表。sha 36 OK・鍵は発注と一致",
          why_not_yet="コマの表(census の別の duckdb)へは、切り出しの track の結果を census が組み直して 0 違いを確かめてから載せる"),
