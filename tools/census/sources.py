@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/panel_cut/pc1_koma_masks/pc_order1_koma_masks_check_20261203.csv",
+         what="切り出しの track の便1: コマ枠フォルダーのマスクの画 6,420(既存の写し)とベクターで代えた画 476、点検の表 7,015行。抽出側の納品、sha 6,898 OK・鍵は発注と一致",
+         why_not_yet="コマの表(census の別の duckdb)へは、切り出しの track の結果を census が組み直して 0 違いを確かめてから載せる"),
     dict(path="data/census_full/panel_cut/panel_cut_layers_20261203.csv",
          what="切り出しの track へ渡す層の表: コマ枠フォルダー・ラスタのコマの名前の候補・塗りつぶし層・トーン・墨の塗りの名前の推し・線画の名前の推し(7,654頁、139,921層)。器具は tools/census の切り出しの層の表",
          why_not_yet="登録情報から取り出しただけで同定ではない。推しの列は名前による。a v12 の門は掛けていない。コマの表は別の duckdb に置く予定で中身はまだ無い"),
