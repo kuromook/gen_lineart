@@ -36,10 +36,14 @@ STAGES = {
                  WHITE={("r3s2_01", "99"), ("r3s2_06", "459"), ("r3s2_06", "480"), ("r3s2_07", "106")}),
     "s2b2": dict(V=D + "/r3_stage2_20261201", LAYERS="r3_stage2_layers_20261201.csv",
                  IMG=D + "/r3_stage2_images_b2_20261203", TH=D + "/r3_stage2_thumbs_b2_20261203",
-                 CHECK=None, OUT="questions_r3_s2b2.json",
+                 CHECK="r3_stage2_b2_images_check_20261203.csv", OUT="questions_r3_s2b2.json",
                  PAGES="r3_stage2_pages_20261201.csv", BATCH="2", IID="r3_stage2_b2_20261203",
                  TITLE="R3 頁の下絵と線画 段2 2回目 10頁",
-                 FAINT=set(), LIGHT_GREY=set(), WHITE=set()),  # 納品の注意が届いてから写す
+                 # 抽出側の納品 deliver_r3_stage2_b2_images_20261204.md の注意
+                 FAINT={("r3s2_14", "124")},
+                 LIGHT_GREY={("r3s2_13", "119"), ("r3s2_14", "152"), ("r3s2_14", "129"),
+                             ("r3s2_14", "125"), ("r3s2_14", "117")},
+                 WHITE={("r3s2_12", "386")}),
 }
 THUMB = 360      # 層の縮小画の長辺
 PAGE_FIT = 1600  # 頁の表示用の長辺(原寸は拡大で出す)
