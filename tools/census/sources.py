@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/l_fill/l_enclosed_fill_20_delivery/l_enclosed_fill_20_check_20261203.csv",
+         what="Track L の20頁: 線画の層の画 445・塗りつぶし層とトーンのマスク 519・コマのマスク 69・層の一覧 20。抽出側の納品、sha 1,054 OK・鍵は発注と一致",
+         why_not_yet="L の目視用の画。census は画を開かず L の木へ写しただけで、列にはしない"),
     dict(path="data/census_full/l_fill/l_enclosed_fill_pages_20261203.csv",
          what="Track L の依頼: 線画の層(名前の当て方)と塗りつぶし層・トーンが別の層に分かれた頁の数え上げ(7,386頁、分かれた頁 2,097)。器具は tools/census の L の数え上げ",
          why_not_yet="既にある列を頁ごとに束ねただけで同定ではない。塗りの層は構造の種別でベタの同定ではなく、a v12 はトーンを全部外す(門は掛けていない)"),
