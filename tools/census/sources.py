@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/panel_cut/panel_cut_layers_20261203.csv",
+         what="切り出しの track へ渡す層の表: コマ枠フォルダー・ラスタのコマの名前の候補・塗りつぶし層・トーン・墨の塗りの名前の推し・線画の名前の推し(7,654頁、139,921層)。器具は tools/census の切り出しの層の表",
+         why_not_yet="登録情報から取り出しただけで同定ではない。推しの列は名前による。a v12 の門は掛けていない。コマの表は別の duckdb に置く予定で中身はまだ無い"),
     dict(path="data/census_full/l_fill/l_enclosed_fill_20_delivery/l_enclosed_fill_20_check_20261203.csv",
          what="Track L の20頁: 線画の層の画 445・塗りつぶし層とトーンのマスク 519・コマのマスク 69・層の一覧 20。抽出側の納品、sha 1,054 OK・鍵は発注と一致",
          why_not_yet="L の目視用の画。census は画を開かず L の木へ写しただけで、列にはしない"),
