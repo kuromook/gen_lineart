@@ -82,3 +82,7 @@
   - `excluded`: hidden 969 / mosaic 224(見えるもの)/ monologue_under_text 310 / 残る 10,372(folder_mask 8,237・1,727頁 / vector_polygon 2023b 以降 1,821・360頁、より前 314・72頁)。残るコマ 0 の頁 40(mosaic 38・text 2)
   - 前後(見える塊): folder_mask 8,736 → 8,237 / vector 2023b 以降 1,847 → 1,821 / より前 323 → 314
   - census へ受け渡し `outbox/note_pc_census_panel_table_v1_20261204.md`(写し基盤)、census を起こした
+- ユーザー「go」→ 頁の合成画の問いを census へ(`outbox/note_pc_census_page_preview_ask_20261204.md`、写し基盤)
+  - 既知: `.clip` の合成は `CanvasPreview` だけ、**原寸の 1/4**、原寸の合成はファイルに無い(抽出側 10-24 `../lineart/inbox/reply_composited_page_20261024.md`)
+  - 手元に `*_preview.png` が在る頁: コマの表 v1 の 2,288頁のうち **555**(前 550・後 5)、text 下のモノローグを持つ頁 134 のうち 29
+  - 問い: 残り 1,733頁の容量と手間 / 手元の 555 が今の断面と同じ版か / 原寸の道は閉じたままか。発注はまだ頼まない —— 先に手元 555 で器具を試す(登録してから)
