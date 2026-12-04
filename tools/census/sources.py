@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/panel_cut/panel_table_v1_20261204.jsonl",
+         what="Track PC のコマの表 v1(塊 11,875行、除外の理由つき)。census が構造 DB の塊の記録・納品の点検の表・sha の控えから画を開かずに組み直して 0 違いを確かめ、作業木の外の census の duckdb(構造 DB の隣)に載せた。器具は tools/census のコマの表の組み直し",
+         why_not_yet="census の集計の表にはまだ出していない。ベクターの画の塊ごとの外接矩形は独立の材料が無く照らせていない"),
     dict(path="data/census_full/r3/r3c_layers_20261204.csv",
          what="Track R の R3c: 対 v6 の 1,726頁から門(過去の聞き取り 60・段2 の20頁・段1 と段2 の作品フォルダー 809)で 837、層 s 15 / n 5 を種3で引いた20頁(2便)と、その全層 1,656 の候補の表(候補 482)。段1 の層の表 v3(2列の足し)も同じ器具",
          why_not_yet="R が学ぶ腕を別の作品で測るための標本。画の発注は R がユーザーの承認を取ってから"),
