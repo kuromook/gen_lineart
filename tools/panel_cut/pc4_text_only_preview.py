@@ -47,6 +47,57 @@ def auc(pos, neg):
     return (rp - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg))
 
 
+def score_page(c, page, rs, prev_path, prev_rel, tally, out):
+    """1頁の行に器具を当てる(PC04 の器具。PC08 もこれを使う)"""
+    pw, ph = c.execute("select preview_w, preview_h from pages where page_path=?", [page]).fetchone()
+    im = cv2.imread(str(prev_path), cv2.IMREAD_UNCHANGED)
+    if (im.shape[1], im.shape[0]) != (pw, ph):
+        tally["dropped: preview_size_mismatch"] += len(rs)
+        return
+    if im.shape[2] == 4:
+        a = im[..., 3:4].astype(np.float32) / 255
+        im = (im[..., :3] * a + 255 * (1 - a)).astype(np.uint8)
+    gray = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+    cache = {}
+    for r in rs:
+        if r["excluded"] in ("hidden", "mosaic"):
+            tally[f"not used: {r['excluded']}"] += 1
+            continue
+        mf = r["mask_file"]
+        if mf not in cache:
+            m = cv2.imread(str(mask_path(mf)), cv2.IMREAD_GRAYSCALE)
+            big = (m >= 128).astype(np.uint8)
+            n, lab = cv2.connectedComponents(big, connectivity=8)
+            cache[mf] = lab
+        lab = cache[mf]
+        x0, y0, x1, y1 = r["bbox"]
+        sub = lab[y0:y1, x0:x1]
+        ids, cnt = np.unique(sub[sub > 0], return_counts=True)
+        comp = (lab == ids[np.argmax(cnt)]).astype(np.uint8) * 255
+        small = cv2.resize(comp, (pw, ph), interpolation=cv2.INTER_AREA) >= 128
+        reg = cv2.erode(small.astype(np.uint8), np.ones((2 * SHRINK + 1, 2 * SHRINK + 1), np.uint8)) > 0
+        if reg.sum() == 0:
+            tally["dropped: region_empty_after_shrink"] += 1
+            continue
+        ys, xs = np.nonzero(reg)
+        diag = float(np.hypot(xs.max() - xs.min() + 1, ys.max() - ys.min() + 1))
+        g = gray[reg]
+        tone = float(((g >= TONE_LO) & (g <= TONE_HI)).mean())
+        ink = ((gray < INK) & reg).astype(np.uint8)
+        n, _l, st, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
+        if n <= 1:
+            big_diag, ink_frac = 0.0, 0.0
+        else:
+            big_diag = float(max(np.hypot(w, h) for w, h in st[1:, 2:4]))
+            ink_frac = float(ink.sum() / reg.sum())
+        s_text = 0.0 if tone > TONE_MAX else 1 - big_diag / diag
+        tally[f"used: {r['excluded'] or 'remaining'}"] += 1
+        out.append({**{k: r[k] for k in ("page_path", "layer_id", "comp_idx", "how", "bbox", "area", "excluded", "work", "era", "kname")},
+                    "s_text": s_text, "s_area": -r["area"], "tone": tone, "big_diag_ratio": big_diag / diag,
+                    "ink_frac": ink_frac, "n_ink_comp": n - 1, "preview": prev_rel})
+
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     prev = {}
@@ -63,52 +114,7 @@ def main():
     tally = Counter()
     out = []
     for page, rs in sorted(bypage.items()):
-        pw, ph = c.execute("select preview_w, preview_h from pages where page_path=?", [page]).fetchone()
-        im = cv2.imread(str(prev[stem(page)]), cv2.IMREAD_UNCHANGED)
-        if (im.shape[1], im.shape[0]) != (pw, ph):
-            tally["dropped: preview_size_mismatch"] += len(rs)
-            continue
-        if im.shape[2] == 4:
-            a = im[..., 3:4].astype(np.float32) / 255
-            im = (im[..., :3] * a + 255 * (1 - a)).astype(np.uint8)
-        gray = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
-        cache = {}
-        for r in rs:
-            if r["excluded"] in ("hidden", "mosaic"):
-                tally[f"not used: {r['excluded']}"] += 1
-                continue
-            mf = r["mask_file"]
-            if mf not in cache:
-                m = cv2.imread(str(mask_path(mf)), cv2.IMREAD_GRAYSCALE)
-                big = (m >= 128).astype(np.uint8)
-                n, lab = cv2.connectedComponents(big, connectivity=8)
-                cache[mf] = lab
-            lab = cache[mf]
-            x0, y0, x1, y1 = r["bbox"]
-            sub = lab[y0:y1, x0:x1]
-            ids, cnt = np.unique(sub[sub > 0], return_counts=True)
-            comp = (lab == ids[np.argmax(cnt)]).astype(np.uint8) * 255
-            small = cv2.resize(comp, (pw, ph), interpolation=cv2.INTER_AREA) >= 128
-            reg = cv2.erode(small.astype(np.uint8), np.ones((2 * SHRINK + 1, 2 * SHRINK + 1), np.uint8)) > 0
-            if reg.sum() == 0:
-                tally["dropped: region_empty_after_shrink"] += 1
-                continue
-            ys, xs = np.nonzero(reg)
-            diag = float(np.hypot(xs.max() - xs.min() + 1, ys.max() - ys.min() + 1))
-            g = gray[reg]
-            tone = float(((g >= TONE_LO) & (g <= TONE_HI)).mean())
-            ink = ((gray < INK) & reg).astype(np.uint8)
-            n, _l, st, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
-            if n <= 1:
-                big_diag, ink_frac = 0.0, 0.0
-            else:
-                big_diag = float(max(np.hypot(w, h) for w, h in st[1:, 2:4]))
-                ink_frac = float(ink.sum() / reg.sum())
-            s_text = 0.0 if tone > TONE_MAX else 1 - big_diag / diag
-            tally[f"used: {r['excluded'] or 'remaining'}"] += 1
-            out.append({**{k: r[k] for k in ("page_path", "layer_id", "comp_idx", "how", "bbox", "area", "excluded", "work", "era", "kname")},
-                        "s_text": s_text, "s_area": -r["area"], "tone": tone, "big_diag_ratio": big_diag / diag,
-                        "ink_frac": ink_frac, "n_ink_comp": n - 1, "preview": str(prev[stem(page)].relative_to(ROOT.parent))})
+        score_page(c, page, rs, prev[stem(page)], str(prev[stem(page)].relative_to(ROOT.parent)), tally, out)
 
     print("PC04 1/4 の合成画で「字しかない」を並べる")
     for k in sorted(tally):
