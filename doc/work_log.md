@@ -53,3 +53,20 @@
   - `2018_ako6_done2_ako6-14_overview_1of6.png`・`…_native_x900_y0.png` —— 非表示のモザイク(層4、画布のほぼ全体の矩形)
   - `2018_ako6_ako6_page0084_overview_1of6.png`・`…_native_x1300_y2550.png`・`…_native_x3000_y3600.png` —— 見えるモザイク(層4)と、絵の上の小さな縦長の矩形のフォルダー4つ(層152・154・156・158)
 - ユーザーの裁定待ち
+
+### ユーザー(作者側)の裁定 12-04(.clip を開いて。逐語)
+- `F:\manuscripts\2018\ako6\done2\ako6-14.clip` モザイクフォルダの中身は空 無視してOK
+- `F:\manuscripts\2018\ako6\ako6\page0084.clip` 中に黒消しレイヤが１枚
+- `F:\manuscripts\2016\avbu\avb\page0028.clip` コマ３は没絵 非表示下絵に対応する下絵あり
+- `F:\manuscripts\2016\gran\gran\page0021.clip` レイアウト向けの切り出し
+- `F:\manuscripts\2016\gran\gran\page0011.clip` コマ枠マスクだけ 枠と同じ
+- `F:\manuscripts\2016\gran\gran\page0017.clip` コマ枠マスクだけ 枠とおなじ
+- `F:\manuscripts\2016\bak\page0001.clip` モザイクフォルダの中身は空 無視してOK
+- `F:\manuscripts\2016\bak\a.clip` モザイクフォルダの中身は空 無視してOK
+- **「非表示・表示とわずモザイクは落として問題ない」**
+
+数(PC02 の表、名前 = `koma_frames.name` と完全一致の「モザイク」):
+- 落とす: 見える 224塊(216頁)・非表示 878塊(836頁)。「モザイク・消し」1塊(非表示)は名前が違うので裁定の外 —— 保留
+- 落とした後の見える塊: `folder_mask` 8,512 / 1,727頁(**38頁は見える塊がモザイクだけだった → コマ 0**)/ `vector_polygon` 2023b 以降 1,847 / 362頁・より前 323 / 72頁
+- 非表示のモザイク以外 90塊: コマ n 75・台詞 13・white 2。作者の例は没絵・レイアウト用・枠と同じ —— どれもその頁の仕上がりのコマではない
+- 没絵の下絵(avbu page0028)は R の「対を作る」課題に効く材料
