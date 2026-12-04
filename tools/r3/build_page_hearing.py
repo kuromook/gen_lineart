@@ -53,6 +53,12 @@ STAGES = {
                    FAINT={("r3c_02", "367")},
                    LIGHT_GREY={("r3c_02", "427"), ("r3c_02", "347"), ("r3c_02", "428")},
                    WHITE={("r3c_03", "193")}),
+    "r3c_b2": dict(V=D + "/r3c_20261204", LAYERS="r3c_layers_20261204.csv",
+                   IMG=D + "/r3c_images_b2_20261204", TH=D + "/r3c_thumbs_b2_20261204",
+                   CHECK=None, OUT="questions_r3c_b2.json",
+                   PAGES="r3c_pages_20261204.csv", BATCH="2", IID="r3c_b2_20261204",
+                   TITLE="R3c 頁の下絵と線画 2回目 10頁", R3C=True,
+                   FAINT=set(), LIGHT_GREY=set(), WHITE=set()),  # 納品の注意が届いてから写す
 
 }
 THUMB = 360      # 層の縮小画の長辺
