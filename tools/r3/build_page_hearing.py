@@ -44,6 +44,13 @@ STAGES = {
                  LIGHT_GREY={("r3s2_13", "119"), ("r3s2_14", "152"), ("r3s2_14", "129"),
                              ("r3s2_14", "125"), ("r3s2_14", "117")},
                  WHITE={("r3s2_12", "386")}),
+    "r3c_b1": dict(V=D + "/r3c_20261204", LAYERS="r3c_layers_20261204.csv",
+                   IMG=D + "/r3c_images_b1_20261204", TH=D + "/r3c_thumbs_b1_20261204",
+                   CHECK=None, OUT="questions_r3c_b1.json",
+                   PAGES="r3c_pages_20261204.csv", BATCH="1", IID="r3c_b1_20261204",
+                   TITLE="R3c 頁の下絵と線画 1回目 10頁", R3C=True,
+                   FAINT=set(), LIGHT_GREY=set(), WHITE=set()),  # 納品の注意が届いてから写す
+
 }
 THUMB = 360      # 層の縮小画の長辺
 PAGE_FIT = 1600  # 頁の表示用の長辺(原寸は拡大で出す)
@@ -135,17 +142,24 @@ def main():
                            "thumb": rel(lt), "frame_thumb": rel(ft), "layer": rel(lp), "frame": rel(fp)})
         n_layers += len(layers)
         out_pages.append({"id": pid, "page_fit": rel(fit), "page": rel(src), "layers": layers})
+    r3c = C.get("R3C", False)  # 登録 R3c: 層は5択・頁ごとの問い・注記の一文
     spec = {
         "interview_id": C["IID"],
         "page_title": C["TITLE"],
         "question": "この頁の下絵はどの層ですか。線画はどの層ですか(どちらも複数可)",
         "unit": "層(頁ごとに、並んだ層の1枚ずつ)",
         "decides": "頁ごとに下絵と線画の層の組を決め、下絵と線画の対を作る",
-        "note": "下絵や線画が2層以上あるときは、合わせて1枚として扱います。別の版(あたりと下絵、描き直しの前後など)があれば、頁の一言欄に書いてください",
+        "note": ("下絵や線画が2層以上あるときは、合わせて1枚として扱います。下絵だがこの頁の線画の下絵ではない層(別の頁・別の版)は「下絵(この頁のものではない)」を。線画・下絵・仕上げが1層に結合して見える層があれば、頁の一言欄に書いてください"
+                 if r3c else "下絵や線画が2層以上あるときは、合わせて1枚として扱います。別の版(あたりと下絵、描き直しの前後など)があれば、頁の一言欄に書いてください"),
         "choices": [{"value": "sketch", "label": "下絵"}, {"value": "line", "label": "線画"},
-                    {"value": "__none__", "label": "どちらでもない"}, {"value": "__unknown__", "label": "分からない"}],
+                    {"value": "__none__", "label": "どちらでもない"}, {"value": "__unknown__", "label": "分からない"}]
+                   + ([{"value": "other_sketch", "label": "下絵(この頁の線画の下絵ではない・別の頁や版)"}] if r3c else []),
         "pages": out_pages,
     }
+    if r3c:
+        spec["page_question"] = {"suffix": "panels", "label": "この頁の下絵は、どのコマにありますか",
+                                 "choices": [{"value": "all", "label": "全部のコマ"}, {"value": "some", "label": "一部のコマだけ"},
+                                             {"value": "none", "label": "下絵の層が無い"}]}
     json.dump(spec, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("ok", OUT, len(out_pages), "pages", n_layers, "layers")
     print("候補でない層(理由別、画面に出さない):", skipped)

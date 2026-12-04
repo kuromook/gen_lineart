@@ -38,6 +38,13 @@ textarea { width:100%; min-height:70px; font:inherit; padding:6px; border:1px so
 .choices button.on[data-v=line] { background:var(--lineC); color:#fff; border-color:var(--lineC); }
 .choices button.on[data-v=__none__] { background:var(--none); color:#fff; border-color:var(--none); }
 .choices button.on[data-v=__unknown__] { background:var(--unk); color:#fff; border-color:var(--unk); }
+.choices button[data-v=other_sketch] { grid-column:1 / -1; font-size:12px; }
+.choices button.on[data-v=other_sketch] { background:#7fa6e6; color:#fff; border-color:#7fa6e6; }
+.card.v-other_sketch { border-color:#7fa6e6; }
+.pq { border:1px solid var(--line); border-radius:6px; background:var(--card); padding:6px; margin-bottom:8px; }
+.pq .opts { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+.pq button { padding:4px 10px; border:1px solid var(--line); border-radius:6px; background:#fafafa; cursor:pointer; }
+.pq button.on { background:var(--sketch); color:#fff; border-color:var(--sketch); }
 #ov { position:fixed; inset:0; background:rgba(20,20,20,.92); z-index:20; display:none; flex-direction:column; }
 #ov .bar { display:flex; gap:8px; padding:8px 12px; align-items:center; color:#eee; flex-wrap:wrap; }
 #ov .bar button { padding:4px 10px; border-radius:6px; border:1px solid #888; background:#333; color:#eee; cursor:pointer; }
@@ -60,6 +67,7 @@ textarea { width:100%; min-height:70px; font:inherit; padding:6px; border:1px so
   <div class="left">
     <img id="pageImg" alt="頁">
     <div class="cap">頁(CSP の表示のまま。押すと原寸)</div>
+    <div class="pq" id="pq" style="display:none"><b id="pqLabel"></b><div class="opts" id="pqOpts"></div></div>
     <div><b>この頁の一言</b>(別の版がある・分からない理由など。任意)</div>
     <textarea id="pc"></textarea>
     <div class="tools"><button id="pcSave">一言を保存</button><span class="saved" id="pcSaved"></span></div>
@@ -105,7 +113,18 @@ async function post(item_id, value, comment) {
   } catch (e) { $("#status").innerHTML = '<span class="err">保存できませんでした(' + e + ')。もう一度押してください</span>'; return false; }
 }
 
-function pageDone(pg) { return pg.layers.every(l => ans[l.id]); }
+function pageDone(pg) { return pg.layers.every(l => ans[l.id]) && (!SPEC.page_question || ans[pg.id + ":" + SPEC.page_question.suffix]); }
+function drawPq(pg) {
+  const q = SPEC.page_question; if (!q) return;
+  $("#pq").style.display = ""; $("#pqLabel").textContent = q.label;
+  const id = pg.id + ":" + q.suffix, a = ans[id], box = $("#pqOpts"); box.innerHTML = "";
+  for (const ch of q.choices) {
+    const b = document.createElement("button"); b.textContent = ch.label;
+    if (a && a.value === ch.value) b.className = "on";
+    b.onclick = async () => { if (await post(id, ch.value)) { drawPq(pg); status(); } };
+    box.appendChild(b);
+  }
+}
 
 function drawNav() {
   const nav = $("#nav"); nav.innerHTML = "";
@@ -130,6 +149,7 @@ function show(i) {
   cur = i; const pg = SPEC.pages[i];
   $("#pageImg").src = img(pg.page_fit);
   $("#pageImg").onclick = () => openOv(pg, null, "page");
+  drawPq(pg);
   const pc = ans[pg.id + ":page"]; $("#pc").value = pc ? pc.comment : ""; $("#pcSaved").textContent = pc ? "保存済み" : "";
   const g = $("#grid"); g.innerHTML = "";
   for (const l of pg.layers) {

@@ -46,8 +46,12 @@ def main():
     out = Path(a.answers).resolve()
     lock = threading.Lock()
     ids, vals = set(), {c["value"] for c in spec["choices"]}
+    pq = spec.get("page_question")  # 頁ごとの問い(R3c から。無い便もある)
+    pq_vals = {c["value"] for c in pq["choices"]} if pq else set()
     for pg in spec["pages"]:
         ids.add(pg["id"] + ":page")
+        if pq:
+            ids.add(pg["id"] + ":" + pq["suffix"])
         for k in ("page_fit", "page"):
             assert (root / pg[k]).is_file(), pg[k]
         for ly in pg["layers"]:
@@ -98,7 +102,12 @@ def main():
                 row = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
                 assert row.get("interview_id") == spec["interview_id"]
                 assert row.get("item_id") in ids
-                assert row["item_id"].endswith(":page") or row.get("value") in vals
+                if row["item_id"].endswith(":page"):
+                    pass
+                elif pq and row["item_id"].endswith(":" + pq["suffix"]):
+                    assert row.get("value") in pq_vals
+                else:
+                    assert row.get("value") in vals
             except Exception:
                 return self.send(400, b"bad answer row", "text/plain")
             row["received_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
