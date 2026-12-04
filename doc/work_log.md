@@ -86,3 +86,7 @@
   - 既知: `.clip` の合成は `CanvasPreview` だけ、**原寸の 1/4**、原寸の合成はファイルに無い(抽出側 10-24 `../lineart/inbox/reply_composited_page_20261024.md`)
   - 手元に `*_preview.png` が在る頁: コマの表 v1 の 2,288頁のうち **555**(前 550・後 5)、text 下のモノローグを持つ頁 134 のうち 29
   - 問い: 残り 1,733頁の容量と手間 / 手元の 555 が今の断面と同じ版か / 原寸の道は閉じたままか。発注はまだ頼まない —— 先に手元 555 で器具を試す(登録してから)
+- census `inbox/reply_pc_panel_table_v1_loaded_20261204.md`: **コマの表 v1 を画を開かずに組み直して 11,875行・全列 0 違い、`/home/sh1/deepl/census_db/census_panels.duckdb` の `panels_v1` に載せた**(`panels_meta` に sha)。照らせなかったもの: vector_polygon の塊ごとの bbox・area(層の計だけ)・PC の器具の印
+  - 直し(v2 で): `mask_file` の起点がそろっていない(手元 207層・333行は `lineart/…` = 木の1つ上から)→ 起点を1つに
+  - 受け渡しの本文の「手元 211」「folder_mask 6,665層」は表では **207・6,661**(恒久除外の頁の層が抜けた分)。**表が正**。上の PC02 の 6,665 は PC02 の器具の数え(恒久除外の門の前)
+  - 合成画の問いは census が抽出側へ(`inbox/push_census_inquiry_pc_page_preview_20261204.md`、発注ではない)。手元 555 の版: `.clip` の f_mtime は全部 preview の便より前、ただし sha は 10-26 までしか見えない → 抽出側の取り直し待ち
