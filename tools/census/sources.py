@@ -418,6 +418,12 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/panel_cut/pc2_previews/pc_order2_previews_check_20261204.csv",
+         what="切り出しの track の便2: 頁の保存済みの縮小の合成画 1,733枚(既存の写し、変換なし)と点検の表 1,733行。抽出側の納品、sha 1,734 OK・鍵は発注と同じ順で一致・寸法は全部一致・読めない 0。同じバイト列の組 299(654頁)は版の同定に使わない",
+         why_not_yet="切り出しの track の器具の材料。census は画を開かず写しただけで、列にはしない"),
+    dict(path="data/census_full/r3c_b2_images/r3c_b2_images_check_20261204.csv",
+         what="R3c 2回目の画 500枚(頁10・候補の層245 × 2)と点検の表255行。抽出側の納品、sha 501 OK・鍵は発注と同じ順で一致。1頁は段2 の1頁と中身が同じと抽出側が言明、ファイルの sha は違う(版の同定は作者に問う)",
+         why_not_yet="Track R の聞き取り用の画。census は画を開かず R の木へ写しただけで、列にはしない"),
     dict(path="data/census_full/r3c_b1_images/r3c_b1_images_check_20261204.csv",
          what="R3c 1回目の画 484枚(頁10・候補の層237 × 2)と点検の表247行。抽出側の納品、sha 485 OK・鍵は発注と同じ順で一致",
          why_not_yet="Track R の聞き取り用の画。census は画を開かず R の木へ写しただけで、列にはしない"),
