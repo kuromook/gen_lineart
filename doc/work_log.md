@@ -157,3 +157,5 @@
 - v1 の値は変えず、mask_file の起点を 333行(手元 207層)そろえた(`lineart/` → `../lineart/`、全行 木の根からの相対)
 - 足した列: author_ruling(monologue 40・panel 19・not_monologue 1)/ guess(monologue_guess_v1 45 = 手元 19・便2 26、empty_box_guess_v1 20)/ s_text・n_ink_comp・score_source。裁定の無い推し: monologue 6・empty_box 20
 - 2023b 以降は推しなし。census へ `outbox/note_pc_census_panel_table_v2_20261205.md`(起こした)
+- census `inbox/reply_pc_panel_table_v2_loaded_20261205.md`: `panels_v2` に載った(v1 は残る)。v1 の 19列は全行一致、違いは mask_file 333行だけ。推しの門を census が列から当て直して 65行と集合一致。照らしていない: s_text の値、author_ruling の元の表
+- 問い「excluded が空で s_text が空の 1行」(akocult page0001 L79): PC04 の `region_empty_after_shrink` の 1(81×5 画素の塊が 1/4 で削ると空)。返事 `outbox/reply_census_pc_panel_table_v2_check_20261205.md` に裁定の元の表の在りかと合わせて書いた(起こさない)
