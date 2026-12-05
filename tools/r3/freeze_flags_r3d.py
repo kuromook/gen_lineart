@@ -3,14 +3,17 @@
 (登録 config/prereg_r3d_rule_then_stat_check_20261205.md)。R3d の作者の答えは読まない。
 
 頁の中で比べる(登録): 層の値 ÷ 同じ頁で規則 R(= B2k)が線画と言った層の値の中央値
-  rα = alpha_median / 中央値            (α の濃さ。墨の画素の不透明度)
+  rα = alpha_p90 / 中央値               (α の濃さ。α>0 の画素の上から1割の値)
+       試し1(凍らせていない)は alpha_median だった。α 1〜2 のもやが墨より多い層で中央値がもやを測る
+       (1,704層のうち 108層で 26 未満)→ ユーザー 12-05「α の p90 に替える」
   rc = (255 − grey_median) / 中央値      (色の濃さ。灰にした色の暗さ)
   rw = width_median / 中央値             (線の太さ。従。S2 で塗りを外すためだけ)
 印(形は走らせる前にここで決めた。値だけを格子から選ぶ):
   S1 R が線画と言った層で、g(rα, rc) < t      g は min(どちらかが薄い)か max(両方が薄い)。線の数は使わない
   S2 R が線画と言わなかった層で、min(rα, rc) ≥ u かつ 1/w ≤ rw ≤ w
   S3 R が下絵と言った層で S2 の条件 / S4 R がどちらとも言わなかった層で S1 の条件(印字だけ、棒なし)
-選び方: 印の割合(S1 ∪ S2 の層 / 候補の層)≤ 0.20 の中で、規則の線画の誤りを最も多く拾う値。同点は印の割合が小さい方、次に格子の順
+選び方: 印の割合(S1 ∪ S2 の層 / 候補の層)≤ 0.20 の中で(凍らせる値は R3d の17頁の印の割合も ≤ 0.20。
+  答えを読まずに数えられる。試し1 は 49頁 0.1970 → 17頁 0.2124 で超えた。ユーザー 12-05「17頁でも 0.20 以下を条件に足す」)、規則の線画の誤りを最も多く拾う値。同点は印の割合が小さい方、次に格子の順
   交差検証は作品フォルダーを1つずつ外す(外したフォルダーの値で拾えた数と印の割合を印字)。凍らせるのは49頁全部で選んだ値
 材料: 段1 10頁・段2 20頁・R3c 19頁(r3c_15 は外す。中身が r3s2_14 と同じ。値がそろうかだけ点検)
   作者の「分からない」の層はしきい値の学びから外し、数を印字する(印の割合の分母には入れる)
@@ -55,7 +58,7 @@ def ratios(C, R, st, drop):
         return [None] * len(C)
     med = lambda f: sorted(f(s) for s in line)[len(line) // 2] if len(line) % 2 else \
         sum(sorted(f(s) for s in line)[len(line) // 2 - 1:len(line) // 2 + 1]) / 2
-    fa = lambda s: float(s["alpha_median"])
+    fa = lambda s: float(s["alpha_p90"])
     fc = lambda s: 255.0 - float(s["grey_median"])
     fw = lambda s: float(s["width_median"])
     ma, mc, mw = med(fa), med(fc), med(fw)
@@ -110,11 +113,13 @@ def score(rows, p):
     return caught, err, fl, n
 
 
-def choose(rows):
+def choose(rows, new=None):
     best = None
     for p in itertools.product(T_GRID, G_GRID, U_GRID, W_GRID):
         c, e, f, n = score(rows, p)
         if f / n > CAP:
+            continue
+        if new is not None and sum(flag(x, k, p)[0] or flag(x, k, p)[1] for x, k in new) / len(new) > CAP:
             continue
         key = (-c, f)
         if best is None or key < best[0]:
@@ -152,7 +157,14 @@ def main():
     print("交差検証(作品フォルダー %d を1つずつ外す、見た後の値・棒ではない): 印の割合 %.4f(%d/%d)/ 線画の誤りを拾えた %d/%d = %.4f(帰無値 = 印の割合)片側二項 p = %.4g" % (
         len(works), q, cf, cn, cc, ce, cc / ce if ce else float("nan"), binom_sf(cc, ce, q)))
 
-    p = choose(rows)
+    # R3d の17頁の比(答えは読まない)。凍らせる値の印の割合の上限にだけ使う
+    rule = {(r["page_id"], r["layer_id"]): r["R"] for r in csv.DictReader(io.open(NEW_RULE, encoding="utf-8"))}
+    newx, nd = [], collections.Counter()
+    for pid, C in sorted(cands(NEW_LAYERS).items()):
+        R = [rule[(pid, r["layer_id"])] for r in C]
+        assert R == [b2k for _, _, b2k, _ in rules(C)]
+        newx += [(x, k, pid, r["layer_id"]) for r, k, x in zip(C, R, ratios(C, R, st, nd))]
+    p = choose(rows, [(x, k) for x, k, _, _ in newx])
     c, e, f, n = score(rows, p)
     t, g, u, w = p
     print("凍らせる値: S1 t = %s(g = %s)/ S2 u = %s・w = %s" % (t, g, u, w))
@@ -181,14 +193,10 @@ def main():
               open(THR, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     # R3d の17頁に印を付けて凍らせる(答えは読まない)
-    rule = {(r["page_id"], r["layer_id"]): r["R"] for r in csv.DictReader(io.open(NEW_RULE, encoding="utf-8"))}
-    out, nd = [], collections.Counter()
-    for pid, C in sorted(cands(NEW_LAYERS).items()):
-        R = [rule[(pid, r["layer_id"])] for r in C]
-        assert R == [b2k for _, _, b2k, _ in rules(C)]
-        for r, k, x in zip(C, R, ratios(C, R, st, nd)):
+    out = []
+    for x, k, pid, lid in newx:
             s = flag(x, k, p)
-            out.append({"page_id": pid, "layer_id": r["layer_id"], "R": k,
+            out.append({"page_id": pid, "layer_id": lid, "R": k,
                         "r_alpha": "" if x is None else "%.4f" % x[0], "r_colour": "" if x is None else "%.4f" % x[1],
                         "r_width": "" if x is None else "%.4f" % x[2],
                         "S1": s[0], "S2": s[1], "S3": s[2], "S4": s[3], "flag_line": int(s[0] or s[1])})
