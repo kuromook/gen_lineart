@@ -159,3 +159,11 @@
 - 2023b 以降は推しなし。census へ `outbox/note_pc_census_panel_table_v2_20261205.md`(起こした)
 - census `inbox/reply_pc_panel_table_v2_loaded_20261205.md`: `panels_v2` に載った(v1 は残る)。v1 の 19列は全行一致、違いは mask_file 333行だけ。推しの門を census が列から当て直して 65行と集合一致。照らしていない: s_text の値、author_ruling の元の表
 - 問い「excluded が空で s_text が空の 1行」(akocult page0001 L79): PC04 の `region_empty_after_shrink` の 1(81×5 画素の塊が 1/4 で削ると空)。返事 `outbox/reply_census_pc_panel_table_v2_check_20261205.md` に裁定の元の表の在りかと合わせて書いた(起こさない)
+
+## 2026-12-05 PC11 2023b 以降の text 下の正が外れた形(記述、登録 済み)
+- 2023b 以降の行 1,847(手元 18 + 便2 1,829)。text 下の正 26、うち通る(門B かつ t 以上)14、外れる 12。残る 1,821 は得点を見ていない
+- 外れた理由(器具の言葉): 面積≥1M 4 / 墨の塊が大きい 3 / 中間調>0.20 2 / 面積≥1M+中間調 2 / 面積≥1M+横長 1
+- **重複**: ako page0010 L26 と ako4 page0010 L26、ako3B page0043 L51 が 2 回(2023b と 2024 などの同名の頁)—— 外れた 12 は実 10 枠。版は決めない
+- 作品: mayer 7(全部外れ、正の mayer 8 のうち 7)/ ako・ako4 3 / ako3B 2
+- 1/4 の切り出し `results/pc11_2023b_missed_20261205/pc11_missed_sheet_preview_quarter.png`(3 枚縮小)、一覧 `pc11_missed_list.csv`
+- 私の読み(推し): (a) ako 1・5 = 大きな字の大きな枠(面積で外れる)、(b) ako3B 3・4「13年後」・ako 2 = 字が枠に対して大きい(1 字の墨の塊が大きい)、(c) mayer 6〜12 = 網点の下地と灰色の紋章(魔法陣)の上に説明文 —— 字だけでなく下地と紋章の画がある
