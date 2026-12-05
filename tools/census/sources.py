@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/r3/r3_layer_stats_20261205/r3_layer_stats_20261205.csv",
+         what="Track R の層ごとの描き方の統計量 1,704層(濃さ: α・灰・白に重ねた明るさの分位 / 線の形: 連結成分・骨格・太さ・升の被覆)。抽出側の納品、画は無し。sha OK・鍵は発注と同じ順で一致・縮小 0。census の画素の表と α > 0 と α ≥ 26 の画素の数が 1,704層とも一致、α の2値の表の当たる 832層と向きが合う",
+         why_not_yet="R の印の手順の材料。census の集計の表にはまだ出していない"),
     dict(path="data/census_full/r3d_b1_images/r3d_b1_images_check_20261205.csv",
          what="R3d 1回目の画 477枚(頁9・候補の層234 × 2)と点検の表243行。抽出側の納品、sha 478 OK・鍵は発注と同じ順で一致",
          why_not_yet="Track R の聞き取り用の画。census は画を開かず R の木へ写しただけで、列にはしない"),
