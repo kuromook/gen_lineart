@@ -71,6 +71,12 @@ STAGES = {
                    LIGHT_GREY={("r3d_01", "146"), ("r3d_02", "122"), ("r3d_05", "60"), ("r3d_05", "51"),
                                ("r3d_02", "131"), ("r3d_05", "59"), ("r3d_02", "109"), ("r3d_05", "62")},
                    WHITE=set()),
+    "r3d_b2": dict(V=D + "/r3d_20261205", LAYERS="r3d_layers_20261205.csv",
+                   IMG=D + "/r3d_images_b2_20261205", TH=D + "/r3d_thumbs_b2_20261205",
+                   CHECK=None, OUT="questions_r3d_b2.json",
+                   PAGES="r3d_pages_20261205.csv", BATCH="2", IID="r3d_b2_20261205",
+                   TITLE="R3d 頁の下絵と線画 2回目 8頁", R3C=True,
+                   FAINT=set(), LIGHT_GREY=set(), WHITE=set()),  # 納品の注意が届いてから写す
 
 }
 THUMB = 360      # 層の縮小画の長辺
