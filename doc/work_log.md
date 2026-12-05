@@ -151,3 +151,9 @@
 - 字だけの推しを s_text の低い側から 20 見せた(0.84〜0.91)。シート `results/pc9_text_guess_low20_20261205/pc9_low20_sheet_preview_quarter.png`(1 枚縮小)、一覧 `pc9_low20_list.csv`
 - 私の読み(推し): 4(0.86)は空の枠の上端に線が一本かかっただけ —— 字でなく「絵の無い枠」側。他の 19 は字だけのモノローグ。1/2・12/13・16/17 は同じ枠が二つの頁に在る(版違いらしい。決めない)
 - ユーザー 12-05: 「４以外すべてモノローグ」—— PC09 の字だけの推し 低い側 20 のうち 19 がモノローグ、4(0.86、空の枠に線一本)はモノローグでない。**的中 19/20 ≥ 18 → 棒に届いた**。外れの 1 は私も「絵の無い枠」側と読んでいた形(字の無い枠に墨が少し入る)
+
+## 2026-12-05 コマの表 v2(ユーザー「ｙ」)
+- `data/pc10/panel_table_v2_20261205.jsonl` 11,875行、sha e4c2346d…。器具 `tools/panel_cut/pc10_panel_table_v2.py`
+- v1 の値は変えず、mask_file の起点を 333行(手元 207層)そろえた(`lineart/` → `../lineart/`、全行 木の根からの相対)
+- 足した列: author_ruling(monologue 40・panel 19・not_monologue 1)/ guess(monologue_guess_v1 45 = 手元 19・便2 26、empty_box_guess_v1 20)/ s_text・n_ink_comp・score_source。裁定の無い推し: monologue 6・empty_box 20
+- 2023b 以降は推しなし。census へ `outbox/note_pc_census_panel_table_v2_20261205.md`(起こした)
