@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="../lineart-panel-cut/data/pc10/panel_table_v2_20261205.jsonl",
+         what="切り出しの track のコマの表 v2(11,875行)。v1 の全列が一致し、違いはマスクのファイルの在りかの起点 333行だけ。作者の裁定の列と推しの列を足した版。推しの門は census が列から当て直して集合が一致。census の別の duckdb に v2 として載せ、v1 は残した。器具は tools/census のコマの表 v2 の点検",
+         why_not_yet="census の集計の表にはまだ出していない。字だけらしさの値は画から測った値で、作者の裁定の値は元の答えの表と、census はまだ照らしていない"),
     dict(path="data/census_full/r3d_b2_images/r3d_b2_images_check_20261205.csv",
          what="R3d 2回目の画 472枚(頁8・候補の層232 × 2)と点検の表240行。抽出側の納品、sha 473 OK・鍵は発注と同じ順で一致",
          why_not_yet="Track R の聞き取り用の画。census は画を開かず R の木へ写しただけで、列にはしない"),
