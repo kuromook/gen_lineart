@@ -210,3 +210,5 @@
 - ユーザー 12-06「そのように」(次の手 2「Q と census に知らせる」と 1「作者に数頁」)
   - 知らせ `outbox/note_pc_q_census_name_candidate_not_frames_20261206.md` を Q・census・基盤へ。Q と census を起こした
   - 作者への問いの準備: 8層(raster 4 = 全部 ako3B、vector 4 = 作品が別々)。同じ画の組の最初・表示の層から乱数(seed 20261206)。`results/pc13_koma2_layers_20261206/`(シート 8枚 = 頁 / 層を赤で重ねた頁 / 層だけ、原寸 1448×2048 を3枚横、一覧 `pc13_koma2_list.csv`)。**作者に渡す前にユーザーの承認待ち**
+- census 返し `reply_pc_name_candidate_not_frames_20261206.md`: 層の表の但し書きに載せた(列は書き換えない)。作者の答えが出たら層の鍵で返す
+  - 問い「`layer_type` を等値で比べていないか」への答え: 比べていない。構造 DB の値を印字しただけで、門にも分けにも使っていない。raster / vector の分けは census の層の表の `v_layer_kind`(追補1)。知らせの「`layer_type` は 74 とも 1」は生の値の印字で、種類の意味は持たせていない(作者の答えを返す便で併せて書く)
