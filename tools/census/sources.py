@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/panel_cut/pc4_frame_layers/pc_order4_frame_layers_images_check_20261206.csv",
+         what="コマの表の便4: 頁の合成画 73 と枠の候補の層の画 74(147枚、倍率 0.291904 で頁と層が同じ)。sha 148行 OK、鍵の順 147/147、層の画素数は census の画素の表と 74/74 一致",
+         why_not_yet="PC が R5 を当てる材料。頁の画にコマ枠の枠線が無い(保存の形式で塊が無い)・同じ sha の組あり(版の同定は作者に聞くまで決めない)。census の列にはしない"),
     dict(path="../lineart-panel-cut/data/pc10/panel_table_v2_20261205.jsonl",
          what="切り出しの track のコマの表 v2(11,875行)。v1 の全列が一致し、違いはマスクのファイルの在りかの起点 333行だけ。作者の裁定の列と推しの列を足した版。推しの門は census が列から当て直して集合が一致。census の別の duckdb に v2 として載せ、v1 は残した。器具は tools/census のコマの表 v2 の点検",
          why_not_yet="census の集計の表にはまだ出していない。字だけらしさの値は画から測った値で census は組み直していない。作者の裁定の 60行は、問うた行の表と作者の逐語から当て直して一致(12-06)"),
