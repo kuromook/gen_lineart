@@ -226,3 +226,4 @@
 - 構造 DB 全体で規則に当たる層 83(2023b 以降 79)。名前と置き場だけならフォルダーを含め 386(frame_folder 303 = 既存の `monologue_under_text` の置き場)。`text` の直下は text 7,562・raster 2,214 ほか(印字 `/tmp/claude-1000/s/435487655942/scratchpad/pc14_print.txt`)
 - 落とした層: より前 2・作者が見た 8・それと同じ画 6・同じ画の組の2番目以降 22・非表示 1 → 残る 35。乱数(seed 20261207)で 20層(vector 19・raster 1)
 - シート `results/pc14_text_box_layers_20261206/pc14_01〜20.png`(頁 / 層を赤 / 層だけ + 区画を青で番号)、一覧 `pc14_list.csv`。器具 `tools/panel_cut/pc14_text_box_layers.py`。**作者に渡す前にユーザーの承認待ち**
+- ユーザー 12-06「UIで渡して」(作者に渡す承認)。LS の共通 UI(`../lineart-layer-sort/tools/ui`)で問いの JSON `data/pc14/questions.json`(点検 ok、20問、軸1 = 層の種類 / 軸2 = 青の枠の過不足)。絵 39MB で artifact の上限を超えるので**サーバー版を LAN に**: http://192.168.1.34:8781/(port 8781、答え `data/pc14/pc14_answers.jsonl` に追記、ログ `data/pc14/server.log`)。インターネットには出さない。終わったら止める
