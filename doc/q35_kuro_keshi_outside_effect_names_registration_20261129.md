@@ -87,3 +87,6 @@
 - q35_14 は画布の全部が黒(白一色の層は無いので灰の地の版は無い)。大きな層は 6(census の数と同じ。発注の本文は 6 に直した)
 - **IC1: 19行とも頁と層の画が同じ大きさ**。頁の説明: トーンを平らに塗った頁 15・描けなかった層のある頁 2
 - 表: `data/frames/q35_hearing/questions.json`(19行、id 中立 q35_r01〜、種 20261130、群は `arm_log.json` にだけ)、器具 `tools/exclusion/q35_hearing.py`。ボタンは登録どおり 黒消し / 描き文字・動きの線 / 効果線 / その他
+
+## 追補5(2026-12-07、作者に渡す)
+- **ユーザー(AskUserQuestion の答え)「作者に渡してよい (Recommended)」** → 19行を LAN で開いた(**port 8772**。8771 は LS の聞き取りが使用中)。答えの置き場 `data/frames/q35_hearing/q35_kuro_keshi_outside_names_20261207_answers.jsonl`
