@@ -445,3 +445,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 ## 2026-12-07 Q35 の答えを census へ / Q36 登録
 - ユーザー「2をやって1　…母数は20より30くらいの方がいいかもしれない」。答え 19行を census へ(`outbox/note_q_census_q35_author_answers_20261207.md`、sha 61086ab03b7d8f16)
 - 登録 `doc/q36_kuro_keshi_small_rect_union_registration_20261207.md`(K2 = KS′ 1 ∧ 頁の 2% 未満、30行 A20(新8)/B4/C3/D3、C1 は答えの残った行 ≥ 15 も条件)
+- Q36 追補1: IC2 期待どおり、30行(A20 新8/B4/C3/D3)、画を census へ頼んだ
