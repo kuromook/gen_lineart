@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/q35/q35_20261206/q35_bar_timeout_layers_20261206.csv",
+         what="Q35: 黒消しを名前の外で探す 49,017層の黒消しの形の列(5便)と灰の統計。sha 22行 OK、層の表2本とも鍵が一覧と同じ順で全行一致。黒消しの列は描いた 48,705・1層 300 秒の打ち切り 312(大きな層)、灰の統計は 49,017 とも描いた",
+         why_not_yet="Q の材料。打ち切りの 312層の扱いは Q の判断待ち。抽出側の器具の直しは未コミット(値は変わらないと申告)。census の列にはしない"),
     dict(path="data/census_full/panel_cut/pc13_author_ruling/pc13_koma2_author_ruling_20261206.csv",
          what="切り出しの track が問うた8層の作者の裁定(8行、鍵 page_path・layer_id、8層とも字の箱の層)。鍵は便4 の層の一覧に8/8 在る",
          why_not_yet="裁定は8層だけで、ラスタのコマの名前の候補の他の層へは広げない。層の表の列にするかは、裁定の列の形を決めてから"),
