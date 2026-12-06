@@ -179,6 +179,7 @@ $("#pcSave").onclick = async () => {
   const pg = SPEC.pages[cur];
   if (await post(pg.id + ":page", "", $("#pc").value)) $("#pcSaved").textContent = "保存しました";
 };
+if (!SPEC.choices.some(c => c.value === "__none__")) $("#rest").parentNode.style.display = "none";  // 選ぶものに「どちらでもない」が無い段では出さない
 $("#rest").onclick = async () => {
   const pg = SPEC.pages[cur]; const rest = pg.layers.filter(l => !ans[l.id]);
   if (!rest.length || !confirm("まだ選んでいない " + rest.length + " 層を「どちらでもない」にします。よいですか"))
