@@ -9,7 +9,8 @@
 - `mask_file` の在りか: 全行、PC の木の根からの相対でファイルが在るか(在るかだけ。開かない)
 - 推しの列(`guess`)の門: `guess_params` に書かれた門(pre2023b・area < 1,000,000・縦 > 横・s_text ≥ 0.8354)を
   census が列から当て直し、推しの在る行の集合と比べる。**`s_text` そのものは画から測った値なので組み直せない**(印字する)
-- 作者の裁定の列: 数と出所ごとの数だけ。**答えそのものは PC の木の答えの表から写したもので、census は照らしていない**(印字する)
+- 作者の裁定の列: PC が問うた行の表(画を含まない CSV、PC の木の `results/` の下)と、作者の逐語(PC の作業ログ)から
+  census が裁定を当て直し、v2 の `author_ruling`・`ruling_src` と照らす(12-06 に足した)。行は clip・layer_id・bbox で引く
 
 **0 違いのときだけ** `--load` で census の duckdb に `panels_v2` として載せる(v1 は残す)。
 """
@@ -28,6 +29,17 @@ TABLE = os.path.join(PC, "data", "pc10", "panel_table_v2_20261205.jsonl")
 TABLE_SHA = "e4c2346deceb63eaff04472a22b4e934d7d0d9b2d3feb72da5fbfe69dcc48afd"
 OUT_DB = os.path.join(os.path.dirname(db.PATH), "census_panels.duckdb")
 GATE_AREA, GATE_T = 1_000_000, 0.8354
+# 問うた行の表と、作者の逐語から読んだ裁定(no → 裁定。PC の作業ログの逐語:
+#   12-04「20枚ともモノローグ」/ 12-04「10枚ともモノローグではない」/ 12-05「シート１１だけモノローグ」(1〜10 は問うていない)/
+#   12-05「４以外すべてモノローグ」)
+RULING_LISTS = (
+    ("author_20261204_pc06_top20", "results/pc6_top20_tall_20261204/pc6_top20_list.csv", lambda n: "monologue"),
+    ("author_20261204_pc07_below_t", "results/pc7_boundary_20261204/pc7_below_t_list.csv", lambda n: "panel"),
+    ("author_20261205_pc08_sheet", "results/pc8_review_20261205/pc8_review20_list.csv",
+     lambda n: None if n <= 10 else "monologue" if n == 11 else "panel"),
+    ("author_20261205_pc09_low20", "results/pc9_text_guess_low20_20261205/pc9_low20_list.csv",
+     lambda n: "not_monologue" if n == 4 else "monologue"),
+)
 ADDED = ("author_ruling", "ruling_src", "guess", "guess_params", "s_text", "n_ink_comp", "score_source", "instrument_v2")
 
 
@@ -99,10 +111,31 @@ def main() -> int:
     print(f"    `s_text` は画から測った値で、census は組み直していない(値が在る行 {sum(r['s_text'] is not None for r in T):,}、"
           f"出所 " + " / ".join(f"{a} {b:,}" for a, b in collections.Counter(str(r['score_source']) for r in T).most_common()) + ")")
     odd = [k for k, r in k2.items() if r["excluded"] is None and r["s_text"] is None]
-    print(f"    除外の無い行で `s_text` が空 {len(odd)}" + (f"(例 層 {odd[0][1]}・塊 {odd[0][2]})" if odd else ""))
+    print(f"    除外の無い行で `s_text` が空 {len(odd)}(PC の答え 12-05: 理由は region_empty_after_shrink。縮めて3画素削ると領域が空)" + (f"(例 層 {odd[0][1]}・塊 {odd[0][2]})" if odd else ""))
 
+    import csv
+    want = {}
+    by_bbox = {(r["page_path"], r["layer_id"], tuple(r["bbox"])): k for k, r in k2.items()}
+    nf = 0
+    for src, f, rule in RULING_LISTS:
+        for row in csv.DictReader(open(os.path.join(PC, f), encoding="utf-8")):
+            v = rule(int(row["no"]))
+            if v is None:
+                continue
+            k = by_bbox.get((row["clip"], int(row["layer_id"]), tuple(json.loads(row["bbox_native"]))))
+            if k is None:
+                nf += 1; continue
+            if k in want and want[k] != (v, src):
+                miss("裁定: 同じ行に別の裁定", k, want[k], (v, src))
+            want[k] = (v, src)
+    have = {k: (r["author_ruling"], r["ruling_src"]) for k, r in k2.items() if r["author_ruling"]}
+    agree = sum(have.get(k) == v for k, v in want.items())
+    print(f"    裁定の当て直し(問うた行の表 × 作者の逐語): {len(want)} 行(表の行が v2 に引けない {nf})/ v2 と一致 {agree} / "
+          f"v2 にだけ在る {len(set(have) - set(want))}")
+    if nf or agree != len(want) or set(have) != set(want):
+        miss("裁定の当て直し", "", (len(want), agree, nf), len(have))
     ar = collections.Counter(str(r["author_ruling"]) for r in T if r["author_ruling"])
-    print("    作者の裁定の列(PC の答えの表から写した値。census は答えと照らしていない): " +
+    print("    作者の裁定の列: " +
           " / ".join(f"{a} {b}" for a, b in ar.most_common()) + " / 出所: " +
           " / ".join(f"{a} {b}" for a, b in collections.Counter(r["ruling_src"] for r in T if r["ruling_src"]).most_common()))
     if any((r["author_ruling"] is None) != (r["ruling_src"] is None) for r in T):
@@ -115,7 +148,7 @@ def main() -> int:
         for k, v in bad.most_common():
             print(f"      {v:6,}  {k}   例 {ex_[k]}")
         return 1
-    print("    **0 違い**(v1 の全列・mask_file の移し方と在りか・足した列の集合・推しの門)")
+    print("    **0 違い**(v1 の全列・mask_file の移し方と在りか・足した列の集合・推しの門・作者の裁定の当て直し)")
     if load:
         con = duckdb.connect(OUT_DB)
         con.execute("create or replace table panels_v2 as select * from read_json_auto(?)", [TABLE])
