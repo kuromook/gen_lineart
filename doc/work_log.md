@@ -259,3 +259,4 @@
 - 登録 `doc/pc16_register_faces_in_panels_order3_20261208.md`。器具 `tools/panel_cut/pc16_select_pages.py`、印字 `/tmp/claude-1000/s/435487655942/scratchpad/pc16_select.txt`
 - 母集団 1,873頁 → 落とした: ako6・ako7 238 / L の 20頁 20 / 合成画の sha の組 457 / 恒久除外 0 / mayer の 2024・2024b 0 → より前 47作品 1,030頁・2023b 以降 9作品 128頁 → **より前 20頁・2023b 以降 9頁**(登録は 10 だが残る作品が 9。hamlabi は 30頁とも sha の組で落ちた)
 - 層 1,642(tone 722・line 583・fill 243・ink_fill 94)。依頼 `outbox/note_pc_census_order3_layers_30pages_20261208.md`
+- **PC16 の器具の点検: 通った。** `tools/panel_cut/pc16_faces.py checkL` で L の 20頁を L の入力・L の定義(コマ = 表示のフォルダーの島、下限 6,000)で回し、L の面 1,088 と鍵(頁・層・コマ・成分)・種類・面積・box・in_line・support・leak が**食い違い 0**。小片で落とした数も L の印字と同じ(トーン 230,982・ベタ 12,599)。新しい 29頁では下限を使わず、コマは表 v2 のマスクで当てる
