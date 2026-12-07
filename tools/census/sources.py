@@ -418,6 +418,12 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/q37d/q37_draw30_images_check_20261208.csv",
+         what="Q37 の作者の30行の画: 描いた18行(頁18・層18・白一色の灰の地3)・依頼元の取り下げで止めた12行。sha 41 OK・鍵の順 60/60、層の画素数と非表示の印は census の画素の表と 18/18 一致",
+         why_not_yet="Track Q の聞き取り用の画。census は画を開かず Q の木へ写しただけで、列にはしない。止める前に描いた使わない12行の画も入っている"),
+    dict(path="data/census_full/q37xd/q37x_draw24_images_check_20261208.csv",
+         what="Q37 の追加24行の画(頁24・層24・白一色の灰の地4)。sha 54 OK・鍵の順 48/48、層の画素数と非表示の印は census の画素の表と 24/24 一致",
+         why_not_yet="Track Q の聞き取り用の画。census は画を開かず Q の木へ写しただけで、列にはしない。別の名前の頁で画が同じ組が1つ(版の同定は作者に聞くまで決めない)"),
     dict(path="../lineart-panel-cut/data/pc15/text_box_table_v1_20261207.jsonl",
          what="字の箱の枠の表 v1(切り出しの track の受け渡し 12-07): 2023b 以降の字の箱の層の閉じた白い区画 226枠・78層(枠 0 の層 1)。census が鍵・層の集合・層の列・bbox・倍率・同じ画の組・マスクの在りかを照らして 0 違い、census の別の duckdb に text_boxes_v1 として載せた。器具は tools/census の字の箱の枠の表の点検",
          why_not_yet="区画そのものは画から測った値で census は組み直していない。区画の当て方の的中は作者の標本 19/20。吹き出しの区画も入りうる。規則の外れ1層(コマの枠)の行も残っている(author_check で印)。コマの表 v2 との重なりは照らしていない。同じ画の組を1つに数えると 140枠・49層"),
