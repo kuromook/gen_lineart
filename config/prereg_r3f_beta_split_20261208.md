@@ -67,3 +67,4 @@
 ## 規則を凍らせた(12-08、答えの前・画の発注の前。鍵は開いていない)
 - 器具 `tools/r3/freeze_arms_r3f.py`(R3d の器具の写し、規則は変えない)。層の表 sha256 `6fe0d0414e5526730ed086eaf8bc690d75aebce9943eba7d3af36daf6cda13fb`
 - **予測 `r3f_rule_frozen_20261208.csv` 79行・7頁 sha256 `4ce12fdd66cd6df043f7d8f1cef4bfd388f4089d55fd0a4f60358d345ca2a011`**。R 下絵 9・線画 27 / B0 下絵 7・線画 27
+- ユーザー 12-08「発注」→ 7頁の画(165枚)と統計量の列(79層、R3d と同じ器具)を census に発注(`outbox/note_census_r3f_images_stats_order_20261208.md`)
