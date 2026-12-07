@@ -11,6 +11,10 @@
 点検: 当たる層の数(PC の申告 83、年代札の内訳)/ PC14 の 20層・PC13 の 8層が当たる / 便5 の一覧 7層が当たり 2023b 以降で、
 便4 の層の一覧・PC13・PC14 に無い(画が手元に無い)/ 便5 の中の同じバイトの頁(写しの組。版の同定は作者に聞くまで決めない)。
 
+**作者の裁定の列 `author_ruling`**(12-07 に足した。規則の列 `text_box_rule` は書き換えない —— 規律10): PC14 の 20層・PC13 の 8層は
+字の箱の層。規則に当たる 1層(2024b の「コマ 1」、PC の受け渡し `note_pc_census_text_box_table_v1_20261207.md`)は作者 12-07「a」=
+**コマの枠**(規則の外れ)。ほかの層は作者が見ていない(空)。
+
 出力 `data/census_full/panel_cut/pc14_text_box/text_box_layers_20261207.csv`(非公開。当たる層だけ、年代札・作者の答えの出所つき)。
 """
 import collections
@@ -30,6 +34,7 @@ ORD5 = os.path.join(D, "pc_order5_text_box_layers_20261207.csv")
 PC13 = os.path.join(ROOT, "data", "census_full", "panel_cut", "pc13_author_ruling", "pc13_koma2_author_ruling_20261206.csv")
 ORD4 = os.path.join(ROOT, "outbox", "pc_order4_frame_layers_images_order_20261206.csv")
 OUT = os.path.join(D, "text_box_layers_20261207.csv")
+MISS = (("F:\\manuscripts\\2024b\\fitness\\kurip - nomerge\\page0040.clip", 34), "panel_frame", "作者 2026-12-07「a」(PC の受け渡し)")
 SHA = {ANS: "c36d0f2f24261bee", ORD5: "70d989e457b7b15b"}
 NAME = re.compile(r"^コマ\s*\d+$")
 POST = ("2023b", "2024", "2024b", "2024c", "2025")
@@ -97,12 +102,22 @@ def main() -> int:
         for k, v in bad.items():
             print(f"    **食い違い** {k}")
         return 1
+    assert MISS[0] in hk, "規則の外れの層が規則に当たらない"
+    print(f"    作者の裁定: 字の箱 {len(set(a_k) | p13k)} 層 / コマの枠(規則の外れ)1 層 = 層 {MISS[0][1]}(2024b の「コマ 1」)/ 作者が見ていない {len(hk) - len(set(a_k) | p13k) - 1}")
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["page_path", "layer_id", "v_layer_kind", "era_tag", "text_box_rule", "author_seen", "rule_version"])
+        w.writerow(["page_path", "layer_id", "v_layer_kind", "era_tag", "text_box_rule", "author_seen", "author_ruling", "author_ruling_src", "rule_version"])
         for pp, i, n, kind in sorted(hit):
             seen = "pc14_20261207" if (pp, i) in a_k else "pc13_20261206(規則を作るときに見た)" if (pp, i) in p13k else ""
-            w.writerow([pp, i, kind, era(pp), 1, seen, "pc14_v1"])
+            if (pp, i) == MISS[0]:
+                ar, src = MISS[1], MISS[2]
+            elif (pp, i) in a_k:
+                ar, src = "text_box", "作者 PC14 2026-12-07"
+            elif (pp, i) in p13k:
+                ar, src = "text_box", "作者 PC13 2026-12-06"
+            else:
+                ar, src = "", ""
+            w.writerow([pp, i, kind, era(pp), 1, seen, ar, src, "pc14_v1"])
     print(f"    → {OUT}({len(hit)} 行、非公開)。0 違い")
     print("    但し書き: 的中は 2023b 以降の 20層の標本(20/20)だけ。2023b より前の当たりと取りこぼしは測っていない")
     return 0
