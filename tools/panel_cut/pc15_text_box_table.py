@@ -51,6 +51,7 @@ def main(extra=()):
         regs = M.regions(img < 128, Q.stroke_width(img))
         tally["used layers"] += 1
         if not regs: tally["layers with 0 boxes"] += 1
+        md5 = hashlib.md5(g.tobytes()).hexdigest()
         key = hashlib.sha1(f"{page}|{lid}".encode()).hexdigest()[:12]
         for i, m in enumerate(sorted(regs, key=lambda m: (np.nonzero(m)[0].min(), np.nonzero(m)[1].min()))):
             ys, xs = np.nonzero(m)
@@ -60,14 +61,21 @@ def main(extra=()):
                          "v_layer_kind": kind, "era": era, "layer_shown": shown == "1",
                          "bbox": [int(xs.min() / scale), int(ys.min() / scale), int((xs.max() + 1) / scale), int((ys.max() + 1) / scale)],
                          "area": int(round(m.sum() / scale / scale)), "bbox_img": [int(xs.min()), int(ys.min()), int(xs.max() + 1), int(ys.max() + 1)],
-                         "scale": scale, "mask_file": mf, "rule": "non-folder layer, name ^コマ\\s*\\d+$, parent folder name 'text'",
+                         "scale": scale, "layer_image_md5": md5, "mask_file": mf, "rule": "non-folder layer, name ^コマ\\s*\\d+$, parent folder name 'text'",
                          "evidence": "PC14 author 20/20 layers, boxes exact 19/20", "instrument": INSTRUMENT})
+    grp = collections.defaultdict(set)
+    for r in rows: grp[r["layer_image_md5"]].add((r["page_path"], r["layer_id"]))
+    for r in rows:
+        g_ = sorted(grp[r["layer_image_md5"]]); r["same_image_group_size"] = len(g_)
+        r["same_image_first"] = g_[0] == (r["page_path"], r["layer_id"])
     out = os.path.join(OUT, "text_box_table_v1_20261207.jsonl")
     with open(out, "w") as fo:
         for r in rows: fo.write(json.dumps(r, ensure_ascii=False) + "\n")
     print("モノローグの枠の表 v1")
     for k, v in sorted(tally.items()): print("   ", k, v)
     print("行(枠)", len(rows), "/ 層", len({(r['page_path'], r['layer_id']) for r in rows}), "/ 頁", len({r['page_path'] for r in rows}))
+    u = [r for r in rows if r["same_image_first"]]
+    print("同じ層の画の組を1つに数えた: 枠", len(u), "/ 層", len({(r['page_path'], r['layer_id']) for r in u}))
     print("作品ごとの枠:", collections.Counter(r["page_path"].split("\\")[3] for r in rows))
     print("→", out, hashlib.sha256(open(out, "rb").read()).hexdigest())
 
