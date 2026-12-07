@@ -72,3 +72,7 @@
 - 報告: A の母集団 681層のうち、この4行の形(マスクの外の切れ端・白の塗り)がどれだけ在るかは数えていない
 - **IC1: 26行とも頁と層の画が同じ大きさ**。頁の説明: トーンを平らに塗った頁 15・描けなかった層のある頁 5
 - 表: `data/frames/q36_hearing/questions.json`(26行、id 中立 q36_r01〜、種 20261208、群は `arm_log.json` にだけ)、器具 `tools/exclusion/q36_hearing.py`
+
+## 追補3(2026-12-07、作者に渡す)
+- **ユーザー(AskUserQuestion の答え)「作者に渡してよい (Recommended)」** → 26行を LAN で開いた(port 8772)。答えの置き場 `data/frames/q36_hearing/q36_kuro_keshi_small_20261208_answers.jsonl`
+- census の知らせ(11:11): マスクを持つ4層の画素の数の差は、マスクの閾値の定め(画の便 > 0、census の表 ≥ 128)の違いだけ。どちらも直さない。Q はこの画素の数を棒に使っていない
