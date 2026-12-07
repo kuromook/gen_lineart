@@ -452,3 +452,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 
 ## 2026-12-08 Q37 登録(名前の規則)
 - ユーザー「1」。登録 `doc/q37_kuro_keshi_name_rule_registration_20261208.md`。NM = 縦・横 で始まる / 消し / keshi。母集団 634層(.clip、13作品、新は keshi 16)。30行 N24(新6)/X6。ボタンに「使っていない層・メモ」を足した
+- Q37 追補1: IC2 期待どおり(17/0/1/27)、30行 N24(新6)/X6、画を census へ
