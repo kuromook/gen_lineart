@@ -252,3 +252,4 @@
   - 規則は結果を見た後に動かさない。作者の答えは別の列で持ち、表の行は消さない。答えが出るまで表は census に渡さない
 - 作者 12-07(ユーザー経由、逐語)「a」—— fitness page0040 層 34「コマ 1」は**コマの枠**。規則の外れ 1層。規則は動かさず行も消さず、器具の `AUTHOR` に置いて列 `author_check = panel_frame` を付けた
 - モノローグの枠の表 v1 を census へ: `outbox/note_pc_census_text_box_table_v1_20261207.md`(226行、sha f46af8e8…、マスク 226枚)。但し書き 5つ(外れ 1層・区画の的中 19/20・フキダシ混じり・取りこぼし未測定・panels_v2 の monologue_under_text との重なり未照合)
+- census 返し `reply_pc_text_box_table_v1_loaded_20261207.md`: **`census_panels.duckdb` の `text_boxes_v1`(226行)に 0 違いで載った**。規則の列に `author_ruling`(字の箱 28・コマの枠 1・見ていない 54)。問い2つ(`area` は換算の値 / `layer_image_md5` は画素の md5)に返事 `outbox/reply_census_pc_text_box_table_v1_columns_20261207.md`(起こさない)、器具の docstring に書いた

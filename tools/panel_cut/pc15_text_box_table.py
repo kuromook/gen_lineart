@@ -1,7 +1,9 @@
 """モノローグの枠の表 v1(PC14 の「届いたら」: 登録 doc/pc14_register_text_box_layers_20261206.md)。
 規則: フォルダーでない層・名前 ^コマ\\s*\\d+$・直の親フォルダーの名前 text、2023b 以降(作者が確かめた年代)。
 枠 = 層の画(墨 < 128)の閉じた白い区画(q18_r2.regions、PC14 と同じ当て方、値を動かさない)。
-1行1枠。how = text_box_layer。panels_v2 とは別の表。座標は原寸(層の画の座標 / scale)。
+1行1枠。how = text_box_layer。
+area = 層の画の区画の画素数 / scale^2(換算の値。原寸で数えた値ではない)。
+layer_image_md5 = 灰色で読んだ画素の配列の md5(ファイルのバイトの md5 ではない)。panels_v2 とは別の表。座標は原寸(層の画の座標 / scale)。
 """
 import sys, os, csv, json, glob, hashlib, collections
 import numpy as np, cv2, duckdb
