@@ -17,6 +17,8 @@ DELIVERIES = [  # (対応表, 画のフォルダー)
      "data/census/pc4_frame_layers_20261206/pc_order4_frame_layers_images_20261206"),
 ]
 OUT = os.path.join(ROOT, "data/pc15")
+# 作者の確かめ(規則は動かさず、行も消さない。別の列で持つ)
+AUTHOR = {("F:\\manuscripts\\2024b\\fitness\\kurip - nomerge\\page0040.clip", 34): ("panel_frame", "作者 2026-12-07「a」(コマの枠)")}
 INSTRUMENT = "pc15_text_box_table v1 (q18_r2.regions on layer ink<128)"
 
 
@@ -64,7 +66,8 @@ def main(extra=()):
                          "bbox": [int(xs.min() / scale), int(ys.min() / scale), int((xs.max() + 1) / scale), int((ys.max() + 1) / scale)],
                          "area": int(round(m.sum() / scale / scale)), "bbox_img": [int(xs.min()), int(ys.min()), int(xs.max() + 1), int(ys.max() + 1)],
                          "scale": scale, "layer_image_md5": md5, "mask_file": mf, "rule": "non-folder layer, name ^コマ\\s*\\d+$, parent folder name 'text'",
-                         "evidence": "PC14 author 20/20 layers, boxes exact 19/20", "instrument": INSTRUMENT})
+                         "evidence": "PC14 author 20/20 layers, boxes exact 19/20", "instrument": INSTRUMENT,
+                         "author_check": AUTHOR.get((page, lid), (None, None))[0], "author_check_src": AUTHOR.get((page, lid), (None, None))[1]})
     grp = collections.defaultdict(set)
     for r in rows: grp[r["layer_image_md5"]].add((r["page_path"], r["layer_id"]))
     for r in rows:
