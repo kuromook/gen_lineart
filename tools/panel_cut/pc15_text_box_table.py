@@ -11,6 +11,8 @@ sys.path.insert(0, os.path.join(ROOT, "../lineart-layer-exclusion/tools/exclusio
 import q13_panels as Q, q18_r2 as M  # noqa
 
 DELIVERIES = [  # (対応表, 画のフォルダー)
+    ("data/census/pc5_text_box_layers_20261207/pc_order5_text_box_layers_images_check_20261207.csv",
+     "data/census/pc5_text_box_layers_20261207/pc_order5_text_box_layers_images_20261207"),
     ("data/census/pc4_frame_layers_20261206/pc_order4_frame_layers_images_check_20261206.csv",
      "data/census/pc4_frame_layers_20261206/pc_order4_frame_layers_images_20261206"),
 ]
