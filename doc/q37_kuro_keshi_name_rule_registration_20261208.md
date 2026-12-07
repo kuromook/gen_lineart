@@ -86,3 +86,6 @@
 - 報告: 外れた10行は全部グラデーションの名前の層 —— X の母集団 71 のうちグラデーションの名前は少なくとも 13(追補3 の24行のうち 6 + 前の6行のうち 3 + …)で、K2 はグラデーションの保存の切れ端を拾う(計画 追補2 の「幅 256・866」と同じ形)
 - 計画(`doc/plan_kuro_keshi_stats_from_named_20261208.md` 追補2)の仮の規則 R に当たる「レイヤー 1」5層(q37_28・q37x_12・17・23・29)は 19行に残っている
 - IC1: 19行とも頁と層の画が同じ大きさ。表 `data/frames/q37_hearing/questions.json`(19行、id 中立 q37_r01〜、種 20261209)、器具 `tools/exclusion/q37_hearing.py`。ボタン 黒消し / 描き文字・動きの線 / 効果線 / 使っていない層・メモ / その他
+
+## 追補5(2026-12-08、作者に渡す)
+- **ユーザー(AskUserQuestion の答え)「作者に渡してよい (Recommended)」** → 19行を LAN で開いた(port 8772)。答えの置き場 `data/frames/q37_hearing/q37_kuro_keshi_outside_7names_20261209_answers.jsonl`
