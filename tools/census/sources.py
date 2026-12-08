@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/q38d/q38_ruling5_images_check_20261208.csv",
+         what="Q38 の作者の裁定の5層の画 10枚(頁5・層5)と対応表。sha 11 OK・鍵の順 10/10、層の画素数と非表示の印は census の画素の表と 5/5 一致",
+         why_not_yet="Track Q の聞き取り用の画。census は画を開かず Q の木へ写しただけで、列にはしない"),
     dict(path="data/census_full/panel_cut/pc3_layers/pc_order3_layers_images_check_20261208.csv",
          what="切り出しの track の便3: 29頁の画 1,082枚(頁29・線画583・墨25・塗りつぶしのマスク243・トーンのマスク202)と対応表 1,671行。空は画を作らず数えた(墨69・トーン520)。sha 1,083 OK・鍵の順 1,671/1,671、非表示の印・画素数・マスク ≥ 128 の数は census の画素の表と値の在る行で全部一致",
          why_not_yet="コマの中の面を切る器具の材料。census の表で層が読めなかった54層のマスクは便の値だけ。census の列にはしない"),
