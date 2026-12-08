@@ -59,3 +59,4 @@
 - **これは測りではなく札作り(Q33 と同じ扱い)**。一覧 `data/q35/q38_ruling_list_20261208.csv`(器具 `tools/exclusion/q38_list.py`): 名前「レイヤー 1」4(udonge 3・sai 1)・線画 1(ako6、縦横比 25.5)。全部 学習側・旧
 - 予想(先に書く、棒ではない): レイヤー 1 の4層は黒消し(Q37 で同じ作品の レイヤー 1 は 7/7 黒消し)。線画 1層は分からない(Q36 の C で 線画 × K2 は黒消し 0/3)
 - 画を census へ頼む(一覧 sha256 先頭 `89c8a4c2511d165f`)。ボタンは Q37 と同じ
+- 画の受け取り(census 09:07): 10枚 sha OK・白一色・切れ端・非表示・マスク 0。IC1 5行とも同じ大きさ。表 `data/frames/q38_hearing/questions.json`(5行、id q38_r01〜、種 20261210)、器具 `tools/exclusion/q38_hearing.py`
