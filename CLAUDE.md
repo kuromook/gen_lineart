@@ -133,7 +133,7 @@ sed -n '1,40p' doc/CURRENT.md                   # 4. 台帳の冒頭(いまど�
   - **`.gitignore` は門ではない。** `results/**` は ignore 済みなのに **原寸の切り出し2枚が
     2026-10-23 に入った** —— ignore は**既に追跡されたもの**も **`git add -f`** も止めない
   - **門はハーネスが回す。** 器具は `tools/hooks/`、繋いだのは `.git/hooks/pre-commit`
-    (16 の木が共有)と `.claude/settings.json` の hooks(**この1つだけ追跡**なので枝に乗る)。
+    (16 の木が共有)と `.claude/settings.json` の hooks(**これと条件規則の `.claude/skills/` だけ追跡**なので枝に乗る)。
     追いついていない木は `tools/catch_up.py`。**`git add -f` の門はまだ入れていない**
   - **原稿由来の納品物は `data/` 配下。`.gitignore` 済み、絶対にコミットしない**
     (ユーザーから直接受けた常設の制約。**2026-10-26 の書き換えで命令形が落ちていたのを戻した**
