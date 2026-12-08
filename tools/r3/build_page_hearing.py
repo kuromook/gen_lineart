@@ -77,6 +77,13 @@ STAGES = {
                    PAGES="r3d_pages_20261205.csv", BATCH="2", IID="r3d_b2_20261205",
                    TITLE="R3d 頁の下絵と線画 2回目 8頁", R3C=True,
                    FAINT=set(), LIGHT_GREY={("r3d_12", "23")}, WHITE=set()),
+    "r3f": dict(V=D + "/r3f_20261208", LAYERS="r3f_layers_20261208.csv",
+                IMG=D + "/r3f_images_20261208", TH=D + "/r3f_thumbs_20261208",
+                CHECK="r3f_images_check_20261208.csv", OUT="questions_r3f.json",
+                PAGES="r3f_pages_20261208.csv", BATCH="1", IID="r3f_20261208",
+                TITLE="R3f 頁の下絵と線画 7頁", R3C=True, R3F=True,
+                # 抽出側の納品 deliver_r3f_images_stats_20261208.md の注意
+                FAINT={("r3f_04", "65")}, LIGHT_GREY={("r3f_04", "69"), ("r3f_04", "66")}, WHITE=set()),
 
 }
 THUMB = 360      # 層の縮小画の長辺
@@ -183,6 +190,17 @@ def main():
                    + ([{"value": "other_sketch", "label": "下絵(この頁の線画の下絵ではない・別の頁や版)"}] if r3c else []),
         "pages": out_pages,
     }
+    if C.get("R3F"):  # 登録 R3f: 1段で7択(線画 = 線画(狭)、ペン入れの中も分ける)
+        spec["question"] = "この頁の層は、下絵・線画・線の書き足し・ベタ・どちらでもない のどれですか(複数可)"
+        spec["decides"] = "頁ごとに下絵と線画の層の組を決める(線画は線の書き足し・ベタと分ける)"
+        spec["note"] = ("線画・線の書き足し・ベタは分けて選んでください。描き文字・効果線・資料などは「どちらでもない」。"
+                        "下絵だがこの頁の線画の下絵ではない層(別の頁・別の版)は「下絵(別の頁や版)」を。"
+                        "1層に線画とベタなどが混ざっているときは多い方を選び、頁の一言欄に「層 番号: 混ざっている」と書いてください")
+        spec["choices"] = [{"value": "sketch", "label": "下絵"}, {"value": "line", "label": "線画"},
+                           {"value": "add", "label": "線の書き足し"}, {"value": "beta", "label": "ベタ"},
+                           {"value": "__none__", "label": "どちらでもない"},
+                           {"value": "__unknown__", "label": "分からない"},
+                           {"value": "other_sketch", "label": "下絵(この頁の線画の下絵ではない・別の頁や版)"}]
     if r3c:
         spec["page_question"] = {"suffix": "panels", "label": "この頁の下絵は、どのコマにありますか",
                                  "choices": [{"value": "all", "label": "全部のコマ"}, {"value": "some", "label": "一部のコマだけ"},
