@@ -1997,3 +1997,10 @@ that had no way to know, and several were hit twice. **Two are unfixed bugs**
   the sweep are the ones where a signature was checked**: the 444 tone layers
   actually in use, the 70 of 1,012 `black`, the 5,480 furniture layers dropped
   by name *after* the pixel statistic had failed to separate them.
+
+## T165 「線画」の札は線画(狭)ではない(2026-12-09、ユーザーの定義、Track R)
+
+- **規則**: 名前 `線画` の層や、12-09 より前の聞き取りの「線画」の答えを線画として引用する前に、聞き方を確かめる。線画 = 線画(狭)。線の書き足しは仕上げの一部(別の層なら外す、一体の層は分解しない)、ベタは線画ではない。定義は `doc/glossary.md` §12
+- **事例**: R3d(12-05)で名前「線画」の層のうち作者が「どちらでもない」と答えた言いすぎ30層。R3e(12-06〜07)でペン入れ 250層を作者が 線画 180・ベタ 38・線の書き足し 31・分からない 1 に分けた。前の答え「線画」211層のうち書き足し 26・ベタ 6(R3d の17頁、無作為でない)
+- **機序**: 聞き方が「線画か」だけだと、作者はペン入れ全体(線画・書き足し・ベタ)を線画と答えうる。R3f で書き足しを統計量で外す印は交差検証で立たなかった —— 統計量では分けられないので、定義と聞き方で分ける
+- 出所: `inbox/note_foundation_line_definition_20261209.md`、R の登録 `config/prereg_r3e_pen_ire_20261206.md`・`prereg_r3e2_pen_split_20261206.md`・`prereg_r3f_beta_split_20261208.md`
