@@ -17760,3 +17760,6 @@ census の報告(返信 §2-2): **納品の木に歩行器が2つ在って門が
   - **基盤が置いた**: 定義は `doc/glossary.md` §12、条件規則は台帳 `Known Tool Traps`(閾値・定義・単位)の **T165**(証拠 `doc/tool_traps.md`)。CLAUDE.md には入れない(定義の置き場は用語集)
   - 返事 `outbox/reply_r_line_definition_placed_20261209.md` を R・census・Q・LS・PC・L の inbox へ(返事なので起こしていない)
 - **ユーザー 12-09: 条件規則はスキル**(逐語「コンディショナリティ規則の置き場を『台帳 § 既知の器具の罠』　これは自分の認識と異なる　スキルにするのが正しい」)。基盤は法整備の資料6枚目に従い T165 にだけ置いていた。`.claude/skills/lineart-definition/SKILL.md` を作り追跡(`.gitignore` に `!.claude/skills/`、CLAUDE.md §4 の「この1つだけ追跡」を直した)。定義の正本は用語集 §12、T165 は証拠の索引。追記の便 `outbox/reply_r_line_definition_skill_20261209.md` を6木へ(起こしていない)。既存の罠をスキルへ移すか・資料6枚目の直しは未決
+- **ユーザー 12-09: (2) スライドを直す / (1) 罠は一つ一つ裁定する**(逐語「２　スライドを直す」「１　一つ一つ裁定する　UIにしてもらって、自分が読みながらボタンを押して条件規則（スキル）にうつすかそのままにするかきめる」)
+  - 法整備のしくみ(`https://claude.ai/artifact/DnbqQDWehFxhv8UpzkDVQe`)6枚目 `legal-system` のコンディショナリティ規則の置き場を「skill(.claude/skills、追跡して枝で配る)」に直し、注も書き直した(Version 23。直前のページ側の版 22e2 を読んでから)。10枚目 `layer-table` は触っていない
+  - 裁定の画面 `https://claude.ai/artifact/LbKTq7Qm4x5up7TemjUPHf`(非公開、db): 索引の 163件(T1〜T165、T119・T135 は欠番)を1件ずつ、索引の文 + 証拠(tool_traps.md に項が在る 84件)を見てスキルへ / そのまま / 保留。裁定は db の `rulings/T<n>` に保存、基盤が読み戻す。T63〜T75・T80〜T81 は「罠ではない」の印を付けた
