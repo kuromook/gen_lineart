@@ -10,6 +10,9 @@
     `label_source` = `ユーザーの裁定(名前)`。作者が1層ずつ見た札ではないので、作者の札の表とは別の表。
     落としたもの(フォルダー・空白を削れば一致する層・前方一致だけの層)は数えて印字する(規律9)。
     恒久除外の頁は落とさず `excluded_page` の列で印を付ける(名簿の範囲は母集団・候補の便)
+    **v2**(12-09、Track Q の頼み・ユーザー「ok」)`kk_name_rule_layers_v2_20261209.csv`: v1 の列に `author_override`・
+    `author_override_src`・`label_effective` を足す。名前の裁定の層に作者が1層ずつ答えた札(写しからの札は除く)があり、
+    黒消しと食い違うときは作者の札が勝つ(規律6)。v1 は消さない(規律10)
 (2) **Q36〜Q38 の作者の札の表** `kk_author_labels_q36_q38_20261209.csv` —— Q の表(sha256 先頭 617b9b82f69d7937、50行)を
     点検して置く。列は Q35 の表と同じ。点検: 鍵の重複 / 各登録の画の一覧に在る(q37 は Q37 と Q37x の一覧の和)/
     Q35 の表・名前 effect の表と重ならない。(1) の名前の表と重なる行は数と作者の札を印字する(別の軸なので食い違いではない)
@@ -47,6 +50,7 @@ NAMES = ("縦", "横", "横短", "縦短", "二本消し", "三本消し", "kesh
 RULING = "ユーザー 2026-12-08「縦・横・横短・縦短・二本消し・三本消し・keshi　は確定で黒消しで良いが完全マッチで」"
 OUT_NAME = os.path.join(D, "kk_name_rule_layers_20261209.csv")
 OUT_COPY = os.path.join(D, "kk_author_labels_copies_20261209.csv")
+OUT_NAME_V2 = os.path.join(D, "kk_name_rule_layers_v2_20261209.csv")
 
 
 def rd(p):
@@ -177,7 +181,31 @@ def main() -> int:
         return 1
     if out3:
         wr(OUT_COPY, out3, list(q[0]))
-    print(f"    → {OUT_NAME} / {Q_IN}(置いたまま)/ {OUT_COPY}。0 違い")
+    # (1) v2: 作者の札が名前の裁定と食い違う層に例外の印(Track Q の頼み、ユーザー 12-09「ok」)。v1 は残す(規律10)
+    auth = {}
+    for r in rd(EFFECT) + q35 + q:
+        if r["label_source"] == "作者":
+            auth.setdefault(key(r), []).append(r)
+    ov_n = collections.Counter()
+    out1b = []
+    for r in out1:
+        a = auth.get((r["page_path"], r["layer_id"]), [])
+        d = [x for x in a if x["author_label"] != "黒消し"]
+        ov_n["作者の札なし" if not a else "作者の札が黒消し" if not d else "作者の札が違う → 例外"] += 1
+        out1b.append({**r, "author_override": d[0]["author_label"] if d else "",
+                      "author_override_src": f"作者の札 {d[0]['item_id']}(一言「{d[0]['comment']}」)" if d else "",
+                      "label_effective": d[0]["author_label"] if d else r["label"]})
+        if len(d) > 1:
+            bad["1層に食い違う作者の札が複数"] += 1
+    print("    (1) v2 例外の印(作者の札が勝つ。写しからの札は作者が見ていないので使わない): "
+          + " / ".join(f"{a} {b:,}" for a, b in ov_n.most_common()))
+    for r in out1b:
+        if r["author_override"]:
+            print(f"        例外: 層 {r['layer_id']}・{r['author_override_src']}")
+    if +bad:
+        return 1
+    wr(OUT_NAME_V2, out1b, list(out1b[0]))
+    print(f"    → {OUT_NAME} / {OUT_NAME_V2} / {Q_IN}(置いたまま)/ {OUT_COPY}。0 違い")
     print("    但し書き: (2)(3) は群に寄せて引いた札。黒消しの数を名前の外の割合として引用しない。名前 effect の札の表とは足さない")
     return 0
 
