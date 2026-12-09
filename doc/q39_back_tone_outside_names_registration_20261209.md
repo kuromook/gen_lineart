@@ -65,3 +65,6 @@
 - **問いの前に外した行: 0**(白一色・切れ端が無い。非表示の1層は外さず、作者が「使っていない層」を選べる)
 - **IC1: 30行とも頁と層の画が同じ大きさ**
 - 表: `data/frames/q39_hearing/questions.json`(30行、id 中立 q39_r01〜、種 20261211、群は `arm_log.json` にだけ)、器具 `tools/exclusion/q39_hearing.py`。層の画の説明に「クリッピングの層も切り抜かずに層全体を出している」と書いた
+
+## 追補3(2026-12-10、作者に渡す)
+- **ユーザー(AskUserQuestion の答え)「作者に渡してよい (Recommended)」** → 30行を LAN で開いた(port 8772)。答え `data/frames/q39_hearing/q39_back_tone_outside_names_20261209_answers.jsonl`
