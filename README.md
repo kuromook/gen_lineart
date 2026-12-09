@@ -156,7 +156,7 @@ leakage のあった時期の高い f1(旧 `shape1` / `std15` 系)は**採用基
 
 ## 環境
 
-- Ubuntu 22.04 / RTX 3060 (12GB) / CUDA 12.8 / Python 3.10
+- Ubuntu 22.04 / RTX 3060 (12GB) / CUDA 12.6 (torch 2.14.1+cu126) / Python 3.12
 
 ```bash
 pip install torch torchvision pillow opencv-python
