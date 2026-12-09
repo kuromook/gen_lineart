@@ -12,6 +12,9 @@
     **census の表は母集団を落とさず全部載せ、印の列を付ける**(恒久除外の頁・写しの遅い方・名前の裁定 v2・作者の札の在る層)。
     Q の母集団(それらを落とし、Q39 の作者の札の層は残す)に絞った数を Q の一覧(205層、sha256 先頭 6d3522f1752e0633)と照らす
 
+**v2**(Track Q の頼み 12-10): `label_effective`・`label_effective_src` を足す。作者の札(Q39・名前 effect・Q35〜Q38)が在れば
+    その区分(`author_class_v2`)が勝つ、無ければ 背面処理(推測)。v1 は残す(規律10)。下地がフォルダーの層は定義の外のまま
+
 **但し書き**: 作者の20行で 16/20 = 80%(棒ちょうど)、背面処理のベタを含めると 20/20(区分の決定の後の読み)/
 新(2020〜)は4行しか確かめていない(3/4)/ 登録の前に名前の裁定の層を見て引いた線 / .lip は画素が無いので対象外 /
 覗きの群 10行に背面処理 0。名前の裁定の表とは別の列で、足さない。
@@ -43,6 +46,7 @@ OTHER_LABELS = [os.path.join(ROOT, "data", "census_full", "q31", "q_effect_autho
                 os.path.join(ROOT, "data", "census_full", "q35", "q35_author_labels_20261207.csv"),
                 os.path.join(D, "kk_author_labels_q36_q38_20261209.csv")]
 OUT = os.path.join(D, "back_proc_s1_guess_layers_20261210.csv")
+OUT_V2 = os.path.join(D, "back_proc_s1_guess_layers_v2_20261210.csv")
 T_BASE_WHITE, T_BLACK, T_FRAC = 0.9, 0.9, 0.02
 
 
@@ -168,7 +172,20 @@ def main() -> int:
     hits.sort(key=lambda h: (h["page_path"], h["layer_id"]))
     with open(OUT, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(hits[0])); w.writeheader(); w.writerows(hits)
-    print(f"    → {OUT}({len(hits):,} 行、非公開)/ {LAB}(置いたまま)。0 違い")
+    # v2(Track Q の頼み 12-10、規則はユーザー 12-09「ok」の 作者の札 > 裁定・推測): 作者の札が在れば label_effective はその区分
+    labs = {key(r): r for r in lab}
+    labs.update(other)
+    hv2, eff = [], collections.Counter()
+    for h in hits:
+        a = labs.get((h["page_path"], h["layer_id"]))
+        e = (a["author_class_v2"] or a["author_label"]) if a else "背面処理(推測)"
+        src = f"作者の札 {a['item_id']}" if a else "推測 S1"
+        hv2.append({**h, "label_effective": e, "label_effective_src": src})
+        eff[(e, "作者" if a else "推測")] += 1
+    print("    v2 label_effective: " + " / ".join(f"{a}({b}) {n:,}" for (a, b), n in eff.most_common()))
+    with open(OUT_V2, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(hv2[0])); w.writeheader(); w.writerows(hv2)
+    print(f"    → {OUT}({len(hits):,} 行、非公開)/ {OUT_V2}(v2、v1 は残す)/ {LAB}(置いたまま)。0 違い")
     return 0
 
 
