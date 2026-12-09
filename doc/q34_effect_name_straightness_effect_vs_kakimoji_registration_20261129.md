@@ -88,3 +88,4 @@
 
 ## 追補6(2026-12-10、札を census へ。渡し漏れ)
 - 結果の後に作者の答え 20行を census に渡していなかった。ユーザー「1 を済ませてから 2 に進む」→ `note_q_census_q34_author_labels_20261210.md`(器具 `tools/exclusion/q34_labels_for_census.py`、sha 58ab8c5f93041a53)
+- census(07:33): 名前 effect の札の表 v2 = v1 83 + Q34 20 + 写し 6 = 109行
