@@ -13,6 +13,8 @@
 恒久除外の頁は落とさず `excluded_page` で印を付ける。写しの組の遅い方は名前で引くので写しは作らない。
 
 出力 `data/census_full/kk/back_tone_name_rule_layers_20261209.csv`(非公開)
+**v2**(ユーザー 12-09「テキストの層は外す」、Q の頼み `note_q_census_back_tone_exclude_text_20261209.md`):
+2 のフォルダーの直下から種類 `text`(`v_layer_kind`)の層も除く → `back_tone_name_rule_layers_v2_20261209.csv`。v1 は残す
 
     ./venv/bin/python tools/census/back_tone_name_rule_20261209.py
 """
@@ -27,6 +29,7 @@ import exclusions  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "census_full", "kk", "back_tone_name_rule_layers_20261209.csv")
+OUT_V2 = os.path.join(ROOT, "data", "census_full", "kk", "back_tone_name_rule_layers_v2_20261209.csv")
 NAMES = ("おどろ1114", "おどろ1136", "おどろ1135", "おどろ515", "おどろ513", "マーブル DE361", "トローン1024")
 FOLDER = "背面処理"
 DROP_IN_FOLDER = ("乳首グラデ", "キャラ線画")
@@ -93,6 +96,22 @@ def main() -> int:
     with open(OUT, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     print(f"    → {OUT}({len(out):,} 行、非公開)")
+    # v2(ユーザー 12-09「テキストの層は外す」): フォルダーの直下の層から種類 text も除く。v1 は残す(規律10)
+    out2, drop2 = [], collections.Counter()
+    for r in out:
+        if "フォルダー" in r["rule"] and r["v_layer_kind"] == "text":
+            if r["rule"] == "フォルダー":
+                drop2["2: 種類 text(行を落とした)"] += 1
+                continue
+            drop2["2: 種類 text(名前にも当たるので名前だけで残した)"] += 1
+            r = {**r, "rule": "名前"}
+        out2.append(r)
+    print(f"    v2: 層 {len(out2):,} / 頁 {len({r['page_path'] for r in out2}):,}  規則: "
+          + " / ".join(f"{a} {b:,}" for a, b in collections.Counter(r["rule"] for r in out2).most_common())
+          + "  / 落とした: " + (" / ".join(f"{a} {b}" for a, b in drop2.items()) or "0"))
+    with open(OUT_V2, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(out2[0])); w.writeheader(); w.writerows(out2)
+    print(f"    → {OUT_V2}({len(out2):,} 行、非公開。v1 は残した)")
     return 0
 
 
