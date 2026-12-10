@@ -287,5 +287,5 @@
   - その他「線」1(f15 4th、墨の塗り = `ink_fill_name_guess` の層が線だった。名前の推しの外れ)
   - 分からない 1(f18 ako3B ベタ 944,071)
 - 読み: 「陰影」の 8面は**面として過不足なく切れているかを判定できていない**(判定保留)。棒に届かなかったことと、半分近くが別の問い(陰影か面か)に答えられたことを両方書く。陰影と面を分けるのは R の持ち分(ユーザー 12-03)
-- 12-10 ユーザー「ｙ」: 面の表 v1 `data/pc16/face_table_v1_20261210.jsonl`(563,220行、sha256 4d4dbf69…、作者の答え 20行・中身が同じ組の印つき)を census へ、作者の答え(陰影 9)を R へ、名前の推しの外れ(f15 = 線)を census へ。便 `note_pc_r_census_faces_v1_and_shade_answers_20261210.md`
+- 12-10 ユーザー「ｙ」: 面の表 v1 `data/pc16/face_table_v1_20261210.jsonl`(563,220行、sha256 4d4dbf69…、作者の答え 20行・中身が同じ組の印つき)を census へ、作者の答え(陰影 9 と書いた —— 正しくは 8、下の訂正)を R へ、名前の推しの外れ(f15 = 線)を census へ。便 `note_pc_r_census_faces_v1_and_shade_answers_20261210.md`
 - 12-10 census の受領(`reply_pc_r_faces_v1_received_20261210.md`): 面の表 v1 を sha 一致で置いた(未統合)。中身が同じ組は census の v1 でも同じ組(cs00942)、新しい方 = comics4 で一致。**陰影は 9 でなく 8**(PC の数え違い。○ 9・陰影 8・割れ 1・線 1・分からない 1 = 20)。便 `note_pc_r_census_faces_v1_and_shade_answers_20261210.md` の「9」は誤り、R が使うのは 8面
