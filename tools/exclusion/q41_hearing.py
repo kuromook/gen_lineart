@@ -3,14 +3,17 @@ id 中立 q41_r01..、並びは乱数(種 20261212)、群は arm_log.json にだ
 import csv, json, os, random, numpy as np, cv2, collections
 OUT = "data/frames/q41_hearing/"; PC = "../lineart-panel-cut/"
 os.makedirs(OUT + "img", exist_ok=True)
-rows = list(csv.DictReader(open("data/q41/q41_draw30_20261210.csv")))
+rows = list(csv.DictReader(open("data/q41/q41_draw30_v2_20261210.csv")))
 random.Random(20261212).shuffle(rows)
 items = []
 for i, r in enumerate(rows, 1):
     rid = f"q41_r{i:02d}"; r["id"] = rid
     L = cv2.imread(r["layer_img"]); Pg = cv2.imread(r["layer_img"].replace("_layer.png", "_page.png"))
     assert L.shape == Pg.shape, rid
-    M = cv2.resize(cv2.imread(PC + r["mask_file"], cv2.IMREAD_GRAYSCALE), (L.shape[1], L.shape[0]), interpolation=cv2.INTER_AREA) >= 128
+    M0 = cv2.imread(PC + r["mask_file"], cv2.IMREAD_GRAYSCALE); bx0, by0, bx1, by1 = json.loads(r["bbox"])
+    sub = (M0[by0:by1 + 1, bx0:bx1 + 1] >= 128).astype(np.uint8); n, lab_, st, _ = cv2.connectedComponentsWithStats(sub, connectivity=8)
+    j = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])); full = np.zeros(M0.shape, np.uint8); full[by0:by1 + 1, bx0:bx1 + 1] = (lab_ == j) * 255
+    M = cv2.resize(full, (L.shape[1], L.shape[0]), interpolation=cv2.INTER_AREA) >= 128  # 追補1: 行のコマ = bbox の中の最大の連結成分
     ys, xs = np.nonzero(M); pad = 8
     y0, y1, x0, x1 = max(ys.min() - pad, 0), min(ys.max() + pad + 1, L.shape[0]), max(xs.min() - pad, 0), min(xs.max() + pad + 1, L.shape[1])
     lc = L.copy(); lc[~M] = 255
