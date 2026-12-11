@@ -2,7 +2,7 @@
 """**名前 effect の層の画の発注の一覧(頁 + 層)を census の表と照らす**(Q43 の画の発注から。Q40 は手で照らした形を器具にした)。
 
 点検(食い違いは止まる): 鍵の重複 / 頁の行と層の行が対になる(q ごとに頁 1・層 1、同じ頁)/ 層が名前 effect の層の一覧(Q31)に在る /
-作者の札の表(名前 effect v3・Q41・Q35・Q36〜Q39)に無い / 恒久除外 0 / 写しの組の遅い方 0 / 中身が同じ頁 v1 の古い方 0 /
+作者の札の表(名前 effect v3・Q41・層 × コマ v2(Q43)・Q35・Q36〜Q39)に無い / 恒久除外 0 / 写しの組の遅い方 0 / 中身が同じ頁 v1 の古い方 0 /
 census の画素の表に在りラスタ(描いた)・描いた画素 > 0 / 頁が .clip / `--pop` を渡したら層がその一覧に在る。
 印字(止まらない): 非表示(自身か祖先)・自身のマスク・クリッピングの層の数。
 
@@ -23,6 +23,7 @@ F = os.path.join(ROOT, "data", "census_full")
 Q31 = os.path.join(ROOT, "outbox", "q31_effect_layers_a3r_order_20261125.csv")
 LABELS = [os.path.join(F, "q31", "q_effect_author_labels_v3_20261210.csv"),
           os.path.join(F, "q31", "q41_author_panel_labels_20261210.csv"),
+          os.path.join(F, "q31", "q_effect_author_panel_labels_v2_20261211.csv"),  # Q41 + Q43
           os.path.join(F, "q35", "q35_author_labels_20261207.csv"),
           os.path.join(F, "kk", "kk_author_labels_q36_q38_20261209.csv"),
           os.path.join(F, "kk", "q39_author_labels_20261210.csv")]
