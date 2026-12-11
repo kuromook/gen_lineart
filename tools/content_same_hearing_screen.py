@@ -18,6 +18,9 @@ import io
 import json
 import os
 
+import numpy as np
+from PIL import Image
+
 SRC = "data/census/content_same_hearing_20261210"
 IMG = f"{SRC}/content_same_hearing_images_20261210"
 OUT = "data/content_same_hearing_screen_20261210"
@@ -35,6 +38,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     parts = {"門": [], "同点": []}
     missing = collections.Counter()
+    blanks = collections.Counter()  # 白一色の画のある組(12-11 ユーザー「画面が見えない」→ 1問目が白だった。後ろへ回す)
     for item in sorted(rows):
         b = by[item]
         part = b["part"]
@@ -61,7 +65,11 @@ def main():
             note += "。頁は a・b の2つ(c・d は選ばない)"
         elif part == "同点" and len(imgs) == 3:
             note += "。頁は a・b・c の3つ(d は選ばない)"
-        it = {"id": item, "version": "", "note": note, "images": imgs}
+        blank = [im for im in imgs if (np.asarray(Image.open(f"{IMG}/{im['src']}").convert("L")) < 250).sum() == 0]
+        if blank:
+            note += f"。この組の画は {len(blank)} 枚が白一色(合成に見える物が無い。描いた層はあるが白か、見えない層だけ)"
+            blanks[part] += 1
+        it = {"id": item, "version": "", "note": note, "images": imgs, "_blank": bool(blank)}
         if b["png_same"] == "1":
             it["prefill"] = "indistinct"
         parts[part].append(it)
@@ -93,11 +101,12 @@ def main():
     for part, sp in specs.items():
         d = f"{OUT}/{'part1_gate' if part == '門' else 'part2_tiebreak'}"
         os.makedirs(d, exist_ok=True)
-        sp["items"] = parts[part]
+        sp["items"] = sorted(parts[part], key=lambda i: i.pop("_blank"))  # 白一色の組は後ろへ(安定な並べ替え)
         json.dump(sp, io.open(f"{d}/questions.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         n_img = sum(len(i["images"]) for i in parts[part])
         mb = sum(os.path.getsize(f"{IMG}/{im['src']}") for i in parts[part] for im in i["images"]) / 1e6
         print(f"{part}: 問い {len(parts[part])} / 先に埋めた {sum('prefill' in i for i in parts[part])} / 画 {n_img} 枚 {mb:.1f}MB → {d}/questions.json")
+    print("白一色の画のある組(後ろへ回した): " + (", ".join(f"{k} {v}" for k, v in blanks.items()) or "0"))
     print("描けずに出さなかった頁: " + (", ".join(f"{k} {v}" for k, v in missing.items()) or "0"))
 
 
