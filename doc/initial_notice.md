@@ -32,10 +32,10 @@
 
 ## 待っているもの・次の一手
 
-1. **PC18(入れ子のコマ、登録 `doc/pc18_register_nested_panels_20261211.md` 追補4 まで)**: 外側 117 は作者の答えが全部そろった。追補4 の内側 61 の問い `data/pc18/check4/b{1,2,3}/`(器具 `pc18d_inner_rulings.py`)は**作者に渡していない —— 便1 からユーザーの承認を取る**。答えがそろったら追補2・4 の当て方でコマの表 v3(v2 は上書きしない、`v3_rule` の列)→ 面の表を引き直し、前後の数を名前つきで印字 → census へ
+1. **PC18(入れ子のコマ、登録 `doc/pc18_register_nested_panels_20261211.md` 追補4b まで)**: 外側 117 は作者の答えがそろった。内側は写しの古くない方を外して 55(`data/pc18/check4/b{1,2,3}/`、器具 `pc18d_inner_rulings.py`)。**便1(23)を 12-13 に作者へ(画面 8765、答え `data/pc18/pc18d_b1_answers.jsonl`)。便2・3 は1便ずつユーザーの承認**。そろったら追補2・4・4b の当て方でコマの表 v3(v2 は上書きしない)→ 面の表を引き直し、前後の数を名前つきで → census へ。**「keep 空・kept_by 空」は組の外とは限らない(写しの組も入る)** —— `page_file_copies` の `earliest_in_group` と合わせて引く
    - 聞き取りの画面: `../lineart-layer-sort/tools/ui/interview_server.py <q.json> --answers <jsonl> --lan --port 8765`、点検 `verify_answers.py`。止めるのは `ps -eo pid,comm,args` で python に絞って kill(pkill -f は自分に当たる)
-2. **ComicStudio(.cpg)のコマの表**: 基盤の順番 `inbox/note_all_cpg_separation_order_20261212.md`(Q の名前 → 画素 → PC19 → PC の表、.clip と別の表)。PC19(HKR のコマ枠は線画の層の中 16/20)は済んだ。**PC20(HKR の線画からコマ枠を分ける。直線 + Q の R5、断ち切りは画布の縁で閉じる、フキダシの線を外す、作者 20 で棒を先に)は案だけ —— ユーザーの決定待ち**
-3. **bakugi(2023〜2024c、468頁)**: census には在るがコマの表は 0。範囲に入れるかユーザーの決定待ち。extract4game が自分でプレビューから試す(12-13、こちらは何も始めていない)。**extract4game は企画の外・法体系の外**(ユーザー 12-13)—— 表・画を渡すかは毎回ユーザーに聞く
+2. **ComicStudio(.cpg)のコマの表**: 基盤の順番 `inbox/note_all_cpg_separation_order_20261212.md`。PC19 済み。**PC20 は登録済み・器具はまだ**(`doc/pc20_register_hkr_frames_from_lineart_20261213.md`、ユーザー 12-13「すすむ」)—— 開発は PC19 の 20頁だけ、棒は見ていない 20頁
+3. **bakugi(PC21、`doc/pc21_register_bakugi_scope_20261213.md`、ユーザー 12-13「扱う」)**: 母集団 594(写しの規則で 1,486 から)。20頁の画素の発注を census に依頼(`note_pc_census_bakugi_order_20_pages_20261213.md`、抽出側への発注はユーザーの承認を census が取る)。届いたら PC19 と同じ形の聞き取り。**extract4game は企画の外・法体系の外**(ユーザー 12-13)—— 表・画を渡すかは毎回ユーザーに聞く
 4. **R の便**: R4・R4d の返事待ち(R が答えと合わせる)。保留の頁の面 b2_22・b2_26 の扱いは R
 
 ## 材料(在りか)
