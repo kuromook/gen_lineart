@@ -10,6 +10,7 @@ LISTS = ["check/pc18_check_list.csv", "check2/pc18b_check_list.csv", "check3/b1/
 ANS = ["pc18_answers", "pc18b_answers", "pc18c_b1_answers", "pc18c_b2_answers", "pc18c_b3_answers"]
 MIXED = {"o112", "o115", "o126", "o221", "o225"}
 EXPECT_OUTERS, EXPECT_INNERS = 20, 61
+COPY_NEWER = {"o109", "n14", "o305"}  # 追補4b: 写しの古くない方(census page_file_copies の earliest_in_group=0)。古い方は m14・o309・o224
 
 
 def main():
@@ -21,6 +22,11 @@ def main():
     sel = sorted(k for k, a in A.items() if k in MIXED or (a["value"] in ("inner_not_panel", "behind") and int(L[k]["n_inner"]) >= 2))
     n_in = sum(int(L[k]["n_inner"]) for k in sel)
     print("外側", len(sel), "内側", n_in, sel); assert (len(sel), n_in) == (EXPECT_OUTERS, EXPECT_INNERS)
+    pf = {r["page_path"]: r for r in csv.DictReader(open(os.path.join(N.ROOT, "../lineart-census/data/census_full/page_file_copies_20261123.csv"), encoding="utf-8-sig"))}
+    newer = {k for k in sel if pf[L[k]["page_path"]]["copy_group"] and pf[L[k]["page_path"]]["earliest_in_group"] == "0"}
+    assert newer == COPY_NEWER, newer
+    sel = [k for k in sel if k not in newer]
+    print("写しの古くない方を外した: 外側", len(newer), "内側", sum(int(L[k]["n_inner"]) for k in newer), "→ 外側", len(sel), "内側", sum(int(L[k]["n_inner"]) for k in sel))
     c = duckdb.connect(); c.execute("attach '%s' as cp (read_only)" % os.path.join(N.ROOT, "../census_db/census_panels.duckdb"))
     _np, _nb, out = N.nests(c)
     outer = collections.defaultdict(list)
@@ -64,13 +70,13 @@ def main():
                 cv2.drawContours(im, edge(N.comp_of(b, cache)), -1, (230, 80, 0), 7)
                 cv2.imwrite(os.path.join(d, "crops", f"{qid}_marked.png"), im)
                 cv2.imwrite(os.path.join(d, "crops", f"{qid}_page.png"), img)
-                items.append({"id": qid, "version": "pc18d_v1", "prefill": pre,
+                items.append({"id": qid, "version": "pc18d_v2", "prefill": pre,
                               "images": [{"src": f"crops/{qid}_marked.png", "caption": "青(太い)= 問うもの、赤 = 外側のコマ、灰 = 同じ外側の中の他のもの", "target": True},
                                          {"src": f"crops/{qid}_page.png", "caption": "頁(印なし)"}]})
                 lst.append(dict(id=qid, outer_id=k, outer_answer=A[k]["value"], prefill=pre, page_path=key[0],
                                 outer_layer_id=key[1], outer_comp_idx=key[2], inner_layer_id=b["layer_id"], inner_comp_idx=b["comp_idx"],
                                 work=r["work"], mixed_comment=k in MIXED))
-        q = dict(base, interview_id=f"pc18d_inner_rulings_b{bi}_20261213", page_title=f"大きいコマの中のもの 1つずつ({bi}/{len(batches)})",
+        q = dict(base, interview_id=f"pc18d_inner_rulings_b{bi}_v2_20261213", page_title=f"大きいコマの中のもの 1つずつ({bi}/{len(batches)})",
                  question="青(太い線)で囲ったものはコマですか?", unit="青で囲ったもの1つ(同じ赤の中の他のものは灰)",
                  decides="コマの表 v3 で、この青をコマとして残すか外すかを決める(答えがそのまま表になる)。初期値は前に答えてもらった赤の答えから。違えば押し直してください",
                  choices=[{"value": "panel", "label": "コマ", "help": ""},
