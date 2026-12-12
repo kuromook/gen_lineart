@@ -332,3 +332,5 @@
 - ユーザー 12-12「HKRと戦国アリスの情報をcensus に登録するよう連絡して」→ 便 `note_pc_census_register_hkr_sengokualice_20261212.md`(在りかと数: HKR Web PSD 56・HKR2010 ComicStudio 書き出し PNG 58・HKR .clip 56(Windows、未見)・戦国アリス PSD 1bit 148。登録の仕方・版の対応は census)。起こした
 - ユーザー 12-12「extract4game の手法は、コマが直接線画原稿に描かれていて分離が必要なものに役に立つと思われる」(線画と一体の枠の頁でコマを推す道具の候補。使い方は未定)
 - census の返事 12-12(`reply_census_pc_external_pages_20261212.md`): 別の表 `data/census_full/external/external_pages_v1_20261212.csv`(524ファイル、非公開、画素は読まず頭だけ)に載せた。母集団 9,653頁には入れていない(入れるかはユーザーに聞く)。集合名 `w1_*` `w2_*`。構造 DB と sha が同じファイル 0。HKR の Web 用 56・原寸 58・Windows .clip 56 の版の対応は未定(作者に聞く)
+- **訂正 12-12**: 上の「HKR・戦国アリスは census に 0頁」は manuscripts.duckdb(.clip・.lip)と panels_v2 だけを見た数。**ComicStudio の表(LS/census の cs_v3、母集団の外、4,852頁 読めた)に HKR2010ebook の .cpg 58頁、戦国アリス 2012 490・pending\WEBCOMIC 430** が在る。extract4game の書き出しとの対応は確かめていない。census へ訂正の便 `note_pc_census_hkr_is_in_cs_v3_20261212.md`、起こした。extract4game には census の判断の後に伝える
+- cs_v3 の層名で「コマ」「枠」を含むのは 3,907頁・6,818層(.cra 3,953 / .clf 2,862)。HKR は「外枠」.clf と「断ち落とし枠(白)」.cra だけ —— コマ枠が線画と一体の候補。ComicStudio のコマの表は無い(panels_v2 は .clip だけ、2,288頁)
