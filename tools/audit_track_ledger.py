@@ -623,6 +623,26 @@ def log_findings(text, name, days, today):
     return out
 
 
+LOG_LAG_DAYS = 7
+ANY_HEADING = re.compile(r"^#{1,4} .*$", re.M)
+
+
+def log_lag(text, own):
+    """Days between the newest date in any work_log heading and the last own commit."""
+    if own is None:
+        return None
+    dates = []
+    for line in ANY_HEADING.findall(text):
+        for d in HEADING_DATE.findall(line):
+            try:
+                dates.append(datetime.strptime(d, "%Y-%m-%d").date())
+            except ValueError:
+                pass
+    if not dates:
+        return None
+    return (own.date() - max(dates)).days
+
+
 def notice_senders(head):
     """Directory names a notice identifies itself with, best source first.
 
@@ -958,6 +978,16 @@ def main():
                 findings.extend(
                     log_findings(log_text, name, args.log_days, now.date())
                 )
+                # 13: a log that stopped while the branch kept committing. The
+                # handoff then lags the work and the next session starts a month
+                # back (census, 2026-12-13: log stopped 11-11, 318 commits after).
+                stale_log = log_lag(log_text, own)
+                if stale_log is not None and stale_log > LOG_LAG_DAYS:
+                    findings.append(
+                        f"`{name}`'s work_log last dated heading is {stale_log}d older "
+                        f"than its last own commit -- the record stopped while the work "
+                        f"went on; the handoff is likely stale too"
+                    )
 
         # 13: a running track whose briefing has no ordinance section. The form was
         # adopted on 2026-10-30 (`doc/ordinance_spec.md`), and the SessionStart hook

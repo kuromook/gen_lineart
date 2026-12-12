@@ -277,3 +277,8 @@
   - #5 条例12 は相手の一覧を写さず、基本法 §4 を指す
   - 条例7 はスキル `author-hearing` と UI 指針 §5-3 を指す
 - 新しいスキル7本と基本法は、再起動の後にユーザーに確かめてから `foundation` を取り込む
+
+## 2026-12-13(再起動の後)
+- 受信箱を前回の確認(12-13 04:56 の決定の便)から見た。新着は追補 `note_all_law_amendment_l_addendum_20261213.md`(L の案5件、基本法 §5 の1行とスキル2本)。**LS の条例に当てるものは無い**。決まった LS 案 #4・#5・条例7 は `2c0a7835` で当たり済み
+- ユーザーの指示で `foundation` `d8a4dcc` から取り込んだ: `CLAUDE.md`・`.gitignore`(`.claude/skills/` を追跡)・`tools/audit_track_ledger.py`(点検13)とスキル10本。`catch_up.py` で法のファイルは全部「同じ」、`check_public_artifacts.py` は表に無い 0 件
+- 条例7 から「スキルは取り込みの後に届く」(一回きり)を落とした

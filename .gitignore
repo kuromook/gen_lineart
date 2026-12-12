@@ -6,11 +6,12 @@ __pycache__/
 venv
 # `.claude/*` without the trailing-slash form on purpose: `.claude/` excludes the
 # directory wholesale and git never reconsiders the negations inside it (same family
-# as the `venv` note above). Only `settings.json` is tracked -- it carries the hooks,
-# so the law's enforcement arm travels with the branch. `settings.local.json` holds
+# as the `venv` note above). Only `settings.json` and `skills/` are tracked -- the hooks
+# and the conditionality rules (user 2026-12-09: 条件規則 = skills) travel with the branch. `settings.local.json` holds
 # this machine's permissions and stays ignored.
 .claude/*
 !.claude/settings.json
+!.claude/skills/
 
 checkpoints/*
 !checkpoints/README.md
