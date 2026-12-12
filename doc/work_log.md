@@ -366,3 +366,9 @@
 - 読み: HKR のコマ枠は線画の層に描き込まれている(16/20)。手前のコマが「キャラ線画のコピー」の層に分かれる頁が在る(2)。page0054 は漫画の頁ではない(census の札の候補)
 - 12-12 ユーザー「渡して」→ PC18 便2(26)を LAN の画面(8765)へ。答え `data/pc18/pc18c_b2_answers.jsonl`
 - 12-12 R4 第2便 30面の切り出し → `data/pc17/r4_batch2_crops/`(SHA256SUMS e8b78b01…、30面とも面積一致)。保留の頁の面 2(b2_22・b2_26)。返事 `reply_pc_r4_batch2_crops_delivered_20261212.md`(R、写し census)
+
+## 2026-12-12 R4d 縁の列 2つを60面に(R の発注)
+- R `note_pc_r4d_edge_columns_order_20261212`(登録 R `prereg_r4d_brush_edge_20261212`、ユーザーの承認 12-12)。一覧 2つの sha は発注どおり
+- 器具 `tools/panel_cut/pc17d_edge_columns.py`(commit d7908f3b)。出力 `data/pc17/r4d_edge_columns/r4d_edge_columns_20261212.csv` sha256 e8ac807d…81bc1、60行
+- 60面とも面積一致、層は全部トーン・ベタのマスク。輪はコマの塊の中だけ(はみ出しは別列で数えた)。fringe は作りの上で「輪の中の ≥128 の割合」と同じ(60/60)と返事に書いた
+- 答えは見ていない。返事 `reply_pc_r4d_edge_columns_delivered_20261212.md`(R・写し census、返事なので起こさない)
