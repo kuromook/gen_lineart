@@ -2,7 +2,8 @@
 """**census の母集団の外にある原稿のファイルの台帳 v1**(ユーザー 12-12「HKRと戦国アリスの情報をcensus に登録するよう連絡して」、
 Track PC の依頼 `note_pc_census_register_hkr_sengokualice_20261212.md`)。
 
-**母集団(9,653頁)には入れない**(母集団は作者の決定。入れるかは別に聞く)。別の表として置くだけ。
+**母集団(9,653頁、.clip・.lip)には入れない**(母集団は作者の決定。入れるかは別に聞く)。別の表として置くだけ。
+**2作品とも ComicStudio の表(cs_v3)に .cpg で在る**(PC の訂正 12-12)。ここのファイルとの版の対応は決めない(作者に聞く)。
 **画素は読まない** —— ファイルの大きさ・sha256 と、ファイルの頭(PSD の 26 バイトの頭・PNG の IHDR)の幅・高さ・色の段だけ。
 - 在りか: 別の作業木 `~/code/extract4game/data/`(git の外)。Windows 側の .clip(56、在りかは extract セッションの言)は見ていない
 - 印字: 集合ごとのファイルの数・大きさの計・幅 × 高さ・色の段の種類、集合の中と間の sha256 の重なり、census の構造 DB の頁の sha との重なり、
@@ -34,6 +35,7 @@ SETS = [
     ("w2_png_third", "sengokuAlice", "sengokuAlice", "PSD の PNG 1/3"),
 ]
 OUT = os.path.join(ROOT, "data", "census_full", "external", "external_pages_v1_20261212.csv")
+CS3 = os.path.join(ROOT, "data", "census_full", "cs_v3", "comicstudio_v3_layers_PRIVATE_v2_20261129.csv")
 
 
 def head(p):
@@ -82,6 +84,15 @@ def main() -> int:
     hit = sum(r["sha256"] in dbs for r in rows)
     print(f"    構造 DB の file_hashes: {len(dbs):,} 種の sha(拡張子 {dict(exts)})")
     print(f"    構造 DB の頁と sha が同じファイル: {hit}")
+    # ComicStudio の表(cs_v3、.cpg)の側(PC の訂正 12-12: 2作品とも .cpg で在る)。路の作品のフォルダーで引くだけ —— 版の対応は決めない
+    cs = collections.defaultdict(set)
+    for r in csv.DictReader(open(CS3, encoding="utf-8-sig")):
+        p = r["cpg_path"]
+        for work, key in (("HKR", "\\hkr"), ("sengokuAlice", "\\戦国アリス\\")):
+            if key in p.lower():
+                cs[(work, "\\".join(p.split("\\")[2:4]))].add(p)
+    for (work, f), v in sorted(cs.items()):
+        print(f"    ComicStudio の表(cs_v3)の .cpg: {work} {f} {len(v)} 頁")
     for a, b in (("w1_web_psd", "w1_web_png"), ("w1_cs_png_full", "w1_cs_png_third"), ("w1_web_psd", "w1_cs_png_full"), ("w2_psd", "w2_png_third")):
         na, nb = {r["num"] for r in by[a]}, {r["num"] for r in by[b]}
         print(f"    番号: {a} {len(na)} / {b} {len(nb)} / 両方 {len(na & nb)}(番号がそろうことは同じ頁を意味しない)")
