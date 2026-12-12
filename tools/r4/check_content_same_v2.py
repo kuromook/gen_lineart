@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """R が使った頁・使う頁を census の中身が同じ頁の列 v2 に当てる(基盤 用語集 §8b、census 12-12)。走らせる前に commit する。
 読むだけ。判定は動かさない。前後の数を名前を付けて印字する(規律10)
-暫定(〜12-12): R は年をまたいだ同じ頁の組で「先に使った方を残す」(r3c_15 を残し r3s2_14 を外した)
+暫定(〜12-12): R は年をまたいだ同じ頁の組で「先に使った方を残す」(r3s2_14 を残し r3c_15 を判定から外した)
 v2: keep=1 残す / keep=0 外す / kept_by が在って keep が空 = 保留 / 両方空 = 組の外
 出力: 標準出力 → data/census/r4_20261211/content_same_v2_check_20261212.txt
 """
@@ -71,7 +71,7 @@ def main():
             print("  組 %s(大きさ %s): %s" % (g, groups[g][0]["content_group_size"], sorted(m)))
             print("    組の keep=1:", [r["page_path"] for r in groups[g] if r["keep"] == "1"])
     print("\n## 前後(名前を付けて)")
-    print("  暫定(R の「先に使った方を残す」): r3c_15 を残し r3s2_14 を外した")
+    print("  暫定(R の「先に使った方を残す」): 先に使った r3s2_14(段2)を残し、後の r3c_15 を判定から外した(R3c 追補1)")
     for pid, path in (("r3c_15", r"F:\manuscripts\2018\toramusume1\illust20172.clip"),
                       ("r3s2_14", r"F:\manuscripts\2018\toramusume2\2\page0003.clip")):
         r = v2.get(path)
