@@ -4,7 +4,7 @@
 出力: data/census/r4_20261211/questions_r4.json
 使い方: ./venv/bin/python tools/r4/build_r4_hearing.py
 """
-import csv, hashlib, json, os, shutil
+import argparse, csv, hashlib, json, os, shutil
 
 SRC = "../lineart-panel-cut/data/pc17/r4_batch1_crops"
 SUMS_SHA = "fa016d350c29ac4da9aeaf1fdfdb490648e1e5d71ca821655b4ee54183c82734"
@@ -19,7 +19,19 @@ def sha(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 
 
+B = {1: dict(src=SRC, sums=SUMS_SHA, list=LIST, list_sha=LIST_SHA, held=set()),
+     2: dict(src="../lineart-panel-cut/data/pc17/r4_batch2_crops",
+             sums="e8b78b01971d9889824ce1df8c615730d5d2b1bbc560ffbb64bae60ea71abbe4",
+             list="data/census/r4_20261211/r4_faces_batch2.csv",
+             list_sha="d62597a7e12c16c8244ea621ddc4b3d12cc979de3f3a9c1aead65c3a2952ae1d", held={"b2_22", "b2_26"})}
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--batch", type=int, default=1)
+    a = ap.parse_args()
+    c = B[a.batch]
+    SRC, SUMS_SHA, LIST, LIST_SHA = c["src"], c["sums"], c["list"], c["list_sha"]
     assert sha(SRC + "/SHA256SUMS") == SUMS_SHA
     assert sha(LIST) == LIST_SHA
     sums = {}
@@ -41,10 +53,10 @@ def main():
             if tgt:
                 im["target"] = True
             ims.append(im)
-        items.append({"id": i, "version": "r4_b1", "note": "層の種類: " + KIND[r["fill_kind"]], "images": ims})
+        items.append({"id": i, "version": "r4_b%d" % a.batch, "note": "層の種類: " + KIND[r["fill_kind"]], "images": ims})
     q = {
-        "interview_id": "r4_shade_vs_face_20261211",
-        "page_title": "塗りの所は陰影か面か 30",
+        "interview_id": "r4_shade_vs_face_20261211" if a.batch == 1 else "r4_shade_vs_face_b%d" % a.batch,
+        "page_title": "塗りの所は陰影か面か 30" + ("" if a.batch == 1 else "(第%d便)" % a.batch),
         "question": "青で囲った所の灰(トーン・ベタ)は、何を表していますか?",
         "unit": "青で囲った所 = このコマの中の、1つの層の塗りのひとまとまり",
         "decides": "陰影と面を分ける正解ラベルになる(この便は数を数えるだけで、判定はしない)",
@@ -57,9 +69,10 @@ def main():
         ],  # 「分からない」は画面の部品が自動で足す
         "items": items,
     }
-    p = OUT + "/questions_r4.json"
+    p = OUT + ("/questions_r4.json" if a.batch == 1 else "/questions_r4_b%d.json" % a.batch)
     json.dump(q, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("問い %d・画 %d 枚。入れ子の外側のコマの面(PC の但し書き): %s" % (len(items), 3 * len(items), sorted(NESTED)))
+    print("問い %d・画 %d 枚。入れ子の外側のコマの面(PC の但し書き): %s" % (len(items), 3 * len(items), sorted(NESTED) if a.batch == 1 else "(第1便だけ)"))
+    print("保留の頁の面:", sorted(c["held"]))
     print("sha256", p, sha(p))
 
 
