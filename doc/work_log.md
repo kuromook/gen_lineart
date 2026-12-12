@@ -248,3 +248,10 @@
 - `reply_census_all_content_same_pages_v2_20261212.md`(全 track 宛)。v2 の頁: keep=1 120 / keep=0 851 / 保留(keep 空)44。v1 は書き換えなし
 - LS への効き: **引き直すものは無い。** a は頁を畳まない(写しにも同じ札)ので a の版の数は動かない。12-10 以降 LS は標本を引いておらず、暫定の「片方を外す」を当てた便も無い
 - 次に `.clip`/`.lip`/`.cpg` から標本を引く便では、v2 の `keep` を使う(census に写しを頼む)。保留 44頁の扱いはその便の登録で決め、前後の数を印字する
+
+## 2026-12-12 どれが原稿データかの聞き取りの画面(census の依頼)
+- 材料 `data/census/manuscript_version_hearing_images_20261212/`(sha 63 OK)。器具 `tools/manuscript_version_hearing_screen.py`
+- 30問・62頁。添えたもの: 年代札・画布 px・描いた層数・塗らなかったもの。出していないもの: marks・stratum(機械の推し)・路
+- 白紙の注あり・なしの2通りを作った(白紙に近い頁 14 = 納品と同じ)。画が同じ 2組は先に埋めていない(census・ユーザーに問う)
+- census へ `reply_census_ls_manuscript_version_hearing_screen_20261212.md`(写し 基盤)。作者に渡すのはユーザーの承認の後
+- 同じ日の写し: census の .cpg 58頁の画素の便(PC・Q・R 宛、LS は写し)・その訂正(.clf はフォルダー)。LS に頼みは無い
