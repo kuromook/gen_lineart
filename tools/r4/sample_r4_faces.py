@@ -2,11 +2,12 @@
 """R4 第1便の30面を引く(登録 config/prereg_r4_shade_vs_face_20261210.md)。走らせる前に commit する。
 PC の面の表 v1 の行を選ぶだけ(新しい列は作らない)。門ごとに落とした数を理由別に印字(規律9)
 門: 1 面積 >= 6000 / 2 中身が同じ組の古い方 pc3f_11 / 3 塗りの種類 トーン・ベタだけ(墨の塗り = 名前の推しを外す)/ 4 PC16 で作者に見せた20面
-引き方: より前 21・2023b 以降 9、1頁から2面まで、seed 20261210。足りなければ足りないまま
+引き方: より前 21・2023b 以降 9、1頁から2面まで、seed 20261210(第1便)。足りなければ足りないまま
+第2便以降: --batch N --seed S。門5 = 前の便で引いた面を外す。id は bN_NN
 出力: data/census/r4_20261211/r4_faces_batch1.csv(と sha256 の印字)
 使い方: ./venv/bin/python tools/r4/sample_r4_faces.py | tee data/census/r4_20261211/r4_sample_log.txt
 """
-import collections, csv, hashlib, json, os, random
+import argparse, collections, csv, hashlib, json, os, random
 
 SRC = "../lineart-panel-cut/data/pc16/face_table_v1_20261210.jsonl"
 SRC_SHA = "4d4dbf693368ba04031a00e9df55d66db06e94c182a467bf3816148e5940d2b1"
@@ -32,6 +33,14 @@ def key(r):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--batch", type=int, default=1)
+    ap.add_argument("--seed", type=int, default=SEED)
+    a = ap.parse_args()
+    prev = set()  # 前の便で引いた面(門5)
+    for b in range(1, a.batch):
+        for r in csv.DictReader(open(OUTD + "/r4_faces_batch%d.csv" % b, encoding="utf-8")):
+            prev.add((r["pc_page_id"], int(r["layer_id"]), int(r["panel_layer_id"]), int(r["panel_comp_idx"]), int(r["comp_idx"])))
     assert sha(SRC) == SRC_SHA, "面の表の sha がちがう"
     print("面の表 v1 sha256 一致:", SRC_SHA)
     shown = set()
@@ -56,6 +65,9 @@ def main():
             drop["4 PC16 で作者に見せた面"] += 1
             hit_shown += 1
             continue
+        if key(r) in prev:
+            drop["5 前の便で引いた面"] += 1
+            continue
         pool[r["era"]].append(r)
     print("行 %d。門で落とした(理由別): %s" % (n_all, dict(sorted(drop.items()))))
     # 見せた20面のうち墨の塗り1面(f15)は門3で先に落ちる
@@ -64,7 +76,8 @@ def main():
         c = collections.Counter(r["fill_kind"] for r in pool[era])
         print("  母集団 %s: 面 %d(%s)・頁 %d・作品 %d" % (era, len(pool[era]), dict(c), len({r["pc_page_id"] for r in pool[era]}),
                                                len({r["work"] for r in pool[era]})))
-    rng = random.Random(SEED)
+    print("便 %d・seed %d" % (a.batch, a.seed))
+    rng = random.Random(a.seed)
     out = []
     for era, n in WANT.items():
         P = sorted(pool[era], key=key)
@@ -80,14 +93,14 @@ def main():
         print("引いた %s: %d / %d(頁 %d)" % (era, len(got), n, len(per)))
         out += got
     os.makedirs(OUTD, exist_ok=True)
-    p = OUTD + "/r4_faces_batch1.csv"
+    p = OUTD + "/r4_faces_batch%d.csv" % a.batch
     cols = ["id", "pc_page_id", "page_path", "era", "work", "fill_kind", "layer_id", "panel_layer_id", "panel_comp_idx",
             "comp_idx", "area", "bbox", "panel_box_yyxx", "touches_panel_edge", "island_n_panels"]
     with open(p, "w", encoding="utf-8", newline="") as fo:
         w = csv.writer(fo)
         w.writerow(cols)
         for i, r in enumerate(out, 1):
-            w.writerow(["s%02d" % i] + [json.dumps(r[c]) if isinstance(r[c], list) else r[c] for c in cols[1:]])
+            w.writerow([("s%02d" if a.batch == 1 else "b%d_%%02d" % a.batch) % i] + [json.dumps(r[c]) if isinstance(r[c], list) else r[c] for c in cols[1:]])
     print("内訳:", dict(collections.Counter((r["era"], r["fill_kind"]) for r in out)))
     print("作品:", dict(collections.Counter(r["work"] for r in out)))
     print("sha256", p, sha(p))
