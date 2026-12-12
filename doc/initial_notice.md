@@ -35,7 +35,7 @@
 1. **PC18(入れ子のコマ、登録 `doc/pc18_register_nested_panels_20261211.md` 追補4 まで)**: 外側 117 は作者の答えが全部そろった。追補4 の内側 61 の問い `data/pc18/check4/b{1,2,3}/`(器具 `pc18d_inner_rulings.py`)は**作者に渡していない —— 便1 からユーザーの承認を取る**。答えがそろったら追補2・4 の当て方でコマの表 v3(v2 は上書きしない、`v3_rule` の列)→ 面の表を引き直し、前後の数を名前つきで印字 → census へ
    - 聞き取りの画面: `../lineart-layer-sort/tools/ui/interview_server.py <q.json> --answers <jsonl> --lan --port 8765`、点検 `verify_answers.py`。止めるのは `ps -eo pid,comm,args` で python に絞って kill(pkill -f は自分に当たる)
 2. **ComicStudio(.cpg)のコマの表**: 基盤の順番 `inbox/note_all_cpg_separation_order_20261212.md`(Q の名前 → 画素 → PC19 → PC の表、.clip と別の表)。PC19(HKR のコマ枠は線画の層の中 16/20)は済んだ。**PC20(HKR の線画からコマ枠を分ける。直線 + Q の R5、断ち切りは画布の縁で閉じる、フキダシの線を外す、作者 20 で棒を先に)は案だけ —— ユーザーの決定待ち**
-3. **bakugi(2023〜2024c、468頁)**: census には在るがコマの表は 0。範囲に入れるかユーザーの決定待ち。extract4game が自分でプレビューから試す(12-13、こちらは何も始めていない)
+3. **bakugi(2023〜2024c、468頁)**: census には在るがコマの表は 0。範囲に入れるかユーザーの決定待ち。extract4game が自分でプレビューから試す(12-13、こちらは何も始めていない)。**extract4game は企画の外・法体系の外**(ユーザー 12-13)—— 問いには情報だけ返し、表・画は渡さない
 4. **R の便**: R4・R4d の返事待ち(R が答えと合わせる)。保留の頁の面 b2_22・b2_26 の扱いは R
 
 ## 材料(在りか)
