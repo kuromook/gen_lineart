@@ -331,3 +331,4 @@
 - こちらで引いた: panels_v2 に HKR 0頁・戦国アリス 0頁・toho 15頁 70コマ。HKR の .clip(先方の言う D:\New folder\HKR)は census の母集団に無い(足すなら census 経由・ユーザー承認)。toho が先方の JPG と同じ頁かは名前で決めない。返事済み
 - ユーザー 12-12「HKRと戦国アリスの情報をcensus に登録するよう連絡して」→ 便 `note_pc_census_register_hkr_sengokualice_20261212.md`(在りかと数: HKR Web PSD 56・HKR2010 ComicStudio 書き出し PNG 58・HKR .clip 56(Windows、未見)・戦国アリス PSD 1bit 148。登録の仕方・版の対応は census)。起こした
 - ユーザー 12-12「extract4game の手法は、コマが直接線画原稿に描かれていて分離が必要なものに役に立つと思われる」(線画と一体の枠の頁でコマを推す道具の候補。使い方は未定)
+- census の返事 12-12(`reply_census_pc_external_pages_20261212.md`): 別の表 `data/census_full/external/external_pages_v1_20261212.csv`(524ファイル、非公開、画素は読まず頭だけ)に載せた。母集団 9,653頁には入れていない(入れるかはユーザーに聞く)。集合名 `w1_*` `w2_*`。構造 DB と sha が同じファイル 0。HKR の Web 用 56・原寸 58・Windows .clip 56 の版の対応は未定(作者に聞く)
