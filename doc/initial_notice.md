@@ -21,8 +21,8 @@ grep -n 'why_not_yet="発注した。届いていない' tools/census/sources.py
 
 ## 2. 通達確認・納品の受け入れ・発注
 
-**手順は条件規則(スキル)`census-delivery-intake`**(2026-12-13 の法改正で引き継ぎ書 §2 から移した。`foundation` を取り込むまでは
-基盤の `.claude/skills/census-delivery-intake/` を読む)。起点は前回の確認時刻。門(`build_census.py` 指摘なし && `control_name_leak.py` PASS)を通してから commit・push。
+**手順は条件規則(スキル)`census-delivery-intake`**(2026-12-13 の法改正で引き継ぎ書 §2 から移した。12-13 に `foundation` から取り込み済み)。
+起点は前回の確認時刻(**最後の確認: 2026-12-13 06:23**)。門(`build_census.py` 指摘なし && `control_name_leak.py` PASS)を通してから commit・push。
 
 **抽出側への発注の承認**(基本法 §4、12-13): 頼み手の便に**ユーザーの逐語と時刻**が在ればそれで動き、**取り次がれた承認で動いたとユーザーに報告する**。
 逐語と時刻が無ければ AskUserQuestion で直接確かめる。.cpg の層の発注は `tools/census/cpg_order_check_20261212.py <一覧>` で照らし、a 札 v4 を門にする。
@@ -33,7 +33,8 @@ grep -n 'why_not_yet="発注した。届いていない' tools/census/sources.py
 - ComicStudio: 層の表 cs_v3・a 札 v4(LS)・背面処理の札 v1・描き文字の推測の列 v1・頁の写しの組 v1 が在る。
   **中身が同じでバイトが違う頁の表は .cpg にはまだ無い**(Q45 で 44層がそれらしい。頼みが来たら承認を取って)
 - どれが原稿データか(30組の作者の答え)を照らした: 規則にはしていない(白紙を含まない組 6)。白紙(テンプレートのまま)の頁は年代札の新しい方の規則から外す必要がある
-- **次の一手**: 再起動の後、ユーザーに確かめてから `foundation` を取り込む(`../lineart/tools/catch_up.py`)。スキル7本と用語集 §13・§14 が届く
+- 法は `foundation` d8a4dcc2 に追いついた(12-13、`catch_up.py` で4本とスキル10本を取り込んだ)
+- **条例が予算を超えている**(2336 字 / 2000)。縮める案はユーザーに確かめてから
 - 後回し: q44_15 の札の写し(同じ頁の規則が決まったら)/ テンプレートの候補の作り直し / pair v6 の直し / manga・illust の 61〜80行
 
 ## 条例
