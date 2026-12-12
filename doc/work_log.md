@@ -256,3 +256,5 @@
 - census へ `reply_census_ls_manuscript_version_hearing_screen_20261212.md`(写し 基盤)。作者に渡すのはユーザーの承認の後
 - 同じ日の写し: census の .cpg 58頁の画素の便(PC・Q・R 宛、LS は写し)・その訂正(.clf はフォルダー)。LS に頼みは無い
 - 20:45 census 経由でユーザーの承認(渡す / 白紙の注を出す / 画が同じ2組は先に埋めない)。注ありの画面を LAN :8771 で起動(pid 2477123)。答えは census へ
+- 答え 30/30(ユーザー「入力した」)。頁を選んだ 17(b 14・a 2・c 1)/ どれも同じ 9 / 違う頁 2 / 分からない 2。選んだ頁に白紙に近い頁 0。画が同じ2組: mv_25 どれも同じ・mv_24 分からない
+- 表 `data/manuscript_version_hearing_answers_20261212.csv`(sha 627e30e1…)と生の答え(c8879e3e…)を census `data/census_full/manuscript_version/` へ写した(sha OK)。`note_census_ls_manuscript_version_hearing_answers_20261212.md`(写し 基盤)
