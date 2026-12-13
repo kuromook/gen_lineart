@@ -18,9 +18,9 @@
 | **.cpg(ComicStudio)** | **いまの問い**。基盤の通達 `note_all_cpg_separation_order_20261212.md` の順番1(名前の裁定を .cpg に当てる)。背面処理は当てた(census 札 v1)、`黒文字`・`白文字` は描き文字の推測の列 v1(目視 4/4)、黒消しフォルダーは Q45 | `doc/plan_cpg_name_rulings_20261212.md`、`doc/q45_cpg_kuro_keshi_folder_ks_registration_20261212.md` |
 
 ## 次の一手
-1. **Q45 の作者の答えを待っている**(12-13 にサーバー 8774 で渡した。`data/frames/q45_hearing/`、答え `q45_cpg_kuro_keshi_20261213_answers.jsonl`)。届いたら: `tools/ui/verify_answers.py questions.json <answers> --expect-rows 27` → サーバーを止める(`server.pid`、comm が python か確かめて kill)→ 結果の器具を Q44 の `tools/exclusion/q44_result.py` の形で書き(側 = arm_log.json の `side`)、**登録の「読み」のとおりに**印字(folder・name・作品・年・祖先の非表示ごと)→ 札を census へ(`q44_labels_for_census.py` の形)→ 確定・フロートはユーザーが決める
+1. **Q45 の結果をユーザーに上げた**(12-13、27/27 黒消し → 読みは「F で足りる」。登録の「結果」節)。**ユーザーの答えを待っている**: 「.cpg のフォルダー `黒消し` の直下 + 名前の完全一致 → 黒消し」を裁定にするか・確定してフロートするか。決まったら census に別便。札 27層は census へ送った(`note_q_census_q45_cpg_author_labels_20261213.md`)
 2. Q45 の後: .cpg の名前で決まらない分(効果線・仕上げ・コマ枠)は画素から(基盤の順番2、census 経由・ユーザーの承認の後)。効果線の再開はユーザーに聞く
-3. 待っている便: なし(12-13 現在。Q45 の画・.cpg の写しの組 v1・描き文字の推測の列 v1 は届いた)
+3. 待っている便: なし(12-13 現在)。待っているのはユーザーの裁定(1)
 
 ## 罠(この木で踏んだもの。正本は各登録の追補)
 - .cpg の cs_v3 `n_px` は**画布の外も数える**。画布の内は `n_px_canvas`(Q45 追補1)
