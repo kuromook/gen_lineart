@@ -18,9 +18,9 @@
 | **.cpg(ComicStudio)** | **いまの問い = Q46(描き文字の層の中身)**。基盤の通達 `note_all_cpg_separation_order_20261212.md` の順番1(名前の裁定を .cpg に当てる)。背面処理は当てた(census 札 v1)、`黒文字`・`白文字` は描き文字の推測の列 v1(目視 4/4)、**黒消しはフォルダー直下 + 名前の完全一致で裁定(12-13、Q45 27/27)** | `doc/plan_cpg_name_rulings_20261212.md`、`doc/q45_cpg_kuro_keshi_folder_ks_registration_20261212.md` |
 
 ## 次の一手
-1. **Q46**(.cpg の「描き文字」の名前・フォルダーの層の中身を30行で聞く。ユーザー 12-15、PC 経由の取り次ぎ)。登録 `doc/q46_cpg_kakimoji_layers_content_registration_20261215.md`。**画の発注(`outbox/note_q_census_q46_images_order_20261215.md`)はユーザーの承認待ち** → 承認の逐語を便に書いて census へ → 画が届いたら表(灰の地)→ 1問目を撮ってユーザーの承認 → 作者
+1. **Q46**(.cpg の「描き文字」の名前・フォルダーの層の中身を30行で聞く。ユーザー 12-15、PC 経由の取り次ぎ)。登録 `doc/q46_cpg_kakimoji_layers_content_registration_20261215.md`。**画の発注を census へ出した**(12-15、ユーザー「発注してよい」、`note_q_census_q46_images_order_20261215.md`) → 画が届いたら表(灰の地)→ 1問目を撮ってユーザーの承認 → 作者
 2. .cpg の黒消しは閉じた(札 v1、census)。コマ枠は PC へ取り次いだ(12-13)。効果線(.clip)は棚上げのまま
-3. 待っている便: なし(発注を出したら census の画)
+3. 待っている便: census の Q46 の画 60枚(12-15 に頼んだ。戻り先 `data/census/`)
 
 ## 罠(この木で踏んだもの。正本は各登録の追補)
 - .cpg の cs_v3 `n_px` は**画布の外も数える**。画布の内は `n_px_canvas`(Q45 追補1)
