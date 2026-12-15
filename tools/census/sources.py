@@ -418,6 +418,9 @@ LOCAL_CSV = [
 # **材料は在るが誰も入れていない**。`needs` の欄は前者を指すので、
 # **後者をそこに混ぜると「頼んである」と読まれる。** 別の列に出す。
 ARRIVED_NOT_INTEGRATED = [
+    dict(path="data/census_full/q47d/q47_draw30_images_20261215/q47_draw30_images_check_20261215.csv",
+         what="Q47 の .cpg のフォルダー前面処理の直下の層 30 の画(頁の合成画 30・層だけの灰の地の画 30)と対応表。sha 61 OK・鍵と順 60/60・ファイルの組一致・描けなかった 0、層の画素は cs_v3 の層の表 v2 の n_px_canvas と 30/30 一致(同じ抽出側の読み方なので独立ではない)、表示の印は census が親を辿って 30/30 同じ(非表示 0)、白の画素を持つ層 9",
+         why_not_yet="Track Q の聞き取り用の画。census は画を開かず Q の木へ写しただけで、列にはしない"),
     dict(path="data/census_full/cs_v3/cpg_effect_names_20261215.csv",
          what="ComicStudio の原稿の層の名前に効果線らしい名前があるかの集計(Track Q の頼み、ユーザー 12-15 の問いを Q が取り次いだ): cs_v3 の層の表 v2 の全行で、名前 effect は部分一致も 0。効果線らしい名前で中身のある .cra は 34層(重ならない数 31)。フォルダー前面処理 4,369 の子に中身ありの .cra 2,363(743頁)。.clip・.lip の同じ語の数を比べに印字。器具は tools/census の .cpg の効果線らしい名前",
          why_not_yet="名前の集計で札でも推測の列でもない。census が目で拾った語は名前の上位 250 だけ。前面処理の中身が効果線かは名前では分からない"),
@@ -444,7 +447,7 @@ ARRIVED_NOT_INTEGRATED = [
          why_not_yet="Track R の画。census は画を開かず R の木へ写しただけで、列にはしない。不透明度 256 未満 3層・クリッピング 2層・自身のマスク 1層は画にかけていない"),
     dict(path="outbox/q47_draw30_images_order_20261215.csv",
          what="Track Q の頼みの .cpg のフォルダー前面処理の直下の層 30(30頁)の画の発注(Q が取り次いだユーザーの承認 2026-12-15 19:37「発注してよい」): 頁の合成画 30(白の地)と層だけの画 30(灰 128 の地)。census の照合 0 違い: 30層とも cs_v3 の読めた .cra・file 一致・描いた画素 > 0、a 札 v4 は 0、恒久除外 0、写しの組の遅い方の頁 0、非表示 0、白の画素を持つ層 9。器具は tools/census の .cpg の層の発注の点検",
-         why_not_yet="発注した。届いていない"),
+         why_not_yet="2026-12-15 に着いた(受け入れは data/census_full/q47d の対応表)"),
     dict(path="outbox/q46_draw30_images_order_20261215.csv",
          what="Track Q の頼みの .cpg の名前の層 30(30頁)の画の発注(Q が取り次いだユーザーの承認 2026-12-15 18:56「発注してよい」): 頁の合成画 30(白の地)と層だけの画 30(灰 128 の地)。census の照合 0 違い: 30層とも cs_v3 の読めた .cra・file 一致、a 札 v4 は 0、恒久除外 0、写しの組の遅い方の頁 0、白の画素を持つ層 28。器具は tools/census の .cpg の層の発注の点検",
          why_not_yet="2026-12-15 に着いた(受け入れは data/census_full/q46d の対応表)"),
