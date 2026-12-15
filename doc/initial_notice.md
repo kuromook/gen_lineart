@@ -18,7 +18,7 @@
 | **.cpg(ComicStudio)** | **いまの問い = Q46(描き文字の層の中身)**。基盤の通達 `note_all_cpg_separation_order_20261212.md` の順番1(名前の裁定を .cpg に当てる)。背面処理は当てた(census 札 v1)、`黒文字`・`白文字` は描き文字の推測の列 v1(目視 4/4)、**黒消しはフォルダー直下 + 名前の完全一致で裁定(12-13、Q45 27/27)** | `doc/plan_cpg_name_rulings_20261212.md`、`doc/q45_cpg_kuro_keshi_folder_ks_registration_20261212.md` |
 
 ## 次の一手
-1. **Q46**(.cpg の「描き文字」の名前・フォルダーの層の中身を30行で聞く。ユーザー 12-15、PC 経由の取り次ぎ)。登録 `doc/q46_cpg_kakimoji_layers_content_registration_20261215.md`。**画の発注を census へ出した**(12-15、ユーザー「発注してよい」、`note_q_census_q46_images_order_20261215.md`) → **画は届いた・表を作った・サーバー 8774**(`data/frames/q46_hearing/`)→ **作者に渡した**(12-15、ユーザー「作者に渡してよい」)。**作者の答え待ち** → 答えが来たら verify_answers --expect-rows 30 → 止める(スキル `stop-local-server`)→ 結果の器具(q45_result.py の形、層 A・B・C ごと)
+1. **Q46 の結果をユーザーに上げた**(12-15。A 名前「描き文字」10/10・B 黒文字・白文字 10/10 → 裁定の候補 / C その他の名前 8/10 判定保留(外れはフキダシ 2)/ 効果線 0)。**ユーザーの裁定待ち**。札は census へ送った
 2. **PC から HKR 53頁のコマ(A3 v5、作者の判定で過不足なし 14頁)が届いた**(12-15、`inbox/note_q_pc_cpg_hkr_panels_a3v5_20261215.md`、ユーザー「コマを切って渡す」。置き場 `../lineart-panel-cut/data/pc20/export_a3v5/`、sha 照合済み)。HKR の描き文字の層はほぼ空なので、使うなら線画の層 × コマで効果線・描き文字を探す別の問い。**Q46 の後**に登録してから(条例1)
 3. .cpg の黒消しは閉じた(札 v1、census)。コマ枠は PC へ取り次いだ(12-13)。効果線(.clip)は棚上げのまま
 4. 待っている便: なし(Q46 の画は届いた)
