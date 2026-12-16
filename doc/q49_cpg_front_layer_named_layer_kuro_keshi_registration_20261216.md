@@ -37,3 +37,4 @@
 ## What this run cannot settle
 - 非表示の 298層 / 前面処理の外の `レイヤー` / `レイヤー n` などの前方一致(裁定は完全一致だけ)/ 2016〜 と pending / .lip の前面処理
 - 引いた(印字 `data/cpg/q49_draw30_print_20261216.txt`): U 20行・15作品・画素 3,551〜143,736(幅の外 6)/ X 10行・8作品・画素 2,448〜282,044。画の一覧 `outbox/q49_draw30_images_order_20261216.csv`(60行、sha256 `35a64c1943e9cf6f688e6a80717bf83a0466390072627cc09372e008d0c44c46`)
+- 画の発注(ユーザー「発注してよい」2026-12-16 19:58)→ census `note_q_census_q49_images_order_20261216.md`
