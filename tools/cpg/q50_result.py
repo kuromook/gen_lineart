@@ -9,7 +9,7 @@ for l in open(H + iid + "_answers.jsonl"):
     a = json.loads(l)
     if a["interview_id"] == iid: ans[a["item_id"]] = a; n += 1
 assert set(ans) == set(arm)
-LAB = {"picture": "絵", "kuro_keshi": "黒消し", "kakimoji_motion": "描き文字・動きの線", "effect": "効果線", "back_tone": "背面処理トーン", "other": "その他", "__none__": "どれでもない", "__unknown__": "分からない"}
+LAB = {"picture": "絵", "kuro_keshi": "黒消し", "kakimoji_motion": "描き文字・動きの線", "effect": "効果線", "back_tone": "背面処理トーン", "balloon": "フキダシ", "color_shade": "彩色・陰影", "other": "その他", "__none__": "どれでもない", "__unknown__": "分からない"}
 print(f"答えの行 {n} / 問い {len(ans)}(選び直し {n - len(ans)}、最新を数える)")
 au = lambda i: LAB.get(ans[i]["value"], ans[i]["value"])
 kept = sum(au(i) == arm[i]["machine_label"] for i in arm)

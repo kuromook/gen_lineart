@@ -9,7 +9,7 @@ D = f"data/census/q50_{tag}_images_20261218/"; OUT = f"data/frames/q50_{tag}/"
 chk = {r["q"]: r for r in csv.DictReader(open(D + f"q50_{tag}_images_check_20261218.csv", encoding="utf-8"))}
 pagechk = {r["cpg_path"]: r for r in chk.values() if r["kind"] == "page"}
 L = list(csv.DictReader(open(f"data/cpg/q50_{tag}_layers_20261218.csv", encoding="utf-8")))
-V = {"絵": "picture", "黒消し": "kuro_keshi", "描き文字・動きの線": "kakimoji_motion", "効果線": "effect", "背面処理トーン": "back_tone", "その他": "other"}
+V = {"絵": "picture", "黒消し": "kuro_keshi", "描き文字・動きの線": "kakimoji_motion", "効果線": "effect", "背面処理トーン": "back_tone", "フキダシ": "balloon", "彩色・陰影": "color_shade", "その他": "other"}
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + "img")
 items = []; arm = []; ic1 = 0; pno = {}; NP = len({x["cpg_path"] for x in L})
@@ -41,8 +41,11 @@ spec = {"interview_id": f"q50_cpg_page_ruling_{tag}_20261218", "page_title": f"�
                     {"value": "kuro_keshi", "label": "黒消し", "help": "修正の黒い帯・線"},
                     {"value": "kakimoji_motion", "label": "描き文字・動きの線", "help": "手で描いた文字・擬音、動きを表す線(分けない)"},
                     {"value": "effect", "label": "効果線", "help": "集中線・流線・ウニフラなど"},
-                    {"value": "back_tone", "label": "背面処理トーン", "help": "背景を埋める模様のトーン(おどろ・マーブルなど)"},
-                    {"value": "other", "label": "その他", "help": "上のどれでもない種類(一言で)"}],
+                    {"value": "back_tone", "label": "背面処理トーン", "help": "背景を埋める模様のトーン(おどろ・マーブルなど)"}] + ([
+                    {"value": "balloon", "label": "フキダシ", "help": "手で描いたフキダシ"},
+                    {"value": "color_shade", "label": "彩色・陰影", "help": "色や陰影を塗った層"},
+                    {"value": "other", "label": "その他", "help": "上のどれでもない種類(一言で)"}] if B >= 2 else [
+                    {"value": "other", "label": "その他", "help": "上のどれでもない種類(一言で)"}]),
         "items": items}
 json.dump(spec, open(OUT + "questions.json", "w"), ensure_ascii=False, indent=1)
 json.dump(arm, open(OUT + "arm_log.json", "w"), ensure_ascii=False, indent=1)
