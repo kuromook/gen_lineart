@@ -1,4 +1,4 @@
-"""Q50 便の画面(計画 doc/q50_cpg_page_ruling_ui_plan_20261218.md)。1問 = 1層、同じ頁の層を続けて(頁の順は便の順、頁の中は index の順)。
+"""Q50 便の画面(計画 doc/q50_cpg_page_ruling_ui_plan_20261218.md、追補1・2)。部品の選択肢は7つまで → 便2から 背面処理トーン は機械の札に在る便だけ(ユーザー 12-18「背面処理トーンを外す」)。1問 = 1層、同じ頁の層を続けて(頁の順は便の順、頁の中は index の順)。
 初期値 = 機械の札(items[].prefill)。部品は LS の tools/ui(prefill のある版。この木の写しは古い)。
 点検: 描いた画素 = n_px_canvas、頁と層の画の大きさ、表示の印が census と同じ。非表示・白一色は注(頁をまたいで動かさない —— 頁ごとに続けるため)。
 使い方: q50_hearing.py <便>。出力 data/frames/q50_b<NN>/"""
@@ -41,7 +41,7 @@ spec = {"interview_id": f"q50_cpg_page_ruling_{tag}_20261218", "page_title": f"�
                     {"value": "kuro_keshi", "label": "黒消し", "help": "修正の黒い帯・線"},
                     {"value": "kakimoji_motion", "label": "描き文字・動きの線", "help": "手で描いた文字・擬音、動きを表す線(分けない)"},
                     {"value": "effect", "label": "効果線", "help": "集中線・流線・ウニフラなど"},
-                    {"value": "back_tone", "label": "背面処理トーン", "help": "背景を埋める模様のトーン(おどろ・マーブルなど)"}] + ([
+                    ] + ([{"value": "back_tone", "label": "背面処理トーン", "help": "背景を埋める模様のトーン(おどろ・マーブルなど)"}] if B < 2 or any(x["machine_label"] == "背面処理トーン" for x in L) else []) + ([
                     {"value": "balloon", "label": "フキダシ", "help": "手で描いたフキダシ"},
                     {"value": "color_shade", "label": "彩色・陰影", "help": "色や陰影を塗った層"},
                     {"value": "other", "label": "その他", "help": "上のどれでもない種類(一言で)"}] if B >= 2 else [
