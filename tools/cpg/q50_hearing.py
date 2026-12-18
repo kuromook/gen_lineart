@@ -26,7 +26,7 @@ for x in L:
     rid = f"q50{tag}_r{int(x['row']):02d}"; shutil.copy(ly, OUT + f"img/{rid}_layer.png")
     hid = x["hidden_self_or_ancestor"] == "1"; white = int(l["n_white"] or 0) == int(x["n_px_canvas"])
     notes = ["この層は非表示(頁の絵に写っていない)"] * hid + ["この層は白だけで描かれている"] * white
-    ctx = "・文字(写植)の層は描いていない" if ".ctx" in (p["not_composited"] or "") else ""
+    ctx = ("・文字(写植)の層は描いていない" if ".ctx" in (p["not_composited"] or "") else "") + ("・描けない種類の層(.cbt)が1つ在り頁の絵に入っていない" if ".cbt" in (p["not_composited"] or "") else "")
     items.append({"id": rid, "prefill": V[x["machine_label"]],
                   "images": [{"id": "page", "src": f"img/p{n:02d}_page.png", "caption": f"頁 {n}/{NP} の絵 —— この頁の層 {k}/{nl}(トーンは平らな灰色{ctx}。原稿の見た目と違うことがある)"},
                              {"id": "layer", "src": f"img/{rid}_layer.png", "caption": "印の付いた層(灰の地に層だけ)" + ("。" + "。".join(notes) if notes else ""), "target": True}]})
