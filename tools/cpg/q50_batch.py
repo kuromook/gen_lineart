@@ -5,7 +5,11 @@ import csv, collections, hashlib, random, sys, glob
 B = int(sys.argv[1]); tag = f"b{B:02d}"
 M = list(csv.DictReader(open("data/cpg/q50_machine_labels_20261218.csv", encoding="utf-8")))
 pg = collections.defaultdict(list)
-for x in M: pg[x["cpg_path"]].append(x)
+n_bt = collections.Counter()
+for x in M:
+    if B >= 3 and x["machine_label"] == "背面処理トーン": n_bt[x["machine_source"]] += 1; continue  # 追補3: 便3から背面処理の層は聞かない(ユーザー 12-18「背面処理の層は聞かない」)
+    pg[x["cpg_path"]].append(x)
+print("聞かない背面処理の層(機械の札の表の全体、出所ごと):", dict(n_bt))
 done = set()
 for f in glob.glob("data/cpg/q50_b*_layers_20261218.csv"):
     if f"q50_{tag}_" not in f: done |= {r["cpg_path"] for r in csv.DictReader(open(f, encoding="utf-8"))}
