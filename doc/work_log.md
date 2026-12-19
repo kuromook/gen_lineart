@@ -596,3 +596,4 @@ census の構造 DB(`census_db/manuscripts.duckdb`、読むだけ)を便1 の825
 - 枝 layer-exclusion を初めて push(ユーザー「5 push」2026-12-19。check_public_artifacts 表に無い 0。追跡の重み checkpoints/shape1 3本は origin/foundation に 2026-07 から在るもの)
 - Q50 便6〜10 画着(0 違い)、画面5便作成、台 8774 を便6 で開いた。.cbt 18層は画素のある1層・空 17(便3 p08 は空、送り直し不要)
 - Q50 便6 答え(22:07): 例外 0、外れ 3。変えた累計 41。札を census へ。台 8774 を便7 へ。census の頼み(規則3 の32層の聞き取り)を受けた、ユーザー未答
+- Q51 登録(規則3 を広げる案、census の32層、初期値なし、2便)。画を census へ発注(ユーザー「発注」12-19)
