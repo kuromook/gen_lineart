@@ -10,6 +10,7 @@ census の裁定の札(黒消し v2・描き文字 v1・背面処理 v1)に在�
     ./venv/bin/python tools/census/q50_author_labels_check_20261218.py <札.csv> <頼みの sha256> <画の便の一覧.csv>
 """
 import collections
+import glob
 import csv
 import hashlib
 import os
@@ -49,6 +50,14 @@ def main() -> int:
                 ruled[k] = (nm, lb or r.get("label", ""), r.get("hidden_self_or_ancestor", ""))
     print("    裁定の札に在る層: " + (" / ".join(f"{k} {n}" for k, n in collections.Counter(v[0] for v in ruled.values()).items()) or "0"))
     cmp = collections.Counter()
+    src = collections.Counter()
+    me = os.path.basename(p)
+    prior = {}
+    for f in sorted(glob.glob(os.path.join(C, "author_labels", "*.csv"))):
+        if os.path.basename(f) == me:
+            continue
+        for r in rd(f):
+            prior[(r["cpg_path"], r["index"])] = r["author_label"]
     for r in lab:
         k = (r["cpg_path"], r["index"])
         if r["machine_source"] == "ruling":
@@ -56,6 +65,14 @@ def main() -> int:
                 bad["ruling なのに census の裁定の札に無い"] += 1
                 continue
             bad["機械の札が census の裁定の札と違う"] += r["machine_label"] != ruled[k][1]
+        elif r["machine_source"] == "author":
+            # 初期値が前の聞き取りの作者の札(便6 から。Q が裁定の札より先に引いた)。前の札が census に在り機械の札と同じかを見る
+            pa = prior.get(k)
+            if pa is None:
+                bad["author なのに前の作者の札が census に無い"] += 1
+            else:
+                bad["機械の札が前の作者の札と違う"] += r["machine_label"] != pa
+                src["前の作者の札(" + ("裁定の札にも在る" if k in ruled else "裁定の札に無い") + ")"] += 1
         elif k in ruled:
             bad["裁定の札に在るのに ruling でない"] += 1
         if k in ruled:
@@ -63,6 +80,8 @@ def main() -> int:
             cmp[f"{ruled[k][0]} × 作者 " + ("同じ" if a == ruled[k][1] else ("分からない" if a == "分からない" else f"違う({a})"))] += 1
             if ruled[k][2] == "1":
                 cmp[f"{ruled[k][0]} の非表示の層 × 作者 {a}"] += 1
+    if src:
+        print("    初期値の出所が author の行: " + " / ".join(f"{k} {n}" for k, n in src.items()))
     print("    裁定の札と作者: " + (" / ".join(f"{k} {n}" for k, n in sorted(cmp.items())) or "0"))
     print("    prefill_kept(的中率に使わない): " + " / ".join(f"{k or '空'} {n}" for k, n in sorted(collections.Counter(r['prefill_kept'] for r in lab).items())))
     bad = +bad

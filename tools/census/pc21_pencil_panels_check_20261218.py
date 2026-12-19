@@ -8,10 +8,15 @@
 (census が発注のときに照らした区分)と同じ / 木の頁・how が表の作者の版と同じ。
 census は画を開かない。数は PC の器具が出したもので、ここでは形の整合だけを見る。
 """
-import collections, csv, hashlib, json, sys
+import collections, csv, hashlib, json, os, sys
 
-SHA_CSV = "118b371f7a1b6ef661d57b5abaadae8485beb8d1219505c41881263646a14a97"
-SHA_TREE = "80dc86802e21a43029fb3499af6ee1a5086afd3cd3099acf3c8b77f75436005a"
+# 便ごと: (表の sha, 木の sha, 最初の頁の番号)。便は表のファイル名の `_bNN_` で選ぶ
+BATCHES = {
+    "b01": ("118b371f7a1b6ef661d57b5abaadae8485beb8d1219505c41881263646a14a97",
+            "80dc86802e21a43029fb3499af6ee1a5086afd3cd3099acf3c8b77f75436005a", 1),
+    "b02": ("5a7b6c63ab06fb57f82505cc1e10655091e4bce73c07d109946e32998d26a8ae",
+            "f54210d80899eb76b577b554a1847f455401209c2abc4627a33446e2a26dac00", 31),
+}
 
 
 def rd(p):
@@ -28,6 +33,9 @@ def shoelace(poly):
 def main() -> int:
     tab, tree, chk, lst = sys.argv[1:5]
     bad = collections.Counter()
+    b = next(k for k in BATCHES if f"_{k}_" in os.path.basename(tab))
+    SHA_CSV, SHA_TREE, first = BATCHES[b]
+    print(f"[鉛筆のコマの表 {b}]")
     for p, want in ((tab, SHA_CSV), (tree, SHA_TREE)):
         h = hashlib.sha256(open(p, "rb").read()).hexdigest()
         print(f"    sha256 {h[:16]}…(通知の値と{'同じ' if h == want else '違う'})")
@@ -36,9 +44,9 @@ def main() -> int:
     pages = {r["q"]: r for r in rd(chk) if r["kind"] == "page"}
     cls = {r.get("id") or r.get("pc_id"): r for r in rd(lst)}
     ids = sorted({r["pc_id"] for r in rows})
-    want_ids = [f"r{i:03d}" for i in range(1, 31)]
-    print(f"    頁 {len(ids)}(r001〜r030 と{'同じ' if ids == want_ids else '違う'})")
-    bad["頁が r001〜r030 でない"] += ids != want_ids
+    want_ids = [f"r{i:03d}" for i in range(first, first + 30)]
+    print(f"    頁 {len(ids)}({want_ids[0]}〜{want_ids[-1]} と{'同じ' if ids == want_ids else '違う'})")
+    bad["頁が便の範囲でない"] += ids != want_ids
     by = collections.defaultdict(list)
     for r in rows:
         q = r["pc_id"]
