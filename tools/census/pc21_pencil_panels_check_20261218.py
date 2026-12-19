@@ -16,7 +16,11 @@ BATCHES = {
             "80dc86802e21a43029fb3499af6ee1a5086afd3cd3099acf3c8b77f75436005a", 1),
     "b02": ("5a7b6c63ab06fb57f82505cc1e10655091e4bce73c07d109946e32998d26a8ae",
             "f54210d80899eb76b577b554a1847f455401209c2abc4627a33446e2a26dac00", 31),
+    "b03": ("021c7236abbfff962e1276cf3be06f06aab8d8714e61fdd66389fd5d14816997",
+            "0c36c2a3a01764128c330734d848c78c7c6b54fd86a11218938cc7cb05a2cb6e", 61),
 }
+# PC が落とした頁(通知に書かれた理由)。照らす範囲から外し、外した数を印字する
+DROPPED = {"b03": {"r079": "頁の画が白一色で機械が切り方を出さない(PC)"}}
 
 
 def rd(p):
@@ -44,8 +48,11 @@ def main() -> int:
     pages = {r["q"]: r for r in rd(chk) if r["kind"] == "page"}
     cls = {r.get("id") or r.get("pc_id"): r for r in rd(lst)}
     ids = sorted({r["pc_id"] for r in rows})
-    want_ids = [f"r{i:03d}" for i in range(first, first + 30)]
-    print(f"    頁 {len(ids)}({want_ids[0]}〜{want_ids[-1]} と{'同じ' if ids == want_ids else '違う'})")
+    drop = DROPPED.get(b, {})
+    for q, why in drop.items():
+        print(f"    PC が落とした頁: {q}({why})")
+    want_ids = [f"r{i:03d}" for i in range(first, first + 30) if f"r{i:03d}" not in drop]
+    print(f"    頁 {len(ids)}(r{first:03d}〜r{first + 29:03d} から落とした {len(drop)} を除いた {len(want_ids)} と{'同じ' if ids == want_ids else '違う'})")
     bad["頁が便の範囲でない"] += ids != want_ids
     by = collections.defaultdict(list)
     for r in rows:
