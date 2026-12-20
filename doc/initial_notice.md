@@ -22,7 +22,7 @@ grep -n 'why_not_yet="発注した。届いていない' tools/census/sources.py
 ## 2. 通達確認・納品の受け入れ・発注
 
 **手順は条件規則(スキル)`census-delivery-intake`**(2026-12-13 の法改正で引き継ぎ書 §2 から移した。12-13 に `foundation` から取り込み済み)。
-起点は前回の確認時刻(**最後の確認: 2026-12-20 18:19**)。門(`build_census.py` 指摘なし && `control_name_leak.py` PASS)を通してから commit・push。
+起点は前回の確認時刻(**最後の確認: 2026-12-20 22:02**)。門(`build_census.py` 指摘なし && `control_name_leak.py` PASS)を通してから commit・push。
 
 **抽出側への発注の承認**(基本法 §4、12-13): 頼み手の便に**ユーザーの逐語と時刻**が在ればそれで動き、**取り次がれた承認で動いたとユーザーに報告する**。
 逐語と時刻が無ければ AskUserQuestion で直接確かめる。.cpg の層の発注は `tools/census/cpg_order_check_20261212.py <一覧>` で照らし、a 札 v4 を門にする。
