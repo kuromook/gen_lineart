@@ -231,3 +231,32 @@ reach a definition of its rules.
 - **Core idea**: The input polygon boundaries go into a constrained triangulation, and each triangle is tagged with the polygons that contain it. Gap triangles get zero tags and overlaps get two or more. Repair then becomes local relabelling until every triangle has exactly one tag, using rules such as "take the label present on most sides" or "take the neighbour along the longest shared edge". The polygons are then rebuilt from the triangles. The authors argue this replaces the older snap-vertices-and-rebuild-the-graph approach, which they call numerically fragile and semi-automatic. Evaluation is on real national datasets for robustness and runtime, not against human judgements of the correct repair.
 - **Transfer hypothesis**: Represent the line art as a constrained triangulation with strokes as constrained edges. Then every gap is spanned by ordinary triangle edges, and a region is a set of triangles. Each region's boundary splits into inked constrained edges (the bounding line group) and un-inked edges (its gaps), so both halves of the question get one *representation*. pprepair's local rules ("majority of sides", "longest boundary") are candidate gap-closing heuristics for propagating seed labels, for example from a few clicked points or from coarse region guesses. Caveats: pprepair assumes most of the plane is already labelled correctly and only small gaps and slivers are wrong. Here the labels are what is missing, so the rules would be a post-process, not a region finder. It has no check against human judgement. Line-art triangulations will be dominated by long thin triangles along strokes.
 - **Confidence**: low
+
+## 2026-12-21 -- structural geology: block delineation from fracture trace maps (node/branch topology, percolation)
+
+Note on this run: most "block identification" work in rock mechanics is
+3D (point clouds, meshes, polyhedral block cutting with infinite or
+explicitly finite joints). It assumes the discontinuities are known
+planes, not gappy traces, so none of it is logged. Not logged: Weismüller
+et al., "Mapping the fracture network in the Lilstock pavement ... manual
+versus automatic" (Solid Earth 11:1773-1802, 2020,
+DOI:10.5194/se-11-1773-2020). It compares manual and automatic trace maps
+using I/Y/X node and branch statistics, P20 and P21. Automatic mapping
+was biased toward closely spaced Y nodes over X nodes, and eroded
+junctions were read differently by different interpreters (several Ys, a
+higher-degree node, or an X). That caution applies to the Sanderson &
+Nixon entry above (node counts depend on how a junction gap is read), but
+the paper has no gap-closing mechanism of its own. I could only read part
+of the full text, and the numbers I saw came second-hand. Also not
+logged: Andresen et al., "Topology of fracture networks" (Front. Phys.
+2013, arXiv:1203.4510). It uses a dual graph (fractures as nodes,
+crossings as links) and does nothing about gaps. I also left out the
+planetary crack-mosaic statistics (arXiv:2406.07376), because they
+describe closed mosaics rather than recover them.
+
+### Large-scale natural fracture network patterns: Insights from automated mapping in the Lilstock (Bristol Channel) limestone outcrops (2021)
+- **Field**: structural geology, automated fracture-trace mapping from UAV imagery
+- **Venue/link**: Journal of Structural Geology 150:104405 (Prabhakaran, Urai, Bertotti, Weismüller & Smeulders), DOI:10.1016/j.jsg.2021.104405 -- https://www.sciencedirect.com/science/article/pii/S0191814121001292 ; code: https://github.com/rahulprabhakaran/Fracture-Graphs (Zenodo DOI:10.5281/zenodo.4592501)
+- **Core idea**: Automatically extracted trace segments (from shearlet ridge detection, then skeleton, then vector) are turned into a graph, and graph routines repair typed "discontinuities". The candidate set is the Delaunay triangulation of the node positions. (a) When three degree-1 tips form a Delaunay triangle under an area threshold and an aspect-ratio threshold, a new node is added at the centroid and joined to all three tips. This rebuilds a junction that erosion broke into three dangling ends. (b) Each degree-1 tip is joined to its nearest Delaunay-adjacent "kinked" degree-2 node that is not on its own chain. This turns an undershooting tip into a Y-abutment. (c) Chains of degree-2 nodes are collapsed into single branches to undo artificial fragmentation. Later steps merge branches into whole fractures using a strike-angle threshold. I read the README and five of the MATLAB functions, not the paper's full text. The threshold values sit in the driver script, which I did not read. I found no per-repair accuracy check against a manual map. The companion Weismüller et al. 2020 paper compares raw automatic output with manual tracing before these repairs.
+- **Transfer hypothesis**: The useful part is the gap model, a small typed set of failures read from node degree: a broken T (a tip near a stroke's interior), a broken three-way junction (three tips close together), and over-fragmentation. Delaunay adjacency is the candidate generator, so bridges are proposed only between mutually visible, nearby endpoints, with no all-pairs search and no fixed radius alone. On vectorized line art this is a cheap, training-free *method*/*baseline*: apply the typed repairs, then polygonize, and score the faces against the author's layer-mask regions. Compare it with plain fill and with the GIS dangle-extension baseline noted on 2026-12-07. It is also a candidate generator for the dashed gap-edges that ratio contour (logged 2026-11-09) needs. Caveats: it assumes gaps are short relative to the spacing between traces. Its "nearest Delaunay neighbour" rule (b) applies no distance cap in the function I read, so on line art it would close every deliberate open end (hair tips, open strokes). It does not decide which region a line bounds. It has no published check of repair accuracy.
+- **Confidence**: low
